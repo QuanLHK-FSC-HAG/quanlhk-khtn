@@ -59,6 +59,34 @@
       .page-head h1 { font-size: 27px; font-weight: 700; letter-spacing: -0.02em; margin: 0; }
       .page-head .today { color: var(--ink-2); font-size: 14px; margin: 0; }
       .page-head .today b { color: var(--blue); font-weight: 600; }
+      .page-head .org {
+        width: 100%; color: var(--ink-2); font-size: 14.5px; margin: 0; line-height: 1.45;
+      }
+
+      /* ---------- Node (mục lớn) ---------- */
+      .nodes { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; margin-bottom: 22px; }
+      .node-card {
+        display: block; text-decoration: none; color: inherit;
+        background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+        box-shadow: var(--shadow); padding: 18px; backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      }
+      .node-card:hover { border-color: rgba(0,102,179,0.45); }
+      .node-card .n-label {
+        display: inline-block; font-size: 11.5px; font-weight: 700; color: var(--blue);
+        background: var(--blue-soft); border-radius: 999px; padding: 2px 9px; margin-bottom: 10px;
+      }
+      .node-card h2 { font-size: 18px; margin: 0 0 4px; letter-spacing: -0.01em; }
+      .node-card .n-desc { color: var(--ink-2); font-size: 13.5px; line-height: 1.5; margin: 0 0 12px; }
+      .node-card .n-stats { display: flex; align-items: baseline; gap: 10px; }
+      .node-card .n-pct { font-size: 26px; font-weight: 800; letter-spacing: -0.03em; color: var(--blue); }
+      .node-card .n-count { color: var(--ink-2); font-size: 13.5px; font-weight: 600; }
+      .node-card .n-open { display: inline-block; margin-top: 12px; color: var(--blue); font-size: 13.5px; font-weight: 700; }
+      .node { scroll-margin-top: 12px; }
+      .node-head { margin-bottom: 14px; }
+      .node-head h2 { font-size: 21px; font-weight: 700; letter-spacing: -0.02em; margin: 0 0 3px; }
+      .node-head .n-meta { color: var(--ink-2); font-size: 13.5px; margin: 0; line-height: 1.5; }
+      .node-head .node-note { color: var(--ink-3); font-size: 12.5px; margin-top: 3px; }
+      .data-note { color: var(--ink-3); font-size: 13px; margin: 0 0 12px; }
 
       /* ---------- Tabs + toolbar ---------- */
       .tabs {
@@ -183,7 +211,15 @@
         border-top: 1px solid var(--line); min-height: 3rem;
       }
       .task:first-child { border-top: 0; }
-      .task:hover { background: rgba(0,102,179,0.035); }
+      .mark {
+        flex: 0 0 auto; width: 22px; height: 22px; margin-top: 1px; border-radius: 7px;
+        border: 2px solid rgba(28,36,48,0.28); background: #fff; position: relative;
+      }
+      .mark.done { background: var(--green); border-color: var(--green); }
+      .mark.done::after {
+        content: ""; position: absolute; left: 6px; top: 2.5px; width: 5px; height: 10px;
+        border: solid #fff; border-width: 0 2.5px 2.5px 0; transform: rotate(45deg);
+      }
       .task .t-main { flex: 1 1 auto; min-width: 0; }
       .task .t-name { font-size: 14.5px; font-weight: 600; line-height: 1.4; display: block; }
       .task.done .t-name { color: var(--ink-3); text-decoration: line-through; text-decoration-thickness: 1px; }
@@ -231,26 +267,227 @@
       }
       .plan-tag.p2 { color: var(--green); background: var(--green-soft); }
 
-      /* ---------- Footer / modal ---------- */
+      /* ---------- Hồ sơ giáo viên ---------- */
+      .teachers { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+      .teacher {
+        background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+        box-shadow: var(--shadow); padding: 16px 18px; backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      }
+      .teacher h3 { font-size: 16px; margin: 0 0 2px; letter-spacing: -0.01em; }
+      .teacher .t-subject { color: var(--ink-2); font-size: 13px; margin: 0 0 12px; line-height: 1.45; }
+      .teacher .t-files-title { font-size: 12px; font-weight: 700; color: var(--ink-3); margin: 14px 0 6px; }
+      .t-files { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+      .teacher .t-files .btn { max-width: 100%; white-space: normal; text-align: left; line-height: 1.35; word-break: break-word; }
+      .teacher .t-file-text { font-size: 13px; color: var(--ink-2); line-height: 1.45; padding: 2px 2px 0; }
+      .teacher .t-note { font-size: 12.5px; color: var(--ink-3); line-height: 1.5; margin: 10px 0 0; }
+      @media (max-width: 720px) {
+        .teachers { grid-template-columns: 1fr; }
+      }
+
+      /* ---------- Hồ sơ giáo viên: hệ hành tinh 3D ---------- */
+      .orbit-stage {
+        position: relative; height: 430px; border-radius: 24px; overflow: hidden;
+        border: 1px solid rgba(10, 25, 50, 0.35); box-shadow: var(--shadow);
+        background:
+          radial-gradient(1.5px 1.5px at 8% 18%, rgba(255,255,255,0.95) 50%, transparent 52%),
+          radial-gradient(1px 1px at 22% 64%, rgba(255,255,255,0.8) 50%, transparent 52%),
+          radial-gradient(1.5px 1.5px at 36% 30%, rgba(255,255,255,0.7) 50%, transparent 52%),
+          radial-gradient(1px 1px at 48% 78%, rgba(255,255,255,0.85) 50%, transparent 52%),
+          radial-gradient(2px 2px at 61% 16%, rgba(255,255,255,0.9) 50%, transparent 52%),
+          radial-gradient(1px 1px at 70% 52%, rgba(255,255,255,0.7) 50%, transparent 52%),
+          radial-gradient(1.5px 1.5px at 82% 26%, rgba(255,255,255,0.95) 50%, transparent 52%),
+          radial-gradient(1px 1px at 90% 68%, rgba(255,255,255,0.8) 50%, transparent 52%),
+          radial-gradient(1px 1px at 15% 86%, rgba(255,255,255,0.7) 50%, transparent 52%),
+          radial-gradient(1.5px 1.5px at 93% 88%, rgba(255,255,255,0.75) 50%, transparent 52%),
+          radial-gradient(1px 1px at 55% 42%, rgba(255,255,255,0.6) 50%, transparent 52%),
+          radial-gradient(1px 1px at 30% 8%, rgba(255,255,255,0.8) 50%, transparent 52%),
+          radial-gradient(760px 420px at 50% 118%, rgba(0, 102, 179, 0.38), transparent 62%),
+          radial-gradient(560px 320px at 88% -10%, rgba(242, 101, 34, 0.16), transparent 60%),
+          linear-gradient(180deg, #0a1526 0%, #0e1e38 55%, #0a1526 100%);
+      }
+      .orbit-stage canvas {
+        position: absolute; inset: 0; width: 100%; height: 100%; display: block;
+        cursor: grab; touch-action: pan-y;
+      }
+      .orbit-stage canvas:active { cursor: grabbing; }
+      .orbit-now {
+        position: absolute; top: 12px; left: 12px; margin: 0; max-width: calc(100% - 24px);
+        background: rgba(8, 18, 34, 0.55); border: 1px solid rgba(255, 255, 255, 0.16);
+        color: rgba(255, 255, 255, 0.85); border-radius: 999px; padding: 5px 13px;
+        font-size: 12.5px; pointer-events: none;
+        backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+      }
+      .orbit-now b { color: #fff; }
+      .orbit-hint {
+        position: absolute; left: 14px; bottom: 11px; margin: 0; pointer-events: none;
+        color: rgba(255, 255, 255, 0.68); font-size: 12.5px; text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
+      }
+      .orbit-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 14px; }
+      .orbit-chips button {
+        display: inline-flex; align-items: center; gap: 8px;
+        border: 1px solid var(--line); background: rgba(255, 255, 255, 0.85); color: var(--ink-2);
+        border-radius: 999px; padding: 6px 14px 6px 9px; cursor: pointer;
+        font-size: 13.5px; font-weight: 600; min-height: 2.25rem;
+      }
+      .orbit-chips button .p-dot {
+        width: 17px; height: 17px; border-radius: 50%; flex: 0 0 auto;
+        box-shadow: inset -3px -4px 6px rgba(0, 0, 0, 0.28), 0 2px 5px rgba(20, 30, 50, 0.25);
+      }
+      .orbit-chips button:hover { border-color: rgba(0, 102, 179, 0.45); color: var(--blue); }
+      .orbit-chips button[aria-pressed="true"] { background: var(--blue); border-color: var(--blue); color: #fff; }
+      .teacher-detail .teacher { animation: detailIn 0.3s ease; }
+      @keyframes detailIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+      /* Hồ sơ hiện phía dưới, dạng gọn: tên + môn + nút Drive trên một hàng,
+         các file xếp thành chip ngang quấn hàng thay vì danh sách dọc dài */
+      .teacher-detail .teacher-empty {
+        margin: 0; padding: 12px 16px; font-size: 13.5px; color: var(--ink-3);
+        background: rgba(255, 255, 255, 0.6); border: 1px dashed var(--line); border-radius: var(--radius);
+      }
+      .teacher-detail .teacher { padding: 14px 16px 12px; }
+      .teacher-detail .teacher h3 { display: inline; font-size: 15.5px; }
+      .teacher-detail .teacher .t-subject { display: inline; margin: 0 0 0 8px; }
+      .teacher-detail .teacher .btn-drive {
+        float: right; margin-left: 12px; padding: 5px 12px;
+        font-size: 13px; min-height: 2rem;
+      }
+      .teacher-detail .teacher .t-files-title { clear: both; margin: 10px 0 5px; }
+      .teacher-detail .teacher .t-files { flex-direction: row; flex-wrap: wrap; gap: 6px; }
+      .teacher-detail .teacher .t-files .btn {
+        padding: 4px 11px; font-size: 12.5px; min-height: 2rem; border-radius: 999px;
+      }
+      .teacher-detail .teacher .t-note { margin-top: 8px; }
+      @media (max-width: 720px) {
+        .teacher-detail .teacher .btn-drive { float: none; display: flex; width: fit-content; margin: 8px 0 2px; }
+      }
+
+      /* ---------- Các cuộc thi: chi tiết dưới hệ hành tinh ---------- */
+      .plan-detail .plan-empty {
+        margin: 0 0 14px; padding: 12px 16px; font-size: 13.5px; color: var(--ink-3);
+        background: rgba(255, 255, 255, 0.6); border: 1px dashed var(--line); border-radius: var(--radius);
+      }
+      .plan-detail .plan-block { animation: detailIn 0.3s ease; margin-bottom: 18px; }
+
+      /* Hạ cấp khi không có WebGL: hành tinh CSS bấm được */
+      .orbit-fallback { position: absolute; inset: 0; }
+      .of-sun {
+        position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+        width: 88px; height: 88px; border-radius: 50%;
+        background: radial-gradient(circle at 34% 30%, #ffb37e, var(--orange) 62%, #d14e0e);
+        box-shadow: 0 0 44px rgba(242, 101, 34, 0.55), inset -10px -12px 24px rgba(120, 40, 0, 0.35);
+        display: flex; align-items: center; justify-content: center;
+        color: #fff; font-weight: 800; font-size: 13px; text-align: center; line-height: 1.25;
+      }
+      .of-planet {
+        position: absolute; transform: translate(-50%, -50%); border: 0; background: transparent;
+        cursor: pointer; padding: 4px; text-align: center; animation: heroFloat 6s ease-in-out infinite;
+      }
+      .of-planet .of-dot {
+        display: block; border-radius: 50%; margin: 0 auto 3px;
+        box-shadow: inset -6px -8px 14px rgba(0, 0, 0, 0.35), 0 10px 18px rgba(0, 0, 0, 0.35);
+      }
+      .of-planet .of-name { color: #fff; font-size: 11.5px; font-weight: 700; text-shadow: 0 1px 5px rgba(0, 0, 0, 0.75); white-space: nowrap; }
+      .of-planet.sel .of-dot { outline: 2px solid #ffd9a8; outline-offset: 3px; }
+      @media (max-width: 720px) {
+        .orbit-stage { height: 370px; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .teacher-detail .teacher { animation: none; }
+        .plan-detail .plan-block { animation: none; }
+        .of-planet { animation: none; }
+      }
+
+      /* ---------- Menu điều hướng trang ---------- */
+      .topnav {
+        position: sticky; top: 10px; z-index: 45;
+        display: flex; flex-wrap: wrap; gap: 4px; align-items: center;
+        background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+        box-shadow: var(--shadow); padding: 6px; margin-bottom: 18px;
+        backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      }
+      .topnav button {
+        border: 0; background: transparent; color: var(--ink-2); cursor: pointer;
+        padding: 6px 14px; border-radius: 9px; font-weight: 600; font-size: 14px; min-height: 2.25rem;
+      }
+      .topnav button:hover { color: var(--blue); }
+      .topnav button[aria-current="page"] { background: var(--blue); color: #fff; box-shadow: 0 2px 8px rgba(0,102,179,0.35); }
+      .back-link {
+        display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--line);
+        background: rgba(255,255,255,0.75); color: var(--blue); border-radius: 999px;
+        padding: 5px 13px; cursor: pointer; font-size: 13.5px; font-weight: 700; min-height: 2.25rem;
+        margin-bottom: 12px;
+      }
+      .back-link:hover { border-color: rgba(0,102,179,0.45); }
+
+      /* ---------- Footer ---------- */
       .credit { text-align: right; font-size: 12px; color: var(--ink-3); margin-top: 34px; }
       .credit .c1 { color: var(--blue); }
       .credit .c2 { color: var(--orange); font-weight: 600; }
       .credit .c3 { color: var(--green); }
-      .page-head .org { width: 100%; color: var(--ink-2); font-size: 14px; margin: 0; }
-      .data-note { color: var(--ink-3); font-size: 13px; margin: 0 0 12px; }
-      .node { margin-top: 4px; }
-      .node-head { margin: 2px 0 14px; }
-      .node-head h2 { font-size: 20px; margin: 0 0 2px; letter-spacing: -0.01em; }
-      .node-head p { margin: 0; color: var(--ink-2); font-size: 13.5px; }
-      .node-head .node-note { color: var(--ink-3); font-size: 12.5px; margin-top: 3px; }
-      .mark {
-        flex: 0 0 auto; width: 22px; height: 22px; margin-top: 1px; border-radius: 7px;
-        border: 2px solid rgba(28,36,48,0.28); background: #fff; position: relative;
+
+      /* ---------- Trang chủ: phong cách Meta + 3D ---------- */
+      .page-head h1 { font-size: 30px; }
+      .topnav { border-radius: 999px; padding: 5px; }
+      .topnav button { border-radius: 999px; padding: 7px 16px; }
+
+      .hero {
+        background:
+          radial-gradient(420px 240px at 92% 0%, rgba(242, 101, 34, 0.12), transparent 60%),
+          linear-gradient(120deg, rgba(0, 102, 179, 0.12), rgba(255, 255, 255, 0.55) 48%, rgba(22, 163, 74, 0.10)),
+          #ffffff;
+        border: 1px solid var(--line); border-radius: 24px; box-shadow: var(--shadow);
+        padding: 26px 28px; margin-bottom: 16px; overflow: hidden;
       }
-      .mark.done { background: var(--green); border-color: var(--green); }
-      .mark.done::after {
-        content: ""; position: absolute; left: 6px; top: 2.5px; width: 5px; height: 10px;
-        border: solid #fff; border-width: 0 2.5px 2.5px 0; transform: rotate(45deg);
+      .hero-title { font-size: 26px; line-height: 1.25; letter-spacing: -0.02em; margin: 0 0 8px; }
+      .hero-desc { color: var(--ink-2); font-size: 15px; line-height: 1.55; margin: 0 0 16px; max-width: 46ch; }
+      .hero-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+      .hero-actions .btn { border-radius: 999px; padding: 8px 18px; font-size: 14px; }
+      .hero-ghost { background: rgba(255, 255, 255, 0.85); }
+      .hero-chips { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 16px; font-size: 13px; color: var(--ink-2); font-weight: 600; }
+      .hero-chips span::before {
+        content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%;
+        background: var(--green); margin-right: 7px; vertical-align: 1px;
+      }
+      .hero-chips span:last-child::before { background: var(--orange); }
+      /* Hero dùng đúng form hệ hành tinh của mục Hồ sơ giáo viên:
+         khung .orbit-stage toàn chiều ngang + hàng chip tên bên dưới */
+      .hero .orbit-stage { margin-top: 18px; height: 400px; }
+      .hero .orbit-chips { margin-bottom: 2px; }
+      @keyframes heroFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+
+      /* Thẻ mục 3D: nghiêng theo chuột, các lớp nổi theo trục Z */
+      .nodes { perspective: 1100px; }
+      .node-card {
+        background: rgba(255, 255, 255, 0.94);
+        backdrop-filter: none; -webkit-backdrop-filter: none;
+        border-radius: 20px; padding: 20px;
+        transform-style: preserve-3d;
+        transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.2s ease;
+        box-shadow: 0 2px 4px rgba(20, 30, 50, 0.05), 0 18px 38px rgba(20, 30, 50, 0.10);
+      }
+      .node-card:hover {
+        border-color: rgba(0, 102, 179, 0.45);
+        box-shadow: 0 6px 10px rgba(20, 30, 50, 0.06), 0 30px 56px rgba(20, 30, 50, 0.16);
+      }
+      .node-card .n-icon {
+        display: inline-flex; align-items: center; justify-content: center;
+        width: 48px; height: 48px; border-radius: 15px; margin-bottom: 12px;
+        transform: translateZ(32px);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), inset 0 -8px 14px rgba(0, 0, 0, 0.10), 0 10px 18px rgba(20, 30, 50, 0.14);
+      }
+      .node-card .n-icon svg { width: 25px; height: 25px; }
+      .node-card .n-icon-blue { background: linear-gradient(145deg, #2f83c4, var(--blue)); color: #fff; }
+      .node-card .n-icon-orange { background: linear-gradient(145deg, #ff8a50, var(--orange)); color: #fff; }
+      .node-card h2 { transform: translateZ(22px); }
+      .node-card .n-label, .node-card .n-desc, .node-card .n-stats, .node-card .n-open, .node-card .bar { transform: translateZ(14px); }
+
+      @media (max-width: 720px) {
+        .hero { padding: 20px; }
+        .hero-title { font-size: 22px; }
+        .hero .orbit-stage { height: 340px; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .node-card { transition: none; }
       }
 
       [hidden] { display: none !important; }
@@ -270,42 +507,86 @@
   </head>
   <body>
     <div class="wrap">
-<header class="page-head">
+      <header class="page-head">
         <h1>Tổ KHTN</h1>
-        <p class="org">Tổ Khoa học tự nhiên &middot; Trường TH, THCS &amp; THPT FPT Hậu Giang</p>
         <p class="today" id="todayLine"></p>
+        <p class="org">Tổ Khoa học tự nhiên · Trường TH, THCS &amp; THPT FPT Hậu Giang — trung tâm quản lý các loại hồ sơ của Tổ.</p>
       </header>
+
       <nav class="topnav" aria-label="Menu chính">
-        <a href="#home" data-nav="home" aria-current="page">Trang chủ</a>
-        <a href="#node-cac-cuoc-thi" data-nav="cac-cuoc-thi">Các cuộc thi</a>
-        <a href="#node-ho-so-giao-vien" data-nav="ho-so-giao-vien">Hồ sơ giáo viên</a>
+        <button type="button" data-nav="home" aria-current="page">Trang chủ</button>
+        <button type="button" data-nav="thi">Các cuộc thi</button>
+        <button type="button" data-nav="hoso">Hồ sơ giáo viên</button>
       </nav>
-      <section id="view-home" aria-label="Trang chủ">
-        <div class="nodes">
-          <a class="node-card" href="#node-cac-cuoc-thi">
-            <span class="kicker">Mục hồ sơ</span>
-            <h2>Các cuộc thi</h2>
-            <p>Checklist tiến độ 2 kế hoạch: FAnRoC vòng loại nội bộ 2026–2027 và STEMPETITION cấp trường 2026–2027.</p>
-            <span class="prog" id="homeCompProg">FAnRoC 25 việc · STEMPETITION 36 việc</span>
-            <span class="go">Xem tiến độ →</span>
-          </a>
-          <a class="node-card" href="#node-ho-so-giao-vien">
-            <span class="kicker">Mục hồ sơ</span>
-            <h2>Hồ sơ giáo viên</h2>
-            <p>Hồ sơ từng giáo viên Tổ KHTN: syllabus, KHBD, phụ lục theo môn/khối — mở trực tiếp trên Drive.</p>
-            <span class="prog">8 giáo viên</span>
-            <span class="go">Xem hồ sơ →</span>
-          </a>
+
+      <div id="view-home">
+      <section class="hero" id="heroPanel" aria-label="Giới thiệu không gian Tổ KHTN">
+        <div class="hero-text">
+          <h2 class="hero-title">Xin chào! Đây là không gian chung của Tổ KHTN</h2>
+          <p class="hero-desc">Theo dõi tiến độ các cuộc thi và mở nhanh hồ sơ của từng giáo viên — hai mục là hai hành tinh bay quanh Tổ KHTN, bấm vào một hành tinh để mở mục đó.</p>
+          <div class="hero-actions">
+            <button type="button" class="btn btn-drive" data-nav="thi">Xem các cuộc thi</button>
+            <button type="button" class="btn btn-ghost hero-ghost" data-nav="hoso">Mở hồ sơ giáo viên</button>
+          </div>
+          <div class="hero-chips">
+            <span>2 kế hoạch thi đang theo dõi</span>
+            <span>Hồ sơ của 8 giáo viên</span>
+          </div>
         </div>
+        <div class="orbit-stage" id="heroOrbitStage">
+          <canvas id="heroOrbitCanvas"></canvas>
+          <div class="orbit-fallback" id="heroOrbitFallback" hidden></div>
+          <p class="orbit-now" id="heroOrbitNow"></p>
+          <p class="orbit-hint">Bấm vào một hành tinh để mở mục đó · kéo để xoay · đưa chuột / chạm vào khung thì hành tinh đứng yên cho dễ chọn</p>
+        </div>
+        <div class="orbit-chips" id="heroOrbitChips" role="group" aria-label="Mở mục"></div>
       </section>
-<section class="node" id="view-node-cac-cuoc-thi" aria-label="Các cuộc thi" hidden>
-      <a class="view-back" href="#home">← Về trang chủ</a>
-        <div class="node-head">
+      <nav class="nodes" aria-label="Các mục hồ sơ của Tổ">
+        <a class="node-card" href="#node-cac-cuoc-thi" data-goto="thi">
+          <span class="n-icon n-icon-blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg></span>
+          <span class="n-label">Mục hồ sơ</span>
           <h2>Các cuộc thi</h2>
-          <p>Điều phối kế hoạch &mdash; FAnRoC vòng loại nội bộ &middot; STEMPETITION cấp trường</p>
-          <p class="node-note">Bản hiển thị chỉ xem &mdash; không tick được; tiến độ do thầy cập nhật từ Muse rồi commit lên repo.</p>
+          <p class="n-desc">2 cuộc thi là 2 hành tinh 3D — chọn một hành tinh để xem checklist tiến độ của vòng loại nội bộ FAnRoC 2026–2027 và STEMPETITION cấp trường 2026–2027.</p>
+          <div class="n-stats">
+            <span class="n-pct" id="nodePct">0%</span>
+            <span class="n-count" id="nodeCount"></span>
+          </div>
+          <div class="bar"><i id="nodeBarFill"></i></div>
+          <span class="n-open">Mở mục Các cuộc thi →</span>
+        </a>
+        <a class="node-card" href="#node-ho-so-giao-vien" data-goto="hoso">
+          <span class="n-icon n-icon-orange"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg></span>
+          <span class="n-label">Mục hồ sơ</span>
+          <h2>Hồ sơ giáo viên</h2>
+          <p class="n-desc">8 giáo viên là 8 hành tinh 3D bay quanh Tổ KHTN — chọn một hành tinh để xem hồ sơ và mở từng file trên Drive.</p>
+          <div class="n-stats">
+            <span class="n-count">8 giáo viên</span>
+          </div>
+          <span class="n-open">Mở mục Hồ sơ giáo viên →</span>
+        </a>
+      </nav>
+      </div>
+
+      <section class="node" id="node-cac-cuoc-thi" aria-labelledby="nodeTitle" hidden>
+        <button type="button" class="back-link" data-nav="home">← Về trang chủ</button>
+        <div class="node-head">
+          <h2 id="nodeTitle">Các cuộc thi</h2>
+          <p class="n-meta">Theo dõi tiến độ từng việc của các kế hoạch thi.</p>
+          <p class="node-note">Bản hiển thị chỉ xem — không tick được; tiến độ do thầy cập nhật từ Muse rồi commit lên repo.</p>
         </div>
-      <p class="data-note" id="dataNote" hidden>Chưa có dữ liệu tiến độ.</p>
+        <p class="data-note" id="dataNote" hidden>Chưa có dữ liệu tiến độ.</p>
+
+        <div class="orbit-wrap" id="thiOrbitWrap" hidden>
+          <div class="orbit-stage" id="thiOrbitStage">
+            <canvas id="thiOrbitCanvas"></canvas>
+            <div class="orbit-fallback" id="thiOrbitFallback" hidden></div>
+            <p class="orbit-now" id="thiOrbitNow"></p>
+            <p class="orbit-hint">Bấm vào một hành tinh để xem checklist của cuộc thi đó · kéo để xoay · đưa chuột / chạm vào khung thì hành tinh đứng yên cho dễ chọn</p>
+          </div>
+          <div class="orbit-chips" id="thiOrbitChips" role="group" aria-label="Chọn cuộc thi"></div>
+          <div class="plan-detail" id="planDetail" aria-live="polite"></div>
+        </div>
+
       <div class="tabs" role="tablist" aria-label="Chế độ xem">
         <button role="tab" id="tab-overview" aria-selected="true" data-view="overview">Tổng quan</button>
         <button role="tab" id="tab-plan" aria-selected="false" data-view="plan">Theo kế hoạch</button>
@@ -349,34 +630,177 @@
       <section id="view-person" role="tabpanel" aria-labelledby="tab-person" hidden></section>
 
       </section>
-      <section class="node" id="view-node-ho-so-giao-vien" aria-label="Hồ sơ giáo viên" hidden>
-        <a class="view-back" href="#home">← Về trang chủ</a>
+
+      <section class="node" id="node-ho-so-giao-vien" aria-labelledby="nodeHsTitle" hidden>
+        <button type="button" class="back-link" data-nav="home">← Về trang chủ</button>
         <div class="node-head">
-          <h2>Hồ sơ giáo viên</h2>
-          <p>8 giáo viên Tổ KHTN — mỗi thẻ có nút Link thư mục Drive và link từng file hồ sơ, mở trực tiếp trên Drive.</p>
-          <p class="node-note">Bản hiển thị chỉ xem — hồ sơ do thầy cập nhật trên Drive.</p>
+          <h2 id="nodeHsTitle">Hồ sơ giáo viên</h2>
         </div>
-        <div class="teachers" id="teacherGrid"></div>
-        <div class="ref-block common-strip">
+
+        <div class="orbit-wrap" id="orbitWrap" hidden>
+          <div class="orbit-stage" id="orbitStage">
+            <canvas id="orbitCanvas"></canvas>
+            <div class="orbit-fallback" id="orbitFallback" hidden></div>
+            <p class="orbit-now" id="orbitNow"></p>
+            <p class="orbit-hint">Bấm vào một hành tinh để xem hồ sơ · kéo để xoay · đưa chuột / chạm vào khung thì hành tinh đứng yên cho dễ chọn</p>
+          </div>
+          <div class="orbit-chips" id="orbitChips" role="group" aria-label="Chọn giáo viên"></div>
+          <div class="teacher-detail" id="teacherDetail" aria-live="polite"></div>
+        </div>
+
+        <div class="teachers" id="teachersGrid">
+          <article class="teacher">
+            <h3>QuanLHK</h3>
+            <p class="t-subject">Tin học · Tổ trưởng chuyên môn</p>
+            <a class="btn btn-drive" href="https://drive.google.com/drive/folders/10WSg-arOiAVW9eUtEVjPEyE824wWkqoB" target="_blank" rel="noopener">Link thư mục Drive</a>
+            <p class="t-files-title">File quan trọng</p>
+            <div class="t-files">
+              <a class="btn btn-ghost" href="https://drive.google.com/file/d/16yvkb1gqLEdTJBAW1rAdK5749kktlhmg/view" target="_blank" rel="noopener">FCIA_Huong_dan_Kich_ban_FCIA_2026-2027.docx</a>
+              <a class="btn btn-ghost" href="https://drive.google.com/file/d/1becnaYtR09Pm9BM7PuHdqjM3-PXviPhs/view" target="_blank" rel="noopener">QuanLHK_DuGio 2627.docx</a>
+              <a class="btn btn-ghost" href="https://drive.google.com/file/d/1_jAMWmDw-0ml0H3t6TTYLbVRxWOtZE6d/view" target="_blank" rel="noopener">GG AI Studio OR MASTER PROMPT.docx</a>
+              <a class="btn btn-ghost" href="https://drive.google.com/file/d/1NS0YDAkqpJFMzET72AUdjhAuxoKwc8Nr/view" target="_blank" rel="noopener">tool/skill_tn.md</a>
+              <a class="btn btn-ghost" href="https://drive.google.com/file/d/1I5_tGyaTxQ9NNTg8TevN43UsM9Rvxy6D/view" target="_blank" rel="noopener">Smart/DAAI 11 Syllabus.xlsx</a>
+              <a class="btn btn-ghost" href="https://drive.google.com/file/d/1Ji-pvDaRn0kWSIbUYyM2-JL128P-v_AG/view" target="_blank" rel="noopener">Smart/DAAI 10 Syllabus.xlsx</a>
+              <a class="btn btn-ghost" href="https://drive.google.com/file/d/1LZQ_HJrX1qDl8TGeOieIqYccfibE5cdm/view" target="_blank" rel="noopener">Smart/Coding 8 Syllabus.xlsx</a>
+              <a class="btn btn-ghost" href="https://drive.google.com/file/d/1FG4q72O2-ZUFf2btCL9Gm99pjpwwjMRk/view" target="_blank" rel="noopener">Smart/Coding 7 Syllabus.xlsx</a>
+              <a class="btn btn-ghost" href="https://drive.google.com/file/d/1U2ic0ouimNsicRcmZdbZ-0F3-Ch_sibW/view" target="_blank" rel="noopener">Smart/Coding 6 Syllabus.xlsx</a>
+            </div>
+          </article>
+
+          <article class="teacher">
+            <h3>PhướcTH11</h3>
+            <p class="t-subject">Sinh học · KHTN · Công nghệ</p>
+            <a class="btn btn-drive" href="https://drive.google.com/drive/folders/17HBiGEWdXZ35wIk-gbt2sSXGxMWyhOBJ" target="_blank" rel="noopener">Link thư mục Drive</a>
+            <p class="t-files-title">File quan trọng</p>
+            <div class="t-files">
+              <a class="btn btn-ghost" href="https://drive.google.com/file/d/1J1gcPhzN-UsM1bH6w8P7mX_a9Jo_nzO6/view" target="_blank" rel="noopener">2026.2027_THPhuoc_Mục tiêu giảng dạy bộ môn.docx</a>
+              <a class="btn btn-ghost" href="https://drive.google.com/file/d/1DgX2V89nMvKySm8AasnYTOycj9J8YiZT/view" target="_blank" rel="noopener">2026.2027-FE-SYLLABUS-HKI.zip</a>
+              <a class="btn btn-ghost" href="https://drive.google.com/file/d/1NnMyAhP3Q33gtqLwZH8BQPKqYoL3ym5E/view" target="_blank" rel="noopener">2026.2027-FE-SYLLABUS-HKII.zip</a>
+              <a class="btn btn-ghost" href="https://drive.google.com/file/d/1l9audEBEYrWlDizplL2t3ALh38QSVtJX/view" target="_blank" rel="noopener">2026.2027-FE-SINHHOC-K10-PHULUC4.zip</a>
+              <a class="btn btn-ghost" href="https://drive.google.com/file/d/1PxUspZecWC-yaLPRTGHuHIZC7HNmfdT1/view" target="_blank" rel="noopener">2026.2027-FE-SINHHOC-K11-PHULUC4.zip</a>
+              <a class="btn btn-ghost" href="https://drive.google.com/file/d/1gAOVoUvK27in_eN4qY-ZASnK2PkE-s4P/view" target="_blank" rel="noopener">2026.2027-FE-KHTN-K8-PHULUC4.zip</a>
+              <a class="btn btn-ghost" href="https://drive.google.com/file/d/10DbociZU7paEjSCZBlviIFtm2uIBjeG7/view" target="_blank" rel="noopener">2026.2027-FE-CONGNGHE-K6-PHULUC4.zip</a>
+              <a class="btn btn-ghost" href="https://drive.google.com/file/d/1mWGMQ2w06S-h8vXUjbsAt8WpZlkWRKqC/view" target="_blank" rel="noopener">2026.2027-FE-CONGNGHE-K7-PHULUC4.zip</a>
+            </div>
+          </article>
+
+          <article class="teacher">
+            <h3>ĐăngPH25</h3>
+            <p class="t-subject">Toán</p>
+            <a class="btn btn-drive" href="https://drive.google.com/drive/folders/1IPz2nDFdmU8XzFB5jdiw-vxvffwuU-K3" target="_blank" rel="noopener">Link thư mục Drive</a>
+            <p class="t-files-title">File quan trọng</p>
+            <p class="t-files-title">K10</p>
+            <div class="t-files">
+              <a class="btn btn-ghost" href="https://drive.google.com/file/d/1wCO9ap88-JW0L6HFhUXi2U0MEton5EFR/view" target="_blank" rel="noopener">2026.2027-FE-PL1-TOAN-K10.doc</a>
+              <a class="btn btn-ghost" href="https://drive.google.com/file/d/1WbrzdEGrbkh2bJTE85H1jQj1hxjpwdbL/view" target="_blank" rel="noopener">2026.2027-FE-SYLLABUS-TOAN-K10.xlsx</a>
+              <a class="btn btn-ghost" href="https://drive.google.com/file/d/1hod6k2FzQ49Oo2OWwBqC_ca2pcGZEaxb/view" target="_blank" rel="noopener">2026.2027-FE-SYLLABUS-K10-HKI.xlsx</a>
+              <a class="btn btn-ghost" href="https://drive.google.com/file/d/1FjCz5RHwQClrrLbqv1OY72bT5eVS1_aq/view" target="_blank" rel="noopener">PL4-K10-2026-2027-Cả Năm.rar</a>
+            </div>
+            <p class="t-files-title">K8</p>
+            <div class="t-files">
+              <a class="btn btn-ghost" href="https://drive.google.com/file/d/1VVRgzUXC1e6N5cKneJZts6V9pY-oCvLU/view" target="_blank" rel="noopener">2026.2027-FE-SYLLABUS-K8-CANAM.xlsx</a>
+              <a class="btn btn-ghost" href="https://drive.google.com/file/d/1CQo939XJxUfvJMe31iBxdtQoOsr_Y77a/view" target="_blank" rel="noopener">2026.2027-FE-PL1-TOAN-K8.docx</a>
+              <a class="btn btn-ghost" href="https://drive.google.com/file/d/1US085Fgc44DaHszW5C6fPtUc8YGcHL4c/view" target="_blank" rel="noopener">2026.2027-FE-SYLLABUS-K8-HKI.xlsx</a>
+              <a class="btn btn-ghost" href="https://drive.google.com/file/d/1wgH3p2zn9Lik_kf9sWjaFBpmPyfzWgnp/view" target="_blank" rel="noopener">PL4-K8-2026-2027-HKI.rar</a>
+            </div>
+            <p class="t-files-title">K7</p>
+            <div class="t-files">
+              <a class="btn btn-ghost" href="https://drive.google.com/file/d/1co6SCHf_QnIaU83t4az9Ng8u3eS6Fngd/view" target="_blank" rel="noopener">2026.2027-FE-PL1-TOAN-K7.docx</a>
+              <a class="btn btn-ghost" href="https://drive.google.com/file/d/1zk928lonVFHUoDYGbVaKZAmgHqj8f37S/view" target="_blank" rel="noopener">2026.2027-FE-SYLLABUS-K7-CANAM.xlsx</a>
+              <a class="btn btn-ghost" href="https://drive.google.com/file/d/17ix_A-FAOotzPmhPXF3bv9TkwjxFPeWT/view" target="_blank" rel="noopener">2026.2027-FE-SYLLABUS-K7-HKI.xlsx</a>
+              <a class="btn btn-ghost" href="https://drive.google.com/file/d/1Hf3sKtTEvhSeQ7M97bnmil1XZ1lP0ukH/view" target="_blank" rel="noopener">PL4-K7-HKI-2026-2027.rar</a>
+            </div>
+            <p class="t-note">Ba file PL4 (K10, K8, K7) dạng .rar — Drive không xem trước được, bấm link để tải về xem.</p>
+          </article>
+
+          <article class="teacher">
+            <h3>HuyLHN4</h3>
+            <p class="t-subject">Vật lí · Công nghệ · Robotics</p>
+            <a class="btn btn-drive" href="https://drive.google.com/drive/folders/14YYd9aIqKnUWlMrd00ROmoGFmiAGYqqo" target="_blank" rel="noopener">Link thư mục Drive</a>
+            <p class="t-files-title">File quan trọng</p>
+            <div class="t-files">
+              <a class="btn btn-ghost" href="https://drive.google.com/file/d/108SWtynRvchKPf2-iyMZJchQ6ifVYgVO/view" target="_blank" rel="noopener">Syllabus_ROBO_Lop_6_2627.xlsx</a>
+              <a class="btn btn-ghost" href="https://drive.google.com/file/d/1H1ZV2kdgionTjuOPbI5L85NuTtn4Jut4/view" target="_blank" rel="noopener">Syllabus_VL11_HK1_26-27.xlsx</a>
+              <a class="btn btn-ghost" href="https://drive.google.com/file/d/1GXm6ojeXvseT8HCDaxyCzHaHBn0X_ATz/view" target="_blank" rel="noopener">PL1_VATLI11_26-27.docx</a>
+            </div>
+          </article>
+
+          <article class="teacher">
+            <h3>ThưPHA4</h3>
+            <p class="t-subject">Hóa học</p>
+            <a class="btn btn-drive" href="https://drive.google.com/drive/folders/1SDsKwPAZMexHldUKhTdfjSZJRNLKOJ32" target="_blank" rel="noopener">Link thư mục Drive</a>
+            <p class="t-files-title">File quan trọng</p>
+            <div class="t-files">
+              <a class="btn btn-ghost" href="https://drive.google.com/file/d/1CbdRnVgqytBsrUj9YbNJuAvtkoPQ-vDv/view" target="_blank" rel="noopener">2-PL1-KHDH BỘ MÔN HÓA 10, 11 2026-2027.docx</a>
+              <a class="btn btn-ghost" href="https://drive.google.com/file/d/1rVCeeS_74DQtT9b7a2JgE4rtGcNQHxvM/view" target="_blank" rel="noopener">Syllabus Hóa cả năm FSP_K10 và 11.xlsx</a>
+              <a class="btn btn-ghost" href="https://drive.google.com/file/d/1z6ms2YO1dfby6RdIl8hRflXbn2M0mQse/view" target="_blank" rel="noopener">PL4 KHBD HOA HOC6 2026-2027.docx</a>
+              <a class="btn btn-ghost" href="https://drive.google.com/file/d/1QBC5Rauu07MAi31O9LZaE0D_CTfafEz-/view" target="_blank" rel="noopener">2026.2027-HKI-FE-KHTN-K6-SYLLABUS.xlsx</a>
+            </div>
+          </article>
+
+          <article class="teacher">
+            <h3>NhưLTQ17</h3>
+            <p class="t-subject">Toán</p>
+            <a class="btn btn-drive" href="https://drive.google.com/drive/folders/1nyFaOlyuhWzHg82jh0bGzMZC8FCzh06N" target="_blank" rel="noopener">Link thư mục Drive</a>
+            <p class="t-files-title">File quan trọng</p>
+            <div class="t-files">
+              <a class="btn btn-ghost" href="https://drive.google.com/file/d/1SVhekzgYbRUrLAqi-S5SqpnskqYK3gp5/view" target="_blank" rel="noopener">2026.2027_NhuLTQ17_Mục tiêu giảng dạy bộ môn.docx</a>
+              <a class="btn btn-ghost" href="https://drive.google.com/file/d/1j-BomsDxLnX20d5jTfKCwERwWh-VuK6m/view" target="_blank" rel="noopener">2026.2027-FE-SYLLABUS-TOAN-K11.xlsx</a>
+              <a class="btn btn-ghost" href="https://drive.google.com/file/d/1bOCayb_-zATdXFAXD_BFH1uXJVAA5G_B/view" target="_blank" rel="noopener">2026.2027-FE-SYLLABUS-TOAN-K6.xlsx</a>
+            </div>
+          </article>
+
+          <article class="teacher">
+            <h3>LiemLT2</h3>
+            <p class="t-subject">Vật lí · Công nghệ · SMART/Robotics</p>
+            <a class="btn btn-drive" href="https://drive.google.com/drive/folders/1w-ub2bhmC_a4p_pIWx_MGOj7IQ4EfF_S" target="_blank" rel="noopener">Link thư mục Drive</a>
+            <p class="t-files-title">File quan trọng</p>
+            <div class="t-files">
+              <a class="btn btn-ghost" href="https://drive.google.com/file/d/1wdGHoXhfcwNEEuIdP3OhmfiYBOkvArmR/view" target="_blank" rel="noopener">Syllabus_VatLi_Lop_10_2627.xlsx</a>
+              <a class="btn btn-ghost" href="https://drive.google.com/file/d/1e7mlMQ43CSh-vMSwbRSjGUD888i6LD88/view" target="_blank" rel="noopener">Syllabus_CĐVatLi_Lop_10_2627.xlsx</a>
+              <a class="btn btn-ghost" href="https://drive.google.com/file/d/1WFBUPg_Gcs1RK9ix7eXXxzgjtOzM_b5g/view" target="_blank" rel="noopener">Syllabus_CN_Lop_8_2627.xlsx</a>
+              <a class="btn btn-ghost" href="https://drive.google.com/file/d/1cSbXaflkFr9wGbQcT0KOYp_y0TbCtagY/view" target="_blank" rel="noopener">Syllabus_ROBO(CMU)_Lop_10_2627.xlsx</a>
+            </div>
+            <p class="t-note">Chưa có file Vật lí lớp 6 và lớp 8 trong thư mục.</p>
+          </article>
+
+          <article class="teacher">
+            <h3>LuomTV</h3>
+            <p class="t-subject">Hóa học · KHTN (THCS)</p>
+            <a class="btn btn-drive" href="https://drive.google.com/drive/folders/1fBBc2zEG2L9IHomNUqKZ4Y0R3x09X92q" target="_blank" rel="noopener">Link thư mục Drive</a>
+            <p class="t-files-title">File quan trọng</p>
+            <div class="t-files">
+              <a class="btn btn-ghost" href="https://drive.google.com/file/d/1XQaiHmsI6vdlWe2uXeR2FSaL7m-vWxLo/view" target="_blank" rel="noopener">Syllabus Hóa cả năm FSP K11.xlsx</a>
+              <a class="btn btn-ghost" href="https://drive.google.com/file/d/1fImOGWnGkiHMLLnOu2UTxrayfBM4pTBj/view" target="_blank" rel="noopener">PL1-KHDH BỘ MÔN HÓA 10, 11 2026-2027.docx</a>
+              <a class="btn btn-ghost" href="https://drive.google.com/drive/folders/1EqWrdbjRSgAhRRYrk_W-MgDpFw-iydMf" target="_blank" rel="noopener">Thư mục KHTN 7 (phân môn Hóa)</a>
+              <a class="btn btn-ghost" href="https://drive.google.com/drive/folders/1PkdfeFgLBDk_axZc6C2pzntSM3uykoMD" target="_blank" rel="noopener">Thư mục KHTN 8 (phân môn Hóa)</a>
+            </div>
+            <p class="t-note">Có thêm thư mục cấp Tiểu học (Khối 1, 2, 3) — môn dạy chưa xác định được từ tên thư mục.</p>
+          </article>
+        </div>
+
+        <div class="ref-block">
           <h3>Tài liệu chung về giáo viên</h3>
-          <div class="actions">
-            <a class="btn btn-drive" href="https://drive.google.com/file/d/183kVi3dLTHNAK8PAB3yBa3GAtz4Ouw1Z/view" target="_blank" rel="noopener">Báo cáo nhiệm vụ GV tổ KHTN</a>
-            <a class="btn btn-ghost" href="https://drive.google.com/file/d/193JF4oAMUPXvaW-6Xy0rXgGuNlqZrP2v/view" target="_blank" rel="noopener">Phân công GV — Cuối HK1</a>
-            <a class="btn btn-ghost" href="https://drive.google.com/drive/folders/14YCpe7FkXrtBMJYyN0whY81YYoQKKhyt" target="_blank" rel="noopener">KHBD tích hợp NLS · NL AI</a>
+          <div class="t-files">
+            <a class="btn btn-drive" href="https://drive.google.com/file/d/183kVi3dLTHNAK8PAB3yBa3GAtz4Ouw1Z/view" target="_blank" rel="noopener">Bao cao nhiem vụ GV to KHTN.xlsx</a>
+            <a class="btn btn-ghost" href="https://drive.google.com/drive/folders/1jKzqOURo2bBSGPFSLjtC-b-L6jiPX4ih" target="_blank" rel="noopener">Thư mục Cuoi HK1 — PHÂN CÔNG GV - CHKI 2627.xlsx</a>
+            <a class="btn btn-ghost" href="https://drive.google.com/drive/folders/14YCpe7FkXrtBMJYyN0whY81YYoQKKhyt" target="_blank" rel="noopener">Thư mục KHBD tích hợp NLS NL AI</a>
           </div>
           <ul>
-            <li>Báo cáo nhiệm vụ GV: bảng tổng hợp nhiệm vụ đủ 8 GV (số tiết/tuần, môn/khối, kiêm nhiệm, bồi dưỡng HSG/STEM/NCKH, FCIA &amp; EduNext).</li>
-            <li>Phân công GV cuối HK1: file “PHÂN CÔNG GV - CHKI 2627.xlsx”.</li>
-            <li>KHBD tích hợp NLS · NL AI: tài liệu tập huấn + KHBD mẫu tích hợp năng lực số &amp; năng lực AI (7 file).</li>
+            <li>Bảng báo cáo nhiệm vụ tổng hợp đủ 8 giáo viên: số tiết/tuần, môn/khối phụ trách, kiêm nhiệm, bồi dưỡng HSG/STEM/NCKH, FCIA &amp; EduNext (dữ liệu gốc từ thư mục Khảo sát).</li>
+            <li>Thư mục Cuoi HK1 chứa bảng phân công giáo viên cuối HK1 2026–2027.</li>
+            <li>Thư mục KHBD tích hợp NLS NL AI: tài liệu tập huấn và KHBD mẫu tích hợp năng lực số &amp; năng lực AI.</li>
           </ul>
         </div>
       </section>
+
       <p class="credit"><span class="c1">Designed by</span> <span class="c2">QuanLHK</span> <span class="c3">(with AI)</span></p>
     </div>
+
     <script>
       "use strict";
 
-/* ================= DỮ LIỆU GỐC (2 file docx trên Drive) ================= */
+      /* ================= DỮ LIỆU GỐC (2 file docx trên Drive) ================= */
       var PLANS = [
         {
           id: "fanroc",
@@ -725,11 +1149,12 @@
         PLANS[1].notes.forEach(function (n) { host.appendChild(el("p", null, "• " + n)); });
       }
 
-      function renderPlanView() {
-        var host = document.getElementById("view-plan");
-        host.innerHTML = "";
-        var anyVisible = false;
-        PLANS.forEach(function (plan) {
+      /* Dựng khối chi tiết của một kế hoạch — dùng chung cho trang Theo kế hoạch
+         (applyFilter = true: tôn trọng bộ lọc / tìm kiếm) và khung chi tiết dưới
+         hệ hành tinh Các cuộc thi (applyFilter = false: hiện đủ mọi việc) */
+      function buildPlanBlock(plan, applyFilter) {
+        var hasVisible = false;
+        {
           var s = planStats(plan);
           var block = el("div", "plan-block");
           var head = el("div", "plan-head");
@@ -777,9 +1202,9 @@
           }
 
           plan.phases.forEach(function (phase) {
-            var visible = phase.tasks.filter(taskVisible);
+            var visible = applyFilter ? phase.tasks.filter(taskVisible) : phase.tasks.slice();
             if (!visible.length) return;
-            anyVisible = true;
+            hasVisible = true;
             var doneInPhase = phase.tasks.filter(isDone).length;
             var ph = el("div", "phase");
             var h = el("h3", null, phase.name);
@@ -790,7 +1215,18 @@
             ph.appendChild(list);
             block.appendChild(ph);
           });
-          host.appendChild(block);
+          return { block: block, hasVisible: hasVisible };
+        }
+      }
+
+      function renderPlanView() {
+        var host = document.getElementById("view-plan");
+        host.innerHTML = "";
+        var anyVisible = false;
+        PLANS.forEach(function (plan) {
+          var r = buildPlanBlock(plan, true);
+          if (r.hasVisible) anyVisible = true;
+          host.appendChild(r.block);
         });
         if (!anyVisible) {
           host.appendChild(el("div", "no-match", "Không có việc nào khớp bộ lọc / từ khoá hiện tại."));
@@ -909,15 +1345,110 @@
         }
       }
 
+      /* ================= CÁC CUỘC THI: HỆ HÀNH TINH =================
+         Mỗi cuộc thi là một hành tinh (giống hệ hành tinh Hồ sơ giáo viên):
+         chọn hành tinh / chip tên thì hiện checklist của cuộc thi đó phía dưới.
+         Cấu hình màu / quỹ đạo dùng chung cho cả cảnh 3D lẫn chip và bản hạ cấp CSS. */
+      var THI_PLANET_CFG = {
+        fanroc: { color: 0x0066b3, css: "#2f83c4", size: 0.60, orbit: 2.55, speed: 0.160, ring: false },
+        stempetition: { color: 0x16a34a, css: "#2ea36b", size: 0.60, orbit: 3.85, speed: 0.115, ring: true }
+      };
+      var selectedPlanId = null;
+      var thiChipBtns = [];
+
+      function buildThiChips() {
+        var host = document.getElementById("thiOrbitChips");
+        if (!host) return;
+        PLANS.forEach(function (plan) {
+          var cfg = THI_PLANET_CFG[plan.id];
+          var b = document.createElement("button");
+          b.type = "button";
+          b.setAttribute("aria-pressed", "false");
+          b.title = plan.title;
+          var dot = document.createElement("span");
+          dot.className = "p-dot";
+          dot.style.background = "radial-gradient(circle at 32% 28%, rgba(255,255,255,0.65), rgba(255,255,255,0) 46%), " + (cfg ? cfg.css : "#888");
+          b.appendChild(dot);
+          var label = document.createElement("span");
+          b.appendChild(label);
+          b.addEventListener("click", function () { selectPlan(plan.id); });
+          host.appendChild(b);
+          thiChipBtns.push({ plan: plan, btn: b, label: label });
+        });
+        updateThiChips();
+      }
+      function updateThiChips() {
+        thiChipBtns.forEach(function (c) {
+          var s = planStats(c.plan);
+          c.label.textContent = c.plan.short + " · " + s.done + "/" + s.total + " · " + s.pct + "%";
+          c.btn.setAttribute("aria-pressed", c.plan.id === selectedPlanId ? "true" : "false");
+        });
+      }
+
+      function renderPlanDetail() {
+        var host = document.getElementById("planDetail");
+        if (!host) return;
+        updateThiChips();
+        var nowEl = document.getElementById("thiOrbitNow");
+        host.innerHTML = "";
+        if (!selectedPlanId) {
+          host.appendChild(el("p", "plan-empty",
+            "Chưa chọn cuộc thi — bấm vào một hành tinh (hoặc chọn tên bên trên) để hiện checklist của cuộc thi đó tại đây."));
+          if (nowEl) nowEl.textContent = "Bấm vào một hành tinh để xem checklist bên dưới";
+          return;
+        }
+        var plan = PLANS.filter(function (p) { return p.id === selectedPlanId; })[0];
+        if (!plan) return;
+        host.appendChild(buildPlanBlock(plan, false).block);
+        var s = planStats(plan);
+        if (nowEl) {
+          nowEl.innerHTML = "";
+          nowEl.appendChild(document.createTextNode("Đang xem: "));
+          var b = document.createElement("b");
+          b.textContent = plan.short;
+          nowEl.appendChild(b);
+          nowEl.appendChild(document.createTextNode(" · " + s.done + "/" + s.total + " việc đã xong (" + s.pct + "%)"));
+        }
+      }
+
+      function selectPlan(id) {
+        if (!PLANS.some(function (p) { return p.id === id; })) return;
+        selectedPlanId = id;
+        renderPlanDetail();
+        if (window.thiOrbitSetSelected) window.thiOrbitSetSelected(id);
+        var host = document.getElementById("planDetail");
+        if (host && host.scrollIntoView) {
+          var reducedQ = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+          host.scrollIntoView({ behavior: reducedQ ? "auto" : "smooth", block: "nearest" });
+        }
+      }
+      window.thiSelectPlan = selectPlan;
+
+      function renderNodeSummary() {
+        var total = 0, done = 0;
+        PLANS.forEach(function (p) {
+          var s = planStats(p);
+          total += s.total; done += s.done;
+        });
+        var pct = total ? Math.round(done / total * 100) : 0;
+        document.getElementById("nodePct").textContent = pct + "%";
+        document.getElementById("nodeCount").textContent =
+          done + "/" + total + " việc đã xong · " + PLANS.length + " kế hoạch";
+        document.getElementById("nodeBarFill").style.width = pct + "%";
+      }
+
       function renderAll() {
+        renderNodeSummary();
+        if (window.heroOrbitRefresh) window.heroOrbitRefresh();
         renderCards();
         renderAlerts();
         renderPlanView();
         renderPersonView();
+        renderPlanDetail();
       }
 
       /* ================= SỰ KIỆN ================= */
-      /* Bấm link trong dòng việc: mở link ở tab mới (bản chỉ xem, không tick) */
+      /* Bấm link trong dòng việc: mở link ở tab mới */
       document.addEventListener("click", function (e) {
         var a = e.target.closest ? e.target.closest("a.task-link") : null;
         if (!a) return;
@@ -952,486 +1483,1135 @@
         renderPersonView();
       });
 
-            /* ================= HỒ SƠ GIÁO VIÊN (chỉ xem — link Drive) ================= */
-      var TEACHERS = [
-  {
-    "code": "QuanLHK",
-    "role": "Tổ trưởng chuyên môn",
-    "subject": "Tin học",
-    "folder": "https://drive.google.com/drive/folders/10WSg-arOiAVW9eUtEVjPEyE824wWkqoB",
-    "groups": [
-      {
-        "label": null,
-        "files": [
-          {
-            "name": "FCIA_Huong_dan_Kich_ban_FCIA_2026-2027.docx",
-            "url": "https://drive.google.com/file/d/16yvkb1gqLEdTJBAW1rAdK5749kktlhmg/view"
-          },
-          {
-            "name": "QuanLHK_DuGio 2627.docx",
-            "url": "https://drive.google.com/file/d/1becnaYtR09Pm9BM7PuHdqjM3-PXviPhs/view"
-          },
-          {
-            "name": "GG AI Studio OR MASTER PROMPT.docx",
-            "url": "https://drive.google.com/file/d/1_jAMWmDw-0ml0H3t6TTYLbVRxWOtZE6d/view"
-          },
-          {
-            "name": "DAAI 11 Syllabus.xlsx",
-            "url": "https://drive.google.com/file/d/1I5_tGyaTxQ9NNTg8TevN43UsM9Rvxy6D/view"
-          },
-          {
-            "name": "DAAI 10 Syllabus.xlsx",
-            "url": "https://drive.google.com/file/d/1Ji-pvDaRn0kWSIbUYyM2-JL128P-v_AG/view"
-          },
-          {
-            "name": "Coding 8 Syllabus.xlsx",
-            "url": "https://drive.google.com/file/d/1LZQ_HJrX1qDl8TGeOieIqYccfibE5cdm/view"
-          },
-          {
-            "name": "Coding 7 Syllabus.xlsx",
-            "url": "https://drive.google.com/file/d/1FG4q72O2-ZUFf2btCL9Gm99pjpwwjMRk/view"
-          },
-          {
-            "name": "Coding 6 Syllabus.xlsx",
-            "url": "https://drive.google.com/file/d/1U2ic0ouimNsicRcmZdbZ-0F3-Ch_sibW/view"
-          },
-          {
-            "name": "skill_tn.md",
-            "url": "https://drive.google.com/file/d/1NS0YDAkqpJFMzET72AUdjhAuxoKwc8Nr/view"
-          }
-        ]
-      }
-    ]
-  },
-  {
-    "code": "PhuocTH11",
-    "role": null,
-    "subject": "Sinh học · KHTN · Công nghệ",
-    "folder": "https://drive.google.com/drive/folders/17HBiGEWdXZ35wIk-gbt2sSXGxMWyhOBJ",
-    "groups": [
-      {
-        "label": null,
-        "files": [
-          {
-            "name": "2026.2027_THPhuoc_Mục tiêu giảng dạy bộ môn.docx",
-            "url": "https://drive.google.com/file/d/1J1gcPhzN-UsM1bH6w8P7mX_a9Jo_nzO6/view"
-          },
-          {
-            "name": "2026.2027-FE-SYLLABUS-HKI.zip",
-            "url": "https://drive.google.com/file/d/1DgX2V89nMvKySm8AasnYTOycj9J8YiZT/view"
-          },
-          {
-            "name": "2026.2027-FE-SYLLABUS-HKII.zip",
-            "url": "https://drive.google.com/file/d/1NnMyAhP3Q33gtqLwZH8BQPKqYoL3ym5E/view"
-          },
-          {
-            "name": "2026.2027-FE-SINHHOC-K11-PHULUC4.zip",
-            "url": "https://drive.google.com/file/d/1PxUspZecWC-yaLPRTGHuHIZC7HNmfdT1/view"
-          },
-          {
-            "name": "2026.2027-FE-SINHHOC-K10-PHULUC4.zip",
-            "url": "https://drive.google.com/file/d/1l9audEBEYrWlDizplL2t3ALh38QSVtJX/view"
-          },
-          {
-            "name": "2026.2027-FE-KHTN-K8-PHULUC4.zip",
-            "url": "https://drive.google.com/file/d/1gAOVoUvK27in_eN4qY-ZASnK2PkE-s4P/view"
-          },
-          {
-            "name": "2026.2027-FE-CONGNGHE-K7-PHULUC4.zip",
-            "url": "https://drive.google.com/file/d/1mWGMQ2w06S-h8vXUjbsAt8WpZlkWRKqC/view"
-          },
-          {
-            "name": "2026.2027-FE-CONGNGHE-K6-PHULUC4.zip",
-            "url": "https://drive.google.com/file/d/10DbociZU7paEjSCZBlviIFtm2uIBjeG7/view"
-          }
-        ]
-      }
-    ]
-  },
-  {
-    "code": "DangPH25",
-    "role": null,
-    "subject": "Toán",
-    "folder": "https://drive.google.com/drive/folders/1IPz2nDFdmU8XzFB5jdiw-vxvffwuU-K3",
-    "groups": [
-      {
-        "label": "Toán 10",
-        "files": [
-          {
-            "name": "2026.2027-FE-PL1-TOAN-K10.doc",
-            "url": "https://drive.google.com/file/d/1wCO9ap88-JW0L6HFhUXi2U0MEton5EFR/view"
-          },
-          {
-            "name": "2026.2027-FE-PL3-TOAN-K10.doc",
-            "url": "https://drive.google.com/file/d/1J2_dp-XiFKM_LpjNpLfE3tlRnYS6PSAZ/view"
-          },
-          {
-            "name": "2026.2027-FE-SYLLABUS-K10-HKI.xlsx",
-            "url": "https://drive.google.com/file/d/1hod6k2FzQ49Oo2OWwBqC_ca2pcGZEaxb/view"
-          },
-          {
-            "name": "2026.2027-FE-SYLLABUS-TOAN-K10.xlsx",
-            "url": "https://drive.google.com/file/d/1WbrzdEGrbkh2bJTE85H1jQj1hxjpwdbL/view"
-          },
-          {
-            "name": "PL4-K10-2026-2027-Cả Năm.rar",
-            "url": "https://drive.google.com/file/d/1FjCz5RHwQClrrLbqv1OY72bT5eVS1_aq/view"
-          }
-        ]
-      },
-      {
-        "label": "Toán 8",
-        "files": [
-          {
-            "name": "2026.2027-FE-PL1-TOAN-K8.docx",
-            "url": "https://drive.google.com/file/d/1CQo939XJxUfvJMe31iBxdtQoOsr_Y77a/view"
-          },
-          {
-            "name": "2026.2027-FE-PL3-TOAN-K8.docx",
-            "url": "https://drive.google.com/file/d/1TeTEpLHrd913NcM54pyXM-z0cOeC-olq/view"
-          },
-          {
-            "name": "2026.2027-FE-SYLLABUS-K8-CANAM.xlsx",
-            "url": "https://drive.google.com/file/d/1VVRgzUXC1e6N5cKneJZts6V9pY-oCvLU/view"
-          },
-          {
-            "name": "2026.2027-FE-SYLLABUS-K8-HKI.xlsx",
-            "url": "https://drive.google.com/file/d/1US085Fgc44DaHszW5C6fPtUc8YGcHL4c/view"
-          },
-          {
-            "name": "PL4-K8-2026-2027-HKI.rar",
-            "url": "https://drive.google.com/file/d/1wgH3p2zn9Lik_kf9sWjaFBpmPyfzWgnp/view"
-          }
-        ]
-      },
-      {
-        "label": "Toán 7",
-        "files": [
-          {
-            "name": "2026.2027-FE-PL1-TOAN-K7.docx",
-            "url": "https://drive.google.com/file/d/1co6SCHf_QnIaU83t4az9Ng8u3eS6Fngd/view"
-          },
-          {
-            "name": "2026.2027-FE-PL3-TOAN-K7.docx",
-            "url": "https://drive.google.com/file/d/1PIhFG924PDsOwvTnWsLBym5vS3ICv6tD/view"
-          },
-          {
-            "name": "2026.2027-FE-SYLLABUS-K7-CANAM.xlsx",
-            "url": "https://drive.google.com/file/d/1zk928lonVFHUoDYGbVaKZAmgHqj8f37S/view"
-          },
-          {
-            "name": "2026.2027-FE-SYLLABUS-K7-HKI.xlsx",
-            "url": "https://drive.google.com/file/d/17ix_A-FAOotzPmhPXF3bv9TkwjxFPeWT/view"
-          },
-          {
-            "name": "PL4-K7-HKI-2026-2027.rar",
-            "url": "https://drive.google.com/file/d/1Hf3sKtTEvhSeQ7M97bnmil1XZ1lP0ukH/view"
-          }
-        ]
-      }
-    ]
-  },
-  {
-    "code": "HuyLHN4",
-    "role": null,
-    "subject": "Vật lí · Công nghệ · Robotics",
-    "folder": "https://drive.google.com/drive/folders/14YYd9aIqKnUWlMrd00ROmoGFmiAGYqqo",
-    "groups": [
-      {
-        "label": null,
-        "files": [
-          {
-            "name": "Syllabus_ ROBO_Lop_6_2627.xlsx",
-            "url": "https://drive.google.com/file/d/108SWtynRvchKPf2-iyMZJchQ6ifVYgVO/view"
-          },
-          {
-            "name": "Syllabus_VL11_HK1_26-27.xlsx",
-            "url": "https://drive.google.com/file/d/1H1ZV2kdgionTjuOPbI5L85NuTtn4Jut4/view"
-          },
-          {
-            "name": "Syllabus_VL11_HK2_26-27.xlsx",
-            "url": "https://drive.google.com/file/d/1obVTtb57FB89--EJyxMuvprhvC2bx_u0/view"
-          },
-          {
-            "name": "Syllabus_CDVL11_HKI_26-27.xlsx",
-            "url": "https://drive.google.com/file/d/1RxAJHke09YB9kF7ixPz023KKIjEt7sVF/view"
-          },
-          {
-            "name": "Syllabus_CDVL11_HKII_26-27.xlsx",
-            "url": "https://drive.google.com/file/d/1NvAuuuyo7mYucFG3OBGGHlbHnE0btcc1/view"
-          },
-          {
-            "name": "Syllabus_CN8_HK1_26-27.xlsx",
-            "url": "https://drive.google.com/file/d/1xeiQOUftDrfdNigbKvdppDerSf6UDHhD/view"
-          },
-          {
-            "name": "Syllabus_CN8_HK2_26-27.xlsx",
-            "url": "https://drive.google.com/file/d/1XDnsOX0v_OvKXVxfCaEe6xP7MtfmjxqO/view"
-          },
-          {
-            "name": "PL1_VATLI11_26-27.docx",
-            "url": "https://drive.google.com/file/d/1GXm6ojeXvseT8HCDaxyCzHaHBn0X_ATz/view"
-          },
-          {
-            "name": "PL3_VATLI11_26-27.docx",
-            "url": "https://drive.google.com/file/d/1S87bvNBZ0KYdBFbuAJePh-GKW1vRicut/view"
-          }
-        ]
-      }
-    ]
-  },
-  {
-    "code": "ThuPHA4",
-    "role": null,
-    "subject": "Hóa học",
-    "folder": "https://drive.google.com/drive/folders/1SDsKwPAZMexHldUKhTdfjSZJRNLKOJ32",
-    "groups": [
-      {
-        "label": null,
-        "files": [
-          {
-            "name": "2-PL1-KHDH BỘ MÔN HÓA 10, 11  2026-2027.docx",
-            "url": "https://drive.google.com/file/d/1CbdRnVgqytBsrUj9YbNJuAvtkoPQ-vDv/view"
-          },
-          {
-            "name": "Syllabus Hóa cả năm  FSP_K10 và 11.xlsx",
-            "url": "https://drive.google.com/file/d/1rVCeeS_74DQtT9b7a2JgE4rtGcNQHxvM/view"
-          },
-          {
-            "name": "PL4 KHBD HOA HOC6 2026 - 2027.docx",
-            "url": "https://drive.google.com/file/d/1z6ms2YO1dfby6RdIl8hRflXbn2M0mQse/view"
-          },
-          {
-            "name": "2026.2027-HKI-FE-KHTN-K6-SYLLABUS.xlsx",
-            "url": "https://drive.google.com/file/d/1QBC5Rauu07MAi31O9LZaE0D_CTfafEz-/view"
-          },
-          {
-            "name": "2026.2027-HKII-FE-KHTN-K6-SYLLABUS.xlsx",
-            "url": "https://drive.google.com/file/d/1U4edyzOEcdxkMKjYXFjWPPxEs0t2K6Fu/view"
-          },
-          {
-            "name": "2026.2027-FE-KHTN-K6-PHULUC1.doc",
-            "url": "https://drive.google.com/file/d/1Tu_VBmR0XFzP5pYCtBBtgTGqxsvMUD7T/view"
-          },
-          {
-            "name": "2026.2027-FE-KHTN-K6-PHULUC3.doc",
-            "url": "https://drive.google.com/file/d/1FNj_rzHM6N2u83DPF87Qa0gLto9y3BuD/view"
-          }
-        ]
-      }
-    ]
-  },
-  {
-    "code": "NhuLTQ17",
-    "role": null,
-    "subject": "Toán",
-    "folder": "https://drive.google.com/drive/folders/1nyFaOlyuhWzHg82jh0bGzMZC8FCzh06N",
-    "groups": [
-      {
-        "label": null,
-        "files": [
-          {
-            "name": "2026.2027_NhuLTQ17_Mục tiêu giảng dạy bộ môn.docx",
-            "url": "https://drive.google.com/file/d/1SVhekzgYbRUrLAqi-S5SqpnskqYK3gp5/view"
-          },
-          {
-            "name": "2026.2027-FE-SYLLABUS-TOAN-K11.xlsx",
-            "url": "https://drive.google.com/file/d/1j-BomsDxLnX20d5jTfKCwERwWh-VuK6m/view"
-          },
-          {
-            "name": "2026.2027-FE-SYLLABUS-TOAN-K6.xlsx",
-            "url": "https://drive.google.com/file/d/1bOCayb_-zATdXFAXD_BFH1uXJVAA5G_B/view"
-          },
-          {
-            "name": "2026.2027-HK1-FE-SYLLABUS-TOAN.zip",
-            "url": "https://drive.google.com/file/d/1LWqhgjcbVbG816eMe0YotJPSPfmlisdl/view"
-          },
-          {
-            "name": "2026.2027-HK2-FE-SYLLABUS-TOAN.zip",
-            "url": "https://drive.google.com/file/d/11ohTvef6bpQH5K-iOGzc-kGUb5-r5feo/view"
-          },
-          {
-            "name": "2026.2027-FE-PL3-CDTOAN-K10.doc",
-            "url": "https://drive.google.com/file/d/1i8om89sRlw0kbgN61oQOtcDUarXEjsUS/view"
-          }
-        ]
-      }
-    ]
-  },
-  {
-    "code": "LiemLT2",
-    "role": null,
-    "subject": "Vật lí · Công nghệ · SMART / Robotics",
-    "folder": "https://drive.google.com/drive/folders/1w-ub2bhmC_a4p_pIWx_MGOj7IQ4EfF_S",
-    "groups": [
-      {
-        "label": "Syllabus tổng hợp HK1",
-        "files": [
-          {
-            "name": "Syllabus_VatLi_Lop_10_2627.xlsx",
-            "url": "https://drive.google.com/file/d/1wdGHoXhfcwNEEuIdP3OhmfiYBOkvArmR/view"
-          },
-          {
-            "name": "Syllabus_ CĐVatLi_Lop_10_2627.xlsx",
-            "url": "https://drive.google.com/file/d/1e7mlMQ43CSh-vMSwbRSjGUD888i6LD88/view"
-          },
-          {
-            "name": "Syllabus_ VatLi_Lop_11_2627.xlsx",
-            "url": "https://drive.google.com/file/d/1DGzbGJtj6u5LPQmllqfU2f4qs9EscpoI/view"
-          },
-          {
-            "name": "Syllabus_ CĐVatLi_Lop_11_2627.xlsx",
-            "url": "https://drive.google.com/file/d/1p35-9IaiCZTtUk6yeT7WmJfls8RcrnTD/view"
-          },
-          {
-            "name": "Syllabus_ CN_Lop_8_2627.xlsx",
-            "url": "https://drive.google.com/file/d/1WFBUPg_Gcs1RK9ix7eXXxzgjtOzM_b5g/view"
-          },
-          {
-            "name": "Syllabus_ ROBO(CMU)_Lop_10_2627.xlsx",
-            "url": "https://drive.google.com/file/d/1cSbXaflkFr9wGbQcT0KOYp_y0TbCtagY/view"
-          },
-          {
-            "name": "Syllabus_ ROBO_Lop_7_2627.xlsx",
-            "url": "https://drive.google.com/file/d/1n_LPqJzM14-sg9wech9j-BPAX9_ridsq/view"
-          },
-          {
-            "name": "Syllabus_ ROBO_Lop_6_2627.xlsx",
-            "url": "https://drive.google.com/file/d/1XFNFThwKOTRDxjSYU6Qri91HI50UuwLm/view"
-          },
-          {
-            "name": "Syllabus_ ROBO_Lop_8_2627..xlsx",
-            "url": "https://drive.google.com/file/d/1CIAFHdjvfO74SOyj8EkJJcpJFEDa28BZ/view"
-          },
-          {
-            "name": "Syllabus_ ROBO(CMU)_Lop_11_2627.xlsx",
-            "url": "https://drive.google.com/file/d/1KqI1Re5smmr8axpOwC2AUv4_BJ8Romqm/view"
-          }
-        ]
-      },
-      {
-        "label": "PL1 / PL3 — Vật lí 10",
-        "files": [
-          {
-            "name": "PL1_VATLI_CĐ_Lop_10_2627_v2.docx",
-            "url": "https://drive.google.com/file/d/1BHi-fQb36bv2fnRzGz-HIKRXBbGiU90m/view"
-          },
-          {
-            "name": "PL3_VATLI_CĐ_Lop_10_2627_v2.docx",
-            "url": "https://drive.google.com/file/d/1fPZuCSPMv-nMv_4k2P2wjQMhV4B1VlGe/view"
-          }
-        ]
-      }
-    ]
-  },
-  {
-    "code": "LuomTV",
-    "role": null,
-    "subject": "Hóa học · Tiểu học (chưa rõ môn)",
-    "folder": "https://drive.google.com/drive/folders/1fBBc2zEG2L9IHomNUqKZ4Y0R3x09X92q",
-    "groups": [
-      {
-        "label": null,
-        "files": [
-          {
-            "name": "Syllabus Hóa cả năm FSP K11.xlsx",
-            "url": "https://drive.google.com/file/d/1XQaiHmsI6vdlWe2uXeR2FSaL7m-vWxLo/view"
-          },
-          {
-            "name": "PL1-KHDH BỘ MÔN HÓA 10, 11  2026-2027.docx",
-            "url": "https://drive.google.com/file/d/1fImOGWnGkiHMLLnOu2UTxrayfBM4pTBj/view"
-          }
-        ]
-      },
-      {
-        "label": "Thư mục KHTN THCS",
-        "files": [
-          {
-            "name": "KHTN 7 (phân môn Hóa)",
-            "url": "https://drive.google.com/drive/folders/1EqWrdbjRSgAhRRYrk_W-MgDpFw-iydMf"
-          },
-          {
-            "name": "KHTN 8 (phân môn hóa)",
-            "url": "https://drive.google.com/drive/folders/1PkdfeFgLBDk_axZc6C2pzntSM3uykoMD"
-          }
-        ]
-      }
-    ]
-  }
-];
-      function renderTeachers() {
-        var host = document.getElementById("teacherGrid");
-        if (!host) return;
-        host.innerHTML = "";
-        TEACHERS.forEach(function (t) {
-          var card = el("article", "teacher");
-          var head = el("div", "teacher-head");
-          head.appendChild(el("h3", null, t.code));
-          if (t.role) head.appendChild(el("span", "p-role", t.role));
-          card.appendChild(head);
-          card.appendChild(el("p", "t-sub", t.subject));
-          var actions = el("div", "actions");
-          var a = el("a", "btn btn-drive", "Link thư mục Drive");
-          a.href = t.folder; a.target = "_blank"; a.rel = "noopener";
-          actions.appendChild(a);
-          card.appendChild(actions);
-          (t.groups || []).forEach(function (g) {
-            var ul = el("ul", "t-files");
-            if (g.label) ul.appendChild(el("li", "t-group", g.label));
-            g.files.forEach(function (f) {
-              var li = document.createElement("li");
-              var lk = el("a", null, f.name);
-              lk.href = f.url; lk.target = "_blank"; lk.rel = "noopener";
-              li.appendChild(lk);
-              ul.appendChild(li);
-            });
-            card.appendChild(ul);
-          });
-          host.appendChild(card);
+      /* ================= ĐIỀU HƯỚNG TRANG (menu) =================
+         Trang chủ chỉ gồm menu + 2 thẻ mục; mỗi mục mở thành trang xem riêng. */
+      var VIEWS = { home: "view-home", thi: "node-cac-cuoc-thi", hoso: "node-ho-so-giao-vien" };
+      function showView(name, push) {
+        if (!VIEWS[name]) name = "home";
+        Object.keys(VIEWS).forEach(function (k) {
+          document.getElementById(VIEWS[k]).hidden = k !== name;
         });
-      }
-
-      /* ================= CHUYỂN TRANG (menu) ================= */
-      function showView(name) {
-        var map = { home: "view-home", "cac-cuoc-thi": "view-node-cac-cuoc-thi", "ho-so-giao-vien": "view-node-ho-so-giao-vien" };
-        Object.keys(map).forEach(function (k) {
-          document.getElementById(map[k]).hidden = k !== name;
+        document.querySelectorAll("[data-nav]").forEach(function (b) {
+          if (b.getAttribute("data-nav") === name) b.setAttribute("aria-current", "page");
+          else b.removeAttribute("aria-current");
         });
-        document.querySelectorAll(".topnav a").forEach(function (a) {
-          if (a.getAttribute("data-nav") === name) a.setAttribute("aria-current", "page");
-          else a.removeAttribute("aria-current");
-        });
+        if (push !== false) {
+          try {
+            history.replaceState(null, "", name === "home" ? location.pathname + location.search : "#" + VIEWS[name]);
+          } catch (e) {}
+        }
         window.scrollTo(0, 0);
       }
-      function route() {
-        var h = (location.hash || "").replace(/^#/, "");
-        if (h === "node-cac-cuoc-thi") showView("cac-cuoc-thi");
-        else if (h === "node-ho-so-giao-vien") showView("ho-so-giao-vien");
-        else showView("home");
-      }
-      function renderHome() {
-        var host = document.getElementById("homeCompProg");
-        if (!host) return;
-        host.textContent = PLANS.map(function (plan) {
-          var s = planStats(plan);
-          return plan.short + " " + s.done + "/" + s.total + " (" + s.pct + "%)";
-        }).join(" · ");
-      }
-      window.addEventListener("hashchange", route);
+      window.showView = showView;
+      document.querySelectorAll("[data-nav]").forEach(function (b) {
+        b.addEventListener("click", function () { showView(b.getAttribute("data-nav")); });
+      });
+      document.querySelectorAll("[data-goto]").forEach(function (a) {
+        a.addEventListener("click", function (e) {
+          e.preventDefault();
+          showView(a.getAttribute("data-goto"));
+        });
+      });
 
       /* ================= KHỞI TẠO ================= */
       var DOW = ["Chủ nhật", "Thứ Hai", "Thứ Ba", "Thứ Tư", "Thứ Năm", "Thứ Sáu", "Thứ Bảy"];
       function pad(n) { return (n < 10 ? "0" : "") + n; }
       document.getElementById("todayLine").innerHTML =
         "Hôm nay: <b>" + DOW[now.getDay()] + ", " + pad(now.getDate()) + "/" + pad(now.getMonth() + 1) + "/" + now.getFullYear() + "</b>";
-      renderTeachers();
-      route();
+      buildThiChips();
+      renderNotes();
+      /* Mở thẳng mục tương ứng nếu địa chỉ có #node-… (link cũ vẫn dùng được) */
+      var startHash = (location.hash || "").replace(/^#/, "");
+      var startView = "home";
+      Object.keys(VIEWS).forEach(function (k) { if (VIEWS[k] === startHash) startView = k; });
+      showView(startView, false);
       loadTicks().then(function () {
         document.getElementById("dataNote").hidden = ticksLoaded;
-        renderNotes();
         renderAll();
-        renderHome();
       });
-        </script>
+    </script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.149.0/three.min.js"></script>
+    <script>
+      (function () {
+        "use strict";
+        var reduced = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+
+        /* ===== Nghiêng 3D thật cho 2 thẻ mục (perspective + rotateX/rotateY) ===== */
+        var finePointer = !!(window.matchMedia && window.matchMedia("(pointer: fine)").matches);
+        if (finePointer && !reduced) {
+          document.querySelectorAll(".node-card").forEach(function (card) {
+            card.addEventListener("mousemove", function (e) {
+              var r = card.getBoundingClientRect();
+              var px = (e.clientX - r.left) / r.width - 0.5;
+              var py = (e.clientY - r.top) / r.height - 0.5;
+              card.style.transform =
+                "perspective(950px) rotateX(" + (-py * 9).toFixed(2) + "deg) rotateY(" +
+                (px * 11).toFixed(2) + "deg) translateY(-3px)";
+            });
+            card.addEventListener("mouseleave", function () { card.style.transform = ""; });
+          });
+        }
+
+        /* ===== Hero trang chủ: hệ hành tinh CÙNG FORM Hồ sơ giáo viên =====
+           Mặt trời "Tổ KHTN" ở giữa; 2 hành tinh là 2 mục con — Các cuộc thi
+           (xanh dương) và Hồ sơ giáo viên (xanh lá). Bấm hành tinh / chip tên
+           thì mở mục đó. Khung .orbit-stage, hàng chip tên, vùng bấm vô hình
+           lớn, đứng yên khi đưa chuột vào và bản hạ cấp CSS dùng đúng cùng
+           cơ chế với hệ hành tinh Hồ sơ giáo viên và Các cuộc thi. */
+        var heroStage = document.getElementById("heroOrbitStage");
+        var heroCanvas = document.getElementById("heroOrbitCanvas");
+        var heroFallbackEl = document.getElementById("heroOrbitFallback");
+        var heroNowEl = document.getElementById("heroOrbitNow");
+        var heroChipsHost = document.getElementById("heroOrbitChips");
+        var homeViewEl = document.getElementById("view-home");
+        var HERO_ITEMS = [
+          { view: "thi", name: "Các cuộc thi", color: 0x0066b3, css: "#2f83c4", size: 0.62, orbit: 2.60, speed: 0.150, ring: false },
+          { view: "hoso", name: "Hồ sơ giáo viên", color: 0x16a34a, css: "#2ea36b", size: 0.62, orbit: 3.90, speed: 0.110, ring: true }
+        ];
+        function heroGo(view) { if (window.showView) window.showView(view); }
+
+        /* Chip tên dưới khung — chip Các cuộc thi hiện tiến độ thật theo tick */
+        var heroChipLabels = [];
+        if (heroChipsHost) {
+          HERO_ITEMS.forEach(function (it) {
+            var b = document.createElement("button");
+            b.type = "button";
+            var dot = document.createElement("span");
+            dot.className = "p-dot";
+            dot.style.background = "radial-gradient(circle at 32% 28%, rgba(255,255,255,0.65), rgba(255,255,255,0) 46%), " + it.css;
+            b.appendChild(dot);
+            var label = document.createElement("span");
+            b.appendChild(label);
+            b.addEventListener("click", function () { heroGo(it.view); });
+            heroChipsHost.appendChild(b);
+            heroChipLabels.push({ item: it, label: label });
+          });
+        }
+        function heroRefreshChips() {
+          heroChipLabels.forEach(function (c) {
+            if (c.item.view === "thi" && typeof PLANS !== "undefined" && typeof planStats === "function") {
+              var total = 0, done = 0;
+              PLANS.forEach(function (p) { var s = planStats(p); total += s.total; done += s.done; });
+              var pct = total ? Math.round(done / total * 100) : 0;
+              c.label.textContent = c.item.name + " · " + done + "/" + total + " · " + pct + "%";
+            } else {
+              c.label.textContent = c.item.name + " · 8 giáo viên";
+            }
+          });
+        }
+        window.heroOrbitRefresh = heroRefreshChips;
+        heroRefreshChips();
+        if (heroNowEl) heroNowEl.textContent = "Bấm vào một hành tinh để mở mục đó";
+
+        /* ----- Hạ cấp: hành tinh CSS bấm được khi không dựng được WebGL ----- */
+        function heroBuildFallback() {
+          if (heroCanvas) heroCanvas.style.display = "none";
+          if (!heroFallbackEl) return;
+          heroFallbackEl.hidden = false;
+          var sun = document.createElement("div");
+          sun.className = "of-sun";
+          var sunText = document.createElement("span");
+          sunText.innerHTML = "Tổ<br>KHTN";
+          sun.appendChild(sunText);
+          heroFallbackEl.appendChild(sun);
+          HERO_ITEMS.forEach(function (it, i) {
+            var a = Math.PI * i + Math.PI / 6;
+            var b = document.createElement("button");
+            b.type = "button";
+            b.className = "of-planet";
+            b.style.left = (50 + Math.cos(a) * 34) + "%";
+            b.style.top = (50 + Math.sin(a) * 30) + "%";
+            b.style.animationDelay = (-i * 1.4) + "s";
+            b.setAttribute("aria-label", "Mở mục " + it.name);
+            var dot = document.createElement("span");
+            dot.className = "of-dot";
+            var d = Math.round(40 + it.size * 40);
+            dot.style.width = d + "px";
+            dot.style.height = d + "px";
+            dot.style.background = "radial-gradient(circle at 32% 28%, rgba(255,255,255,0.75), rgba(255,255,255,0) 46%), " + it.css;
+            b.appendChild(dot);
+            var nm = document.createElement("span");
+            nm.className = "of-name";
+            nm.textContent = it.name;
+            b.appendChild(nm);
+            b.addEventListener("click", function () { heroGo(it.view); });
+            heroFallbackEl.appendChild(b);
+          });
+          var hint = heroStage ? heroStage.querySelector(".orbit-hint") : null;
+          if (hint) hint.textContent = "Bấm vào một hành tinh để mở mục đó.";
+        }
+
+        /* ----- Cảnh 3D WebGL: y hệt cơ chế hệ hành tinh Hồ sơ giáo viên ----- */
+        function heroBuildSpace() {
+          var renderer;
+          try {
+            renderer = new THREE.WebGLRenderer({ canvas: heroCanvas, alpha: true, antialias: true });
+          } catch (e) { return false; }
+          renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+
+          var scene = new THREE.Scene();
+          var camera = new THREE.PerspectiveCamera(40, 1, 0.1, 100);
+          scene.add(new THREE.AmbientLight(0xffffff, 0.8));
+          var key = new THREE.DirectionalLight(0xffffff, 1.1);
+          key.position.set(4, 6, 6);
+          scene.add(key);
+          var fill = new THREE.PointLight(0x3d8bc7, 0.5, 40);
+          fill.position.set(-6, -3, 4);
+          scene.add(fill);
+
+          var system = new THREE.Group();
+          scene.add(system);
+
+          function makeLabel(text, scale) {
+            var c = document.createElement("canvas");
+            c.width = 448; c.height = 112;
+            var g = c.getContext("2d");
+            var fs = text.length > 9 ? 42 : 52;
+            g.font = "700 " + fs + "px -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif";
+            g.textAlign = "center";
+            g.textBaseline = "middle";
+            g.shadowColor = "rgba(0,0,0,0.65)";
+            g.shadowBlur = 10;
+            g.fillStyle = "#ffffff";
+            g.fillText(text, 224, 58);
+            var tex = new THREE.CanvasTexture(c);
+            tex.minFilter = THREE.LinearFilter;
+            var sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true, depthWrite: false }));
+            sp.scale.set(2.2 * scale, 0.55 * scale, 1);
+            return sp;
+          }
+
+          /* Mặt trời Tổ KHTN */
+          var sun = new THREE.Mesh(
+            new THREE.SphereGeometry(0.88, 40, 28),
+            new THREE.MeshStandardMaterial({ color: 0xf26522, emissive: 0xa63e08, emissiveIntensity: 0.65, roughness: 0.55 })
+          );
+          system.add(sun);
+          var glowCanvas = document.createElement("canvas");
+          glowCanvas.width = glowCanvas.height = 256;
+          var gg = glowCanvas.getContext("2d");
+          var grad = gg.createRadialGradient(128, 128, 10, 128, 128, 128);
+          grad.addColorStop(0, "rgba(255,170,80,0.85)");
+          grad.addColorStop(0.35, "rgba(242,101,34,0.35)");
+          grad.addColorStop(1, "rgba(242,101,34,0)");
+          gg.fillStyle = grad;
+          gg.fillRect(0, 0, 256, 256);
+          var glow = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(glowCanvas), transparent: true, depthWrite: false, opacity: 0.9 }));
+          glow.scale.set(4.4, 4.4, 1);
+          system.add(glow);
+          var sunLabel = makeLabel("Tổ KHTN", 0.9);
+          sunLabel.position.y = 1.38;
+          system.add(sunLabel);
+
+          /* 2 hành tinh = 2 mục con, bắt đầu ở hai phía đối diện cho dễ nhìn / dễ bấm */
+          var pivots = [], planetMeshes = [], hitMeshes = [];
+          var hoverIndex = -1;
+          HERO_ITEMS.forEach(function (it, i) {
+            var pivot = new THREE.Group();
+            pivot.userData = {
+              angle: Math.PI * i + 0.5,
+              speed: reduced ? 0 : it.speed,
+              phase: i * 2.1
+            };
+            system.add(pivot);
+
+            var pts = [];
+            for (var k = 0; k <= 90; k++) {
+              var a = (k / 90) * Math.PI * 2;
+              pts.push(new THREE.Vector3(Math.cos(a) * it.orbit, 0, Math.sin(a) * it.orbit));
+            }
+            system.add(new THREE.Line(
+              new THREE.BufferGeometry().setFromPoints(pts),
+              new THREE.LineBasicMaterial({ color: 0x8fc1e8, transparent: true, opacity: 0.30 })
+            ));
+
+            var mesh = new THREE.Mesh(
+              new THREE.SphereGeometry(it.size, 36, 26),
+              new THREE.MeshStandardMaterial({ color: it.color, roughness: 0.38, metalness: 0.08, emissive: it.color, emissiveIntensity: 0.12 })
+            );
+            mesh.position.set(it.orbit, 0, 0);
+            mesh.userData.index = i;
+            pivot.add(mesh);
+            planetMeshes.push(mesh);
+
+            /* Vùng bấm vô hình lớn quanh hành tinh — bấm / chạm trúng dễ hơn nhiều */
+            var hit = new THREE.Mesh(
+              new THREE.SphereGeometry(it.size * 2.0 + 0.34, 12, 10),
+              new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false, colorWrite: false })
+            );
+            hit.userData.index = i;
+            mesh.add(hit);
+            hitMeshes.push(hit);
+
+            if (it.ring) {
+              var pr = new THREE.Mesh(
+                new THREE.RingGeometry(it.size * 1.45, it.size * 2.05, 48),
+                new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.35, side: THREE.DoubleSide })
+              );
+              pr.rotation.x = -Math.PI / 2 + 0.35;
+              mesh.add(pr);
+            }
+
+            var label = makeLabel(it.name, 0.82);
+            label.position.y = it.size + 0.44;
+            mesh.add(label);
+
+            pivots.push(pivot);
+          });
+
+          function applyScales() {
+            planetMeshes.forEach(function (m, j) {
+              m.scale.setScalar(j === hoverIndex ? 1.14 : 1);
+              m.material.emissiveIntensity = j === hoverIndex ? 0.40 : 0.12;
+            });
+          }
+
+          /* Kéo để xoay, bấm (không kéo) để mở mục của hành tinh */
+          var ray = new THREE.Raycaster();
+          var ndc = new THREE.Vector2();
+          var dragging = false, lastX = 0, lastY = 0, dragDist = 0;
+          var targetRotY = 0, targetRotX = 0, userRotY = 0, userRotX = 0;
+          var pointerInside = false;
+          function hitAt(cx, cy) {
+            var r = heroCanvas.getBoundingClientRect();
+            if (!r.width || !r.height) return -1;
+            ndc.x = ((cx - r.left) / r.width) * 2 - 1;
+            ndc.y = -((cy - r.top) / r.height) * 2 + 1;
+            ray.setFromCamera(ndc, camera);
+            var hits = ray.intersectObjects(hitMeshes, false);
+            return hits.length ? hits[0].object.userData.index : -1;
+          }
+          heroCanvas.addEventListener("pointerdown", function (e) {
+            dragging = true; dragDist = 0; lastX = e.clientX; lastY = e.clientY;
+            if (e.pointerType !== "touch") pointerInside = true;
+            if (heroCanvas.setPointerCapture) { try { heroCanvas.setPointerCapture(e.pointerId); } catch (err) {} }
+          });
+          heroCanvas.addEventListener("pointermove", function (e) {
+            if (e.pointerType !== "touch") pointerInside = true;
+            if (!dragging) {
+              if (!reduced && e.pointerType !== "touch") {
+                var idx = hitAt(e.clientX, e.clientY);
+                if (idx !== hoverIndex) {
+                  hoverIndex = idx;
+                  heroCanvas.style.cursor = idx >= 0 ? "pointer" : "grab";
+                  applyScales();
+                }
+              }
+              return;
+            }
+            var dx = e.clientX - lastX, dy = e.clientY - lastY;
+            lastX = e.clientX; lastY = e.clientY;
+            dragDist += Math.abs(dx) + Math.abs(dy);
+            targetRotY += dx * 0.006;
+            targetRotX = Math.max(-0.22, Math.min(0.22, targetRotX + dy * 0.003));
+            if (reduced) renderFrame(1.5);
+          });
+          heroCanvas.addEventListener("pointerup", function (e) {
+            if (!dragging) return;
+            dragging = false;
+            heroCanvas.style.cursor = hoverIndex >= 0 ? "pointer" : "grab";
+            if (dragDist < 10) {
+              var idx = hitAt(e.clientX, e.clientY);
+              if (idx >= 0) heroGo(HERO_ITEMS[idx].view);
+            }
+          });
+          heroCanvas.addEventListener("pointercancel", function () { dragging = false; });
+          heroCanvas.addEventListener("pointerleave", function (e) {
+            if (e.pointerType === "touch") return;
+            pointerInside = false;
+            if (hoverIndex !== -1) { hoverIndex = -1; heroCanvas.style.cursor = "grab"; applyScales(); }
+          });
+
+          var lastW = 0;
+          function resize() {
+            var w = heroStage.clientWidth, h = heroStage.clientHeight;
+            if (!w || !h) return;
+            lastW = w;
+            renderer.setSize(w, h, false);
+            var aspect = w / h;
+            camera.aspect = aspect;
+            /* Camera lùi đủ xa để thấy trọn cả 2 quỹ đạo ở mọi tỉ lệ khung */
+            var R = 5.15;
+            var tanHalf = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
+            var dist = Math.max(10.5, R / (tanHalf * aspect)) * 1.03;
+            camera.position.set(0, 3.0, dist);
+            camera.lookAt(0, -0.1, 0);
+            camera.updateProjectionMatrix();
+            if (reduced) renderFrame(1.5);
+          }
+
+          function renderFrame(t) {
+            pivots.forEach(function (p, i) {
+              p.rotation.y = p.userData.angle + t * p.userData.speed;
+              planetMeshes[i].position.y = Math.sin(t * 0.8 + p.userData.phase) * 0.13;
+            });
+            sun.rotation.y = t * 0.15;
+            userRotY += (targetRotY - userRotY) * 0.08;
+            userRotX += (targetRotX - userRotX) * 0.08;
+            system.rotation.y = t * 0.07 + userRotY;
+            system.rotation.x = 0.46 + userRotX;
+            renderer.render(scene, camera);
+          }
+
+          resize();
+          window.addEventListener("resize", resize);
+          if (window.ResizeObserver) new ResizeObserver(resize).observe(heroStage);
+          if (reduced) {
+            renderFrame(1.5);
+          } else {
+            /* Đưa chuột / chạm vào khung thì cả hệ đứng yên để dễ bấm chọn */
+            var simT = 0, lastNow = null;
+            var loop = function (now) {
+              requestAnimationFrame(loop);
+              if (document.hidden || (homeViewEl && homeViewEl.hidden)) { lastNow = null; return; }
+              if (lastNow == null) lastNow = now;
+              var dt = Math.min(0.05, (now - lastNow) / 1000);
+              lastNow = now;
+              if (!pointerInside && !dragging) simT += dt;
+              if (heroStage.clientWidth && heroStage.clientWidth !== lastW) resize();
+              renderFrame(simT);
+            };
+            requestAnimationFrame(loop);
+          }
+          return true;
+        }
+
+        if (heroStage && heroCanvas) {
+          if (!window.THREE || !heroBuildSpace()) heroBuildFallback();
+        }
+      })();
+    </script>
+
+    <script>
+      /* ===== Hồ sơ giáo viên: hệ hành tinh 3D — mỗi hành tinh là một giáo viên =====
+         Dữ liệu hồ sơ lấy nguyên từ các thẻ .teacher trong #teachersGrid (giữ nguyên mọi link Drive);
+         chọn một hành tinh / một chip tên thì sao chép đúng thẻ đó vào khung chi tiết bên dưới. */
+      (function () {
+        "use strict";
+        var grid = document.getElementById("teachersGrid");
+        var wrap = document.getElementById("orbitWrap");
+        if (!grid || !wrap) return;
+        var articles = Array.prototype.slice.call(grid.querySelectorAll(".teacher"));
+        if (!articles.length) return;
+
+        var PLANETS = [
+          { color: 0x2f83c4, css: "#2f83c4", size: 0.50, orbit: 2.05, speed: 0.190, ring: false },
+          { color: 0x2ea36b, css: "#2ea36b", size: 0.42, orbit: 2.65, speed: 0.158, ring: false },
+          { color: 0xf26522, css: "#f26522", size: 0.48, orbit: 3.25, speed: 0.134, ring: true },
+          { color: 0x1f9e9a, css: "#1f9e9a", size: 0.40, orbit: 3.85, speed: 0.114, ring: false },
+          { color: 0xe2607a, css: "#e2607a", size: 0.44, orbit: 4.45, speed: 0.098, ring: false },
+          { color: 0xe0a52e, css: "#e0a52e", size: 0.38, orbit: 4.95, speed: 0.086, ring: true },
+          { color: 0x5ea3d8, css: "#5ea3d8", size: 0.46, orbit: 5.45, speed: 0.076, ring: false },
+          { color: 0x7d8fd4, css: "#7d8fd4", size: 0.41, orbit: 5.90, speed: 0.068, ring: false }
+        ];
+        var teachers = articles.map(function (a, i) {
+          var h = a.querySelector("h3");
+          var s = a.querySelector(".t-subject");
+          return {
+            name: h ? h.textContent.trim() : "Giáo viên " + (i + 1),
+            subject: s ? s.textContent.trim() : "",
+            cfg: PLANETS[i % PLANETS.length]
+          };
+        });
+
+        var stage = document.getElementById("orbitStage");
+        var canvas = document.getElementById("orbitCanvas");
+        var fallback = document.getElementById("orbitFallback");
+        var chipsHost = document.getElementById("orbitChips");
+        var detail = document.getElementById("teacherDetail");
+        var nowLine = document.getElementById("orbitNow");
+        var section = document.getElementById("node-ho-so-giao-vien");
+        var reduced = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+        var selected = -1;
+        var onSelect = null;
+
+        var chipBtns = teachers.map(function (t, i) {
+          var b = document.createElement("button");
+          b.type = "button";
+          b.setAttribute("aria-pressed", "false");
+          if (t.subject) b.title = t.subject;
+          var dot = document.createElement("span");
+          dot.className = "p-dot";
+          dot.style.background = "radial-gradient(circle at 32% 28%, rgba(255,255,255,0.65), rgba(255,255,255,0) 46%), " + t.cfg.css;
+          b.appendChild(dot);
+          b.appendChild(document.createTextNode(t.name));
+          b.addEventListener("click", function () { selectTeacher(i); });
+          chipsHost.appendChild(b);
+          return b;
+        });
+
+        function selectTeacher(i) {
+          if (i < 0 || i >= teachers.length) return;
+          selected = i;
+          chipBtns.forEach(function (b, j) { b.setAttribute("aria-pressed", j === i ? "true" : "false"); });
+          detail.innerHTML = "";
+          detail.appendChild(articles[i].cloneNode(true));
+          if (nowLine) {
+            nowLine.innerHTML = "";
+            nowLine.appendChild(document.createTextNode("Đang xem hồ sơ: "));
+            var bold = document.createElement("b");
+            bold.textContent = teachers[i].name;
+            nowLine.appendChild(bold);
+            if (teachers[i].subject) nowLine.appendChild(document.createTextNode(" · " + teachers[i].subject));
+          }
+          if (onSelect) onSelect(i);
+          /* Hồ sơ nằm phía dưới hệ hành tinh: cuộn nhẹ tới khung hồ sơ để thấy ngay */
+          if (detail.scrollIntoView) {
+            detail.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "nearest" });
+          }
+        }
+
+        /* ----- Hạ cấp: hành tinh CSS bấm được khi không dựng được WebGL ----- */
+        var ofBtns = [];
+        function buildFallback() {
+          if (canvas) canvas.style.display = "none";
+          if (!fallback) return;
+          fallback.hidden = false;
+          var sun = document.createElement("div");
+          sun.className = "of-sun";
+          var sunText = document.createElement("span");
+          sunText.innerHTML = "Tổ<br>KHTN";
+          sun.appendChild(sunText);
+          fallback.appendChild(sun);
+          teachers.forEach(function (t, i) {
+            var a = (Math.PI * 2 * i) / teachers.length - Math.PI / 2 + (i % 2 ? 0.34 : 0);
+            var r = 0.33 + (i % 3) * 0.085;
+            var b = document.createElement("button");
+            b.type = "button";
+            b.className = "of-planet";
+            b.style.left = (50 + Math.cos(a) * r * 96) + "%";
+            b.style.top = (50 + Math.sin(a) * r * 80) + "%";
+            b.style.animationDelay = (-i * 0.9) + "s";
+            b.setAttribute("aria-label", "Xem hồ sơ " + t.name);
+            var dot = document.createElement("span");
+            dot.className = "of-dot";
+            var d = Math.round(34 + t.cfg.size * 36);
+            dot.style.width = d + "px";
+            dot.style.height = d + "px";
+            dot.style.background = "radial-gradient(circle at 32% 28%, rgba(255,255,255,0.75), rgba(255,255,255,0) 46%), " + t.cfg.css;
+            b.appendChild(dot);
+            var nm = document.createElement("span");
+            nm.className = "of-name";
+            nm.textContent = t.name;
+            b.appendChild(nm);
+            b.addEventListener("click", function () { selectTeacher(i); });
+            fallback.appendChild(b);
+            ofBtns.push(b);
+          });
+          var hint = stage.querySelector(".orbit-hint");
+          if (hint) hint.textContent = "Bấm vào một hành tinh để xem hồ sơ của giáo viên đó.";
+          onSelect = function (i) {
+            ofBtns.forEach(function (b, j) { b.classList.toggle("sel", j === i); });
+          };
+        }
+
+        /* ----- Cảnh 3D WebGL ----- */
+        function buildSpace() {
+          var renderer;
+          try {
+            renderer = new THREE.WebGLRenderer({ canvas: canvas, alpha: true, antialias: true });
+          } catch (e) { return false; }
+          renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+
+          var scene = new THREE.Scene();
+          var camera = new THREE.PerspectiveCamera(40, 1, 0.1, 100);
+          scene.add(new THREE.AmbientLight(0xffffff, 0.8));
+          var key = new THREE.DirectionalLight(0xffffff, 1.1);
+          key.position.set(4, 6, 6);
+          scene.add(key);
+          var fill = new THREE.PointLight(0x3d8bc7, 0.5, 40);
+          fill.position.set(-6, -3, 4);
+          scene.add(fill);
+
+          var system = new THREE.Group();
+          scene.add(system);
+
+          function makeLabel(text, scale) {
+            var c = document.createElement("canvas");
+            c.width = 384; c.height = 112;
+            var g = c.getContext("2d");
+            g.font = "700 52px -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif";
+            g.textAlign = "center";
+            g.textBaseline = "middle";
+            g.shadowColor = "rgba(0,0,0,0.65)";
+            g.shadowBlur = 10;
+            g.fillStyle = "#ffffff";
+            g.fillText(text, 192, 58);
+            var tex = new THREE.CanvasTexture(c);
+            tex.minFilter = THREE.LinearFilter;
+            var sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true, depthWrite: false }));
+            sp.scale.set(1.9 * scale, 0.55 * scale, 1);
+            return sp;
+          }
+
+          /* Mặt trời Tổ KHTN */
+          var sun = new THREE.Mesh(
+            new THREE.SphereGeometry(0.88, 40, 28),
+            new THREE.MeshStandardMaterial({ color: 0xf26522, emissive: 0xa63e08, emissiveIntensity: 0.65, roughness: 0.55 })
+          );
+          system.add(sun);
+          var glowCanvas = document.createElement("canvas");
+          glowCanvas.width = glowCanvas.height = 256;
+          var gg = glowCanvas.getContext("2d");
+          var grad = gg.createRadialGradient(128, 128, 10, 128, 128, 128);
+          grad.addColorStop(0, "rgba(255,170,80,0.85)");
+          grad.addColorStop(0.35, "rgba(242,101,34,0.35)");
+          grad.addColorStop(1, "rgba(242,101,34,0)");
+          gg.fillStyle = grad;
+          gg.fillRect(0, 0, 256, 256);
+          var glow = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(glowCanvas), transparent: true, depthWrite: false, opacity: 0.9 }));
+          glow.scale.set(4.4, 4.4, 1);
+          system.add(glow);
+          var sunLabel = makeLabel("Tổ KHTN", 0.9);
+          sunLabel.position.y = 1.38;
+          system.add(sunLabel);
+
+          /* 8 hành tinh = 8 giáo viên */
+          var pivots = [], planetMeshes = [], selRings = [], hitMeshes = [];
+          teachers.forEach(function (t, i) {
+            var cfg = t.cfg;
+            var pivot = new THREE.Group();
+            pivot.userData = {
+              angle: (Math.PI * 2 * i) / teachers.length + i * 0.7,
+              speed: reduced ? 0 : cfg.speed,
+              phase: Math.random() * Math.PI * 2
+            };
+            system.add(pivot);
+
+            var pts = [];
+            for (var k = 0; k <= 90; k++) {
+              var a = (k / 90) * Math.PI * 2;
+              pts.push(new THREE.Vector3(Math.cos(a) * cfg.orbit, 0, Math.sin(a) * cfg.orbit));
+            }
+            var orbitRing = new THREE.Line(
+              new THREE.BufferGeometry().setFromPoints(pts),
+              new THREE.LineBasicMaterial({ color: 0x8fc1e8, transparent: true, opacity: 0.30 })
+            );
+            system.add(orbitRing);
+
+            var mesh = new THREE.Mesh(
+              new THREE.SphereGeometry(cfg.size, 36, 26),
+              new THREE.MeshStandardMaterial({ color: cfg.color, roughness: 0.38, metalness: 0.08, emissive: cfg.color, emissiveIntensity: 0.12 })
+            );
+            mesh.position.set(cfg.orbit, 0, 0);
+            mesh.userData.index = i;
+            pivot.add(mesh);
+            planetMeshes.push(mesh);
+
+            /* Vùng bấm vô hình lớn quanh hành tinh (gấp ~3 lần quả cầu thật):
+               bấm / chạm trúng dễ hơn nhiều, nhất là trên màn hình cảm ứng */
+            var hit = new THREE.Mesh(
+              new THREE.SphereGeometry(cfg.size * 2.0 + 0.34, 12, 10),
+              new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false, colorWrite: false })
+            );
+            hit.userData.index = i;
+            mesh.add(hit);
+            hitMeshes.push(hit);
+
+            if (cfg.ring) {
+              var pr = new THREE.Mesh(
+                new THREE.RingGeometry(cfg.size * 1.45, cfg.size * 2.05, 48),
+                new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.35, side: THREE.DoubleSide })
+              );
+              pr.rotation.x = -Math.PI / 2 + 0.35;
+              mesh.add(pr);
+            }
+
+            var label = makeLabel(t.name, 0.82);
+            label.position.y = cfg.size + 0.44;
+            mesh.add(label);
+
+            var sr = new THREE.Mesh(
+              new THREE.RingGeometry(cfg.size * 1.38, cfg.size * 1.55, 48),
+              new THREE.MeshBasicMaterial({ color: 0xffd9a8, transparent: true, opacity: 0.95, side: THREE.DoubleSide })
+            );
+            sr.rotation.x = -Math.PI / 2;
+            sr.position.y = -cfg.size - 0.14;
+            sr.visible = false;
+            mesh.add(sr);
+            selRings.push(sr);
+
+            pivots.push(pivot);
+          });
+
+          var hoverIndex = -1;
+          function applyScales() {
+            planetMeshes.forEach(function (m, j) {
+              m.scale.setScalar(j === selected ? 1.22 : (j === hoverIndex ? 1.14 : 1));
+              m.material.emissiveIntensity = j === selected ? 0.30 : (j === hoverIndex ? 0.40 : 0.12);
+            });
+          }
+          onSelect = function (i) {
+            selRings.forEach(function (r, j) { r.visible = j === i; });
+            applyScales();
+            if (reduced) renderFrame(1.5);
+          };
+
+          /* Kéo để xoay, bấm (không kéo) để chọn hành tinh — tia chọn chiếu vào
+             vùng bấm vô hình lớn quanh mỗi hành tinh nên rất dễ trúng */
+          var ray = new THREE.Raycaster();
+          var ndc = new THREE.Vector2();
+          var dragging = false, lastX = 0, lastY = 0, dragDist = 0;
+          var targetRotY = 0, targetRotX = 0, userRotY = 0, userRotX = 0;
+          var pointerInside = false;
+          function hitAt(cx, cy) {
+            var r = canvas.getBoundingClientRect();
+            if (!r.width || !r.height) return -1;
+            ndc.x = ((cx - r.left) / r.width) * 2 - 1;
+            ndc.y = -((cy - r.top) / r.height) * 2 + 1;
+            ray.setFromCamera(ndc, camera);
+            var hits = ray.intersectObjects(hitMeshes, false);
+            return hits.length ? hits[0].object.userData.index : -1;
+          }
+          function pick(cx, cy) {
+            var idx = hitAt(cx, cy);
+            if (idx >= 0) selectTeacher(idx);
+          }
+          canvas.addEventListener("pointerdown", function (e) {
+            dragging = true; dragDist = 0; lastX = e.clientX; lastY = e.clientY;
+            if (e.pointerType !== "touch") pointerInside = true;
+            if (canvas.setPointerCapture) { try { canvas.setPointerCapture(e.pointerId); } catch (err) {} }
+          });
+          canvas.addEventListener("pointermove", function (e) {
+            if (e.pointerType !== "touch") pointerInside = true;
+            if (!dragging) {
+              if (!reduced && e.pointerType !== "touch") {
+                var idx = hitAt(e.clientX, e.clientY);
+                if (idx !== hoverIndex) {
+                  hoverIndex = idx;
+                  canvas.style.cursor = idx >= 0 ? "pointer" : "grab";
+                  applyScales();
+                }
+              }
+              return;
+            }
+            var dx = e.clientX - lastX, dy = e.clientY - lastY;
+            lastX = e.clientX; lastY = e.clientY;
+            dragDist += Math.abs(dx) + Math.abs(dy);
+            targetRotY += dx * 0.006;
+            targetRotX = Math.max(-0.22, Math.min(0.22, targetRotX + dy * 0.003));
+            if (reduced) renderFrame(1.5);
+          });
+          canvas.addEventListener("pointerup", function (e) {
+            if (!dragging) return;
+            dragging = false;
+            canvas.style.cursor = hoverIndex >= 0 ? "pointer" : "grab";
+            if (dragDist < 10) pick(e.clientX, e.clientY);
+          });
+          canvas.addEventListener("pointercancel", function () { dragging = false; });
+          canvas.addEventListener("pointerleave", function (e) {
+            if (e.pointerType === "touch") return;
+            pointerInside = false;
+            if (hoverIndex !== -1) { hoverIndex = -1; canvas.style.cursor = "grab"; applyScales(); }
+          });
+
+          var lastW = 0;
+          function resize() {
+            var w = stage.clientWidth, h = stage.clientHeight;
+            if (!w || !h) return;
+            lastW = w;
+            renderer.setSize(w, h, false);
+            var aspect = w / h;
+            camera.aspect = aspect;
+            /* Khoảng cách camera tính để NHÌN THẤY ĐỦ cả hệ ở mọi tỉ lệ khung:
+               quỹ đạo ngoài cùng 5.90 + bán kính hành tinh + nhãn tên phía trên,
+               vừa theo chiều ngang (theo aspect) vừa theo chiều dọc */
+            var R = 6.95;
+            var tanHalf = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
+            var dist = Math.max(12.2, R / (tanHalf * aspect)) * 1.03;
+            system.scale.setScalar(1);
+            camera.position.set(0, 3.0, dist);
+            camera.lookAt(0, -0.1, 0);
+            camera.updateProjectionMatrix();
+            if (reduced) renderFrame(1.5);
+          }
+
+          function renderFrame(t) {
+            pivots.forEach(function (p, i) {
+              p.rotation.y = p.userData.angle + t * p.userData.speed;
+              planetMeshes[i].position.y = Math.sin(t * 0.8 + p.userData.phase) * 0.13;
+            });
+            sun.rotation.y = t * 0.15;
+            userRotY += (targetRotY - userRotY) * 0.08;
+            userRotX += (targetRotX - userRotX) * 0.08;
+            system.rotation.y = t * 0.07 + userRotY;
+            system.rotation.x = 0.46 + userRotX;
+            renderer.render(scene, camera);
+          }
+
+          resize();
+          window.addEventListener("resize", resize);
+          if (window.ResizeObserver) new ResizeObserver(resize).observe(stage);
+          if (reduced) {
+            renderFrame(1.5);
+          } else {
+            /* Thời gian mô phỏng chỉ chạy khi con trỏ / tay ở ngoài khung:
+               đưa chuột hoặc chạm vào thì cả hệ đứng yên để dễ bấm chọn hành tinh */
+            var simT = 0, lastNow = null;
+            var loop = function (now) {
+              requestAnimationFrame(loop);
+              if (document.hidden || (section && section.hidden)) { lastNow = null; return; }
+              if (lastNow == null) lastNow = now;
+              var dt = Math.min(0.05, (now - lastNow) / 1000);
+              lastNow = now;
+              if (!pointerInside && !dragging) simT += dt;
+              if (stage.clientWidth && stage.clientWidth !== lastW) resize();
+              renderFrame(simT);
+            };
+            requestAnimationFrame(loop);
+          }
+          return true;
+        }
+
+        if (!window.THREE || !buildSpace()) buildFallback();
+
+        /* Hiện hệ hành tinh, ẩn lưới thẻ cũ (vẫn giữ trong DOM làm nguồn dữ liệu).
+           Chưa chọn ai thì chưa hiện hồ sơ — bấm vào một giáo viên mới hiện hồ sơ phía dưới. */
+        wrap.hidden = false;
+        grid.hidden = true;
+        grid.setAttribute("aria-hidden", "true");
+        var ph = document.createElement("p");
+        ph.className = "teacher-empty";
+        ph.textContent = "Chưa chọn giáo viên — bấm vào một hành tinh (hoặc chọn tên bên trên) để hiện hồ sơ của thầy cô đó tại đây.";
+        detail.appendChild(ph);
+        if (nowLine) nowLine.textContent = "Bấm vào một hành tinh để xem hồ sơ bên dưới";
+      })();
+    </script>
+
+    <script>
+      /* ===== Các cuộc thi: hệ hành tinh 3D — mỗi hành tinh là một cuộc thi =====
+         Cùng kiểu với hệ hành tinh Hồ sơ giáo viên: mặt trời "Các cuộc thi" ở giữa,
+         2 hành tinh FAnRoC (xanh dương) và STEMPETITION (xanh lá) bay quanh;
+         bấm hành tinh thì gọi window.thiSelectPlan để hiện checklist phía dưới.
+         Chip tên + khung chi tiết do script chính dựng (nó giữ dữ liệu PLANS). */
+      (function () {
+        "use strict";
+        var wrap = document.getElementById("thiOrbitWrap");
+        var stage = document.getElementById("thiOrbitStage");
+        if (!wrap || !stage || !window.PLANS || !window.THI_PLANET_CFG) return;
+        var canvas = document.getElementById("thiOrbitCanvas");
+        var fallback = document.getElementById("thiOrbitFallback");
+        var section = document.getElementById("node-cac-cuoc-thi");
+        var reduced = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+
+        var items = PLANS.map(function (p) {
+          return { id: p.id, name: p.short, cfg: THI_PLANET_CFG[p.id] };
+        }).filter(function (it) { return !!it.cfg; });
+        if (!items.length) return;
+
+        var selected = -1;
+        var onSelect = null;
+        function pick(i) {
+          if (i < 0 || i >= items.length) return;
+          if (window.thiSelectPlan) window.thiSelectPlan(items[i].id);
+        }
+        window.thiOrbitSetSelected = function (id) {
+          selected = -1;
+          items.forEach(function (it, i) { if (it.id === id) selected = i; });
+          if (onSelect) onSelect(selected);
+        };
+
+        /* ----- Hạ cấp: hành tinh CSS bấm được khi không dựng được WebGL ----- */
+        var ofBtns = [];
+        function buildFallback() {
+          if (canvas) canvas.style.display = "none";
+          if (!fallback) return;
+          fallback.hidden = false;
+          var sun = document.createElement("div");
+          sun.className = "of-sun";
+          var sunText = document.createElement("span");
+          sunText.innerHTML = "Các<br>cuộc thi";
+          sun.appendChild(sunText);
+          fallback.appendChild(sun);
+          items.forEach(function (it, i) {
+            var a = Math.PI * i + Math.PI / 6;
+            var b = document.createElement("button");
+            b.type = "button";
+            b.className = "of-planet";
+            b.style.left = (50 + Math.cos(a) * 34) + "%";
+            b.style.top = (50 + Math.sin(a) * 30) + "%";
+            b.style.animationDelay = (-i * 1.4) + "s";
+            b.setAttribute("aria-label", "Xem checklist " + it.name);
+            var dot = document.createElement("span");
+            dot.className = "of-dot";
+            var d = Math.round(40 + it.cfg.size * 40);
+            dot.style.width = d + "px";
+            dot.style.height = d + "px";
+            dot.style.background = "radial-gradient(circle at 32% 28%, rgba(255,255,255,0.75), rgba(255,255,255,0) 46%), " + it.cfg.css;
+            b.appendChild(dot);
+            var nm = document.createElement("span");
+            nm.className = "of-name";
+            nm.textContent = it.name;
+            b.appendChild(nm);
+            b.addEventListener("click", function () { pick(i); });
+            fallback.appendChild(b);
+            ofBtns.push(b);
+          });
+          var hint = stage.querySelector(".orbit-hint");
+          if (hint) hint.textContent = "Bấm vào một hành tinh để xem checklist của cuộc thi đó.";
+          onSelect = function (idx) {
+            ofBtns.forEach(function (b, j) { b.classList.toggle("sel", j === idx); });
+          };
+          if (selected >= 0) onSelect(selected);
+        }
+
+        /* ----- Cảnh 3D WebGL ----- */
+        function buildSpace() {
+          var renderer;
+          try {
+            renderer = new THREE.WebGLRenderer({ canvas: canvas, alpha: true, antialias: true });
+          } catch (e) { return false; }
+          renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+
+          var scene = new THREE.Scene();
+          var camera = new THREE.PerspectiveCamera(40, 1, 0.1, 100);
+          scene.add(new THREE.AmbientLight(0xffffff, 0.8));
+          var key = new THREE.DirectionalLight(0xffffff, 1.1);
+          key.position.set(4, 6, 6);
+          scene.add(key);
+          var fill = new THREE.PointLight(0x3d8bc7, 0.5, 40);
+          fill.position.set(-6, -3, 4);
+          scene.add(fill);
+
+          var system = new THREE.Group();
+          scene.add(system);
+
+          function makeLabel(text, scale) {
+            var c = document.createElement("canvas");
+            c.width = 448; c.height = 112;
+            var g = c.getContext("2d");
+            var fs = text.length > 9 ? 42 : 52;
+            g.font = "700 " + fs + "px -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif";
+            g.textAlign = "center";
+            g.textBaseline = "middle";
+            g.shadowColor = "rgba(0,0,0,0.65)";
+            g.shadowBlur = 10;
+            g.fillStyle = "#ffffff";
+            g.fillText(text, 224, 58);
+            var tex = new THREE.CanvasTexture(c);
+            tex.minFilter = THREE.LinearFilter;
+            var sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true, depthWrite: false }));
+            sp.scale.set(2.2 * scale, 0.55 * scale, 1);
+            return sp;
+          }
+
+          /* Mặt trời "Các cuộc thi" */
+          var sun = new THREE.Mesh(
+            new THREE.SphereGeometry(0.88, 40, 28),
+            new THREE.MeshStandardMaterial({ color: 0xf26522, emissive: 0xa63e08, emissiveIntensity: 0.65, roughness: 0.55 })
+          );
+          system.add(sun);
+          var glowCanvas = document.createElement("canvas");
+          glowCanvas.width = glowCanvas.height = 256;
+          var gg = glowCanvas.getContext("2d");
+          var grad = gg.createRadialGradient(128, 128, 10, 128, 128, 128);
+          grad.addColorStop(0, "rgba(255,170,80,0.85)");
+          grad.addColorStop(0.35, "rgba(242,101,34,0.35)");
+          grad.addColorStop(1, "rgba(242,101,34,0)");
+          gg.fillStyle = grad;
+          gg.fillRect(0, 0, 256, 256);
+          var glow = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(glowCanvas), transparent: true, depthWrite: false, opacity: 0.9 }));
+          glow.scale.set(4.4, 4.4, 1);
+          system.add(glow);
+          var sunLabel = makeLabel("Các cuộc thi", 0.9);
+          sunLabel.position.y = 1.38;
+          system.add(sunLabel);
+
+          /* 2 hành tinh = 2 cuộc thi, bắt đầu ở hai phía đối diện cho dễ nhìn / dễ bấm */
+          var pivots = [], planetMeshes = [], selRings = [], hitMeshes = [];
+          items.forEach(function (it, i) {
+            var cfg = it.cfg;
+            var pivot = new THREE.Group();
+            pivot.userData = {
+              angle: Math.PI * i + 0.5,
+              speed: reduced ? 0 : cfg.speed,
+              phase: i * 2.1
+            };
+            system.add(pivot);
+
+            var pts = [];
+            for (var k = 0; k <= 90; k++) {
+              var a = (k / 90) * Math.PI * 2;
+              pts.push(new THREE.Vector3(Math.cos(a) * cfg.orbit, 0, Math.sin(a) * cfg.orbit));
+            }
+            var orbitRing = new THREE.Line(
+              new THREE.BufferGeometry().setFromPoints(pts),
+              new THREE.LineBasicMaterial({ color: 0x8fc1e8, transparent: true, opacity: 0.30 })
+            );
+            system.add(orbitRing);
+
+            var mesh = new THREE.Mesh(
+              new THREE.SphereGeometry(cfg.size, 36, 26),
+              new THREE.MeshStandardMaterial({ color: cfg.color, roughness: 0.38, metalness: 0.08, emissive: cfg.color, emissiveIntensity: 0.12 })
+            );
+            mesh.position.set(cfg.orbit, 0, 0);
+            mesh.userData.index = i;
+            pivot.add(mesh);
+            planetMeshes.push(mesh);
+
+            /* Vùng bấm vô hình lớn quanh hành tinh — bấm / chạm trúng dễ hơn nhiều */
+            var hit = new THREE.Mesh(
+              new THREE.SphereGeometry(cfg.size * 2.0 + 0.34, 12, 10),
+              new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false, colorWrite: false })
+            );
+            hit.userData.index = i;
+            mesh.add(hit);
+            hitMeshes.push(hit);
+
+            if (cfg.ring) {
+              var pr = new THREE.Mesh(
+                new THREE.RingGeometry(cfg.size * 1.45, cfg.size * 2.05, 48),
+                new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.35, side: THREE.DoubleSide })
+              );
+              pr.rotation.x = -Math.PI / 2 + 0.35;
+              mesh.add(pr);
+            }
+
+            var label = makeLabel(it.name, 0.82);
+            label.position.y = cfg.size + 0.44;
+            mesh.add(label);
+
+            var sr = new THREE.Mesh(
+              new THREE.RingGeometry(cfg.size * 1.38, cfg.size * 1.55, 48),
+              new THREE.MeshBasicMaterial({ color: 0xffd9a8, transparent: true, opacity: 0.95, side: THREE.DoubleSide })
+            );
+            sr.rotation.x = -Math.PI / 2;
+            sr.position.y = -cfg.size - 0.14;
+            sr.visible = false;
+            mesh.add(sr);
+            selRings.push(sr);
+
+            pivots.push(pivot);
+          });
+
+          var hoverIndex = -1;
+          function applyScales() {
+            planetMeshes.forEach(function (m, j) {
+              m.scale.setScalar(j === selected ? 1.22 : (j === hoverIndex ? 1.14 : 1));
+              m.material.emissiveIntensity = j === selected ? 0.30 : (j === hoverIndex ? 0.40 : 0.12);
+            });
+          }
+          onSelect = function () {
+            selRings.forEach(function (r, j) { r.visible = j === selected; });
+            applyScales();
+            if (reduced) renderFrame(1.5);
+          };
+          if (selected >= 0) onSelect();
+
+          /* Kéo để xoay, bấm (không kéo) để chọn hành tinh */
+          var ray = new THREE.Raycaster();
+          var ndc = new THREE.Vector2();
+          var dragging = false, lastX = 0, lastY = 0, dragDist = 0;
+          var targetRotY = 0, targetRotX = 0, userRotY = 0, userRotX = 0;
+          var pointerInside = false;
+          function hitAt(cx, cy) {
+            var r = canvas.getBoundingClientRect();
+            if (!r.width || !r.height) return -1;
+            ndc.x = ((cx - r.left) / r.width) * 2 - 1;
+            ndc.y = -((cy - r.top) / r.height) * 2 + 1;
+            ray.setFromCamera(ndc, camera);
+            var hits = ray.intersectObjects(hitMeshes, false);
+            return hits.length ? hits[0].object.userData.index : -1;
+          }
+          canvas.addEventListener("pointerdown", function (e) {
+            dragging = true; dragDist = 0; lastX = e.clientX; lastY = e.clientY;
+            if (e.pointerType !== "touch") pointerInside = true;
+            if (canvas.setPointerCapture) { try { canvas.setPointerCapture(e.pointerId); } catch (err) {} }
+          });
+          canvas.addEventListener("pointermove", function (e) {
+            if (e.pointerType !== "touch") pointerInside = true;
+            if (!dragging) {
+              if (!reduced && e.pointerType !== "touch") {
+                var idx = hitAt(e.clientX, e.clientY);
+                if (idx !== hoverIndex) {
+                  hoverIndex = idx;
+                  canvas.style.cursor = idx >= 0 ? "pointer" : "grab";
+                  applyScales();
+                }
+              }
+              return;
+            }
+            var dx = e.clientX - lastX, dy = e.clientY - lastY;
+            lastX = e.clientX; lastY = e.clientY;
+            dragDist += Math.abs(dx) + Math.abs(dy);
+            targetRotY += dx * 0.006;
+            targetRotX = Math.max(-0.22, Math.min(0.22, targetRotX + dy * 0.003));
+            if (reduced) renderFrame(1.5);
+          });
+          canvas.addEventListener("pointerup", function (e) {
+            if (!dragging) return;
+            dragging = false;
+            canvas.style.cursor = hoverIndex >= 0 ? "pointer" : "grab";
+            if (dragDist < 10) pick(hitAt(e.clientX, e.clientY));
+          });
+          canvas.addEventListener("pointercancel", function () { dragging = false; });
+          canvas.addEventListener("pointerleave", function (e) {
+            if (e.pointerType === "touch") return;
+            pointerInside = false;
+            if (hoverIndex !== -1) { hoverIndex = -1; canvas.style.cursor = "grab"; applyScales(); }
+          });
+
+          var lastW = 0;
+          function resize() {
+            var w = stage.clientWidth, h = stage.clientHeight;
+            if (!w || !h) return;
+            lastW = w;
+            renderer.setSize(w, h, false);
+            var aspect = w / h;
+            camera.aspect = aspect;
+            /* Camera lùi đủ xa để thấy trọn cả 2 quỹ đạo ở mọi tỉ lệ khung */
+            var R = 5.15;
+            var tanHalf = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
+            var dist = Math.max(10.5, R / (tanHalf * aspect)) * 1.03;
+            camera.position.set(0, 3.0, dist);
+            camera.lookAt(0, -0.1, 0);
+            camera.updateProjectionMatrix();
+            if (reduced) renderFrame(1.5);
+          }
+
+          function renderFrame(t) {
+            pivots.forEach(function (p, i) {
+              p.rotation.y = p.userData.angle + t * p.userData.speed;
+              planetMeshes[i].position.y = Math.sin(t * 0.8 + p.userData.phase) * 0.13;
+            });
+            sun.rotation.y = t * 0.15;
+            userRotY += (targetRotY - userRotY) * 0.08;
+            userRotX += (targetRotX - userRotX) * 0.08;
+            system.rotation.y = t * 0.07 + userRotY;
+            system.rotation.x = 0.46 + userRotX;
+            renderer.render(scene, camera);
+          }
+
+          resize();
+          window.addEventListener("resize", resize);
+          if (window.ResizeObserver) new ResizeObserver(resize).observe(stage);
+          if (reduced) {
+            renderFrame(1.5);
+          } else {
+            /* Đưa chuột / chạm vào khung thì cả hệ đứng yên để dễ bấm chọn */
+            var simT = 0, lastNow = null;
+            var loop = function (now) {
+              requestAnimationFrame(loop);
+              if (document.hidden || (section && section.hidden)) { lastNow = null; return; }
+              if (lastNow == null) lastNow = now;
+              var dt = Math.min(0.05, (now - lastNow) / 1000);
+              lastNow = now;
+              if (!pointerInside && !dragging) simT += dt;
+              if (stage.clientWidth && stage.clientWidth !== lastW) resize();
+              renderFrame(simT);
+            };
+            requestAnimationFrame(loop);
+          }
+          return true;
+        }
+
+        if (!window.THREE || !buildSpace()) buildFallback();
+
+        /* Hiện hệ hành tinh; chưa chọn cuộc thi nào thì chưa hiện checklist —
+           bấm vào một hành tinh / chip tên mới hiện phía dưới, giống mục Hồ sơ */
+        wrap.hidden = false;
+      })();
+    </script>
   </body>
 </html>
