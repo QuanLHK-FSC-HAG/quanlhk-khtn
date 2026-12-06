@@ -1,0 +1,911 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light" />
+    <link rel="icon" href="data:," />
+    <title>Tổ KHTN</title>
+    <style>
+      :root {
+        --blue: #0066B3;
+        --orange: #F26522;
+        --green: #16A34A;
+        --ink: #1c2430;
+        --ink-2: #48536a;
+        --ink-3: #7a8499;
+        --line: rgba(28, 36, 48, 0.09);
+        --card: rgba(255, 255, 255, 0.82);
+        --card-solid: #ffffff;
+        --bg: #eef1f6;
+        --track: rgba(28, 36, 48, 0.08);
+        --red-soft: rgba(242, 101, 34, 0.10);
+        --blue-soft: rgba(0, 102, 179, 0.09);
+        --green-soft: rgba(22, 163, 74, 0.10);
+        --shadow: 0 1px 2px rgba(20, 30, 50, 0.05), 0 10px 30px rgba(20, 30, 50, 0.06);
+        --radius: 16px;
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+        color: var(--ink);
+        background:
+          radial-gradient(1100px 480px at 85% -120px, rgba(0, 102, 179, 0.10), transparent 60%),
+          radial-gradient(900px 420px at -10% 0, rgba(22, 163, 74, 0.07), transparent 55%),
+          var(--bg);
+        min-height: 100vh;
+      }
+      button, input, select { font: inherit; }
+      button, [role="button"], select, input { min-height: 2.25rem; }
+
+      .wrap { max-width: 1080px; margin: 0 auto; padding: 22px 18px 64px; }
+
+      /* ---------- Header ---------- */
+      .page-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; margin-bottom: 16px; }
+      .page-head h1 { font-size: 27px; font-weight: 700; letter-spacing: -0.02em; margin: 0; }
+      .page-head .today { color: var(--ink-2); font-size: 14px; margin: 0; }
+      .page-head .today b { color: var(--blue); font-weight: 600; }
+
+      /* ---------- Tabs + toolbar ---------- */
+      .tabs {
+        display: inline-flex; gap: 2px; padding: 3px;
+        background: rgba(255,255,255,0.65); border: 1px solid var(--line);
+        border-radius: 12px; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      }
+      .tabs button {
+        border: 0; background: transparent; color: var(--ink-2);
+        padding: 6px 14px; border-radius: 9px; cursor: pointer; font-weight: 600; font-size: 14px;
+        min-height: 2.25rem;
+      }
+      .tabs button[aria-selected="true"] { background: var(--blue); color: #fff; box-shadow: 0 2px 8px rgba(0,102,179,0.35); }
+      .toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 14px 0 18px; }
+      .filters { display: inline-flex; flex-wrap: wrap; gap: 6px; }
+      .filters button {
+        border: 1px solid var(--line); background: rgba(255,255,255,0.75); color: var(--ink-2);
+        border-radius: 999px; padding: 5px 13px; cursor: pointer; font-size: 13.5px; font-weight: 600;
+        min-height: 2.25rem;
+      }
+      .filters button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
+      .search { flex: 1 1 200px; max-width: 340px; margin-left: auto; }
+      .search input {
+        width: 100%; padding: 7px 13px; border-radius: 10px; border: 1px solid var(--line);
+        background: rgba(255,255,255,0.85); color: var(--ink); font-size: 14px; outline: none;
+      }
+      .search input:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(0,102,179,0.15); }
+
+      /* ---------- Plan cards ---------- */
+      .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+      .card {
+        background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+        box-shadow: var(--shadow); padding: 18px; backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      }
+      .card h2 { font-size: 16.5px; line-height: 1.35; margin: 0 0 4px; font-weight: 700; letter-spacing: -0.01em; }
+      .card .meta { color: var(--ink-3); font-size: 12.5px; margin: 0 0 14px; }
+      .card .big { display: flex; align-items: baseline; gap: 10px; }
+      .card .pct { font-size: 34px; font-weight: 800; letter-spacing: -0.03em; color: var(--blue); }
+      .card .count { color: var(--ink-2); font-size: 14px; font-weight: 600; }
+      .bar { height: 8px; border-radius: 99px; background: var(--track); overflow: hidden; margin: 10px 0 12px; }
+      .bar i { display: block; height: 100%; border-radius: 99px; background: var(--green); transition: width .25s ease; }
+      .card .stats { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 13px; color: var(--ink-2); margin-bottom: 14px; }
+      .card .stats b { color: var(--ink); }
+      .card .stats .late b { color: var(--orange); }
+      .card .actions { display: flex; flex-wrap: wrap; gap: 8px; }
+      .btn {
+        display: inline-flex; align-items: center; gap: 6px; border-radius: 10px; padding: 6px 13px;
+        font-size: 13.5px; font-weight: 600; cursor: pointer; text-decoration: none; border: 1px solid transparent;
+        min-height: 2.25rem;
+      }
+      .btn-drive { background: var(--blue); color: #fff; }
+      .btn-drive:hover { background: #00548f; }
+      .btn-ghost { background: transparent; border-color: var(--line); color: var(--ink-2); }
+      .btn-ghost:hover { color: var(--orange); border-color: rgba(242,101,34,0.45); }
+
+      /* ---------- Alert panels ---------- */
+      .alerts { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 14px; }
+      .panel {
+        background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+        box-shadow: var(--shadow); padding: 16px 18px; backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      }
+      .panel h2 { font-size: 15px; margin: 0 0 10px; display: flex; align-items: center; gap: 8px; }
+      .panel h2 .n {
+        font-size: 12px; font-weight: 700; color: #fff; border-radius: 999px; padding: 1px 8px; line-height: 1.6;
+      }
+      .panel.late h2 .n { background: var(--orange); }
+      .panel.soon h2 .n { background: var(--blue); }
+      .panel ul { list-style: none; margin: 0; padding: 0; }
+      .panel li { padding: 8px 0; border-top: 1px solid var(--line); }
+      .panel li:first-child { border-top: 0; padding-top: 2px; }
+      .alert-row { display: flex; gap: 10px; align-items: flex-start; }
+      .alert-row .a-name { font-size: 14px; font-weight: 600; line-height: 1.35; }
+      .alert-row .a-meta { font-size: 12.5px; color: var(--ink-3); margin-top: 2px; line-height: 1.4; }
+      .alert-row .a-when { margin-left: auto; white-space: nowrap; font-size: 12.5px; font-weight: 700; padding-top: 2px; }
+      .panel.late .a-when { color: var(--orange); }
+      .panel.soon .a-when { color: var(--blue); }
+      .empty { color: var(--ink-3); font-size: 13.5px; padding: 6px 0 2px; margin: 0; }
+
+      /* ---------- Notes ---------- */
+      .notes {
+        margin-top: 14px; background: rgba(242,101,34,0.07); border: 1px solid rgba(242,101,34,0.28);
+        border-radius: var(--radius); padding: 14px 18px; font-size: 13.5px; line-height: 1.55; color: var(--ink-2);
+      }
+      .notes b { color: var(--ink); }
+      .notes p { margin: 4px 0; }
+
+      /* ---------- Reference block (thông tin tham khảo, ngoài checklist) ---------- */
+      .ref-block {
+        margin-top: 14px; background: var(--blue-soft); border: 1px dashed rgba(0,102,179,0.4);
+        border-radius: var(--radius); padding: 14px 18px; font-size: 13.5px; line-height: 1.55; color: var(--ink-2);
+      }
+      .ref-block h3 { font-size: 14px; margin: 0 0 10px; color: var(--ink); }
+      .ref-block ul { margin: 10px 0 2px; padding-left: 18px; }
+      .ref-block li { margin: 3px 0; }
+
+      /* ---------- Plan view ---------- */
+      .plan-block { margin-bottom: 26px; }
+      .plan-head {
+        display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px;
+        background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+        box-shadow: var(--shadow); padding: 15px 18px; backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      }
+      .plan-head h2 { font-size: 17px; margin: 0; letter-spacing: -0.01em; }
+      .plan-head .meta { width: 100%; color: var(--ink-3); font-size: 12.5px; margin: 0; }
+      .plan-head .prog { margin-left: auto; text-align: right; }
+      .plan-head .prog .pct { font-size: 22px; font-weight: 800; color: var(--blue); letter-spacing: -0.02em; }
+      .plan-head .prog .cnt { display: block; font-size: 12px; color: var(--ink-2); font-weight: 600; }
+      .plan-head .bar { flex: 1 1 100%; margin: 4px 0 2px; }
+      .plan-head .actions { display: flex; gap: 8px; flex-wrap: wrap; }
+      .phase { margin-top: 14px; }
+      .phase h3 {
+        font-size: 13px; font-weight: 700; color: var(--ink-2); margin: 0 0 6px 2px;
+        display: flex; gap: 8px; align-items: baseline;
+      }
+      .phase h3 .ph-count { color: var(--ink-3); font-weight: 600; font-size: 12px; }
+      .tasks {
+        background: var(--card-solid); border: 1px solid var(--line); border-radius: 12px;
+        box-shadow: 0 1px 2px rgba(20,30,50,0.04); overflow: hidden;
+      }
+      .task {
+        display: flex; align-items: flex-start; gap: 11px; padding: 10px 14px;
+        border-top: 1px solid var(--line); min-height: 3rem;
+      }
+      .task:first-child { border-top: 0; }
+      .task:hover { background: rgba(0,102,179,0.035); }
+      .task .t-main { flex: 1 1 auto; min-width: 0; }
+      .task .t-name { font-size: 14.5px; font-weight: 600; line-height: 1.4; display: block; }
+      .task.done .t-name { color: var(--ink-3); text-decoration: line-through; text-decoration-thickness: 1px; }
+      .task .t-meta { font-size: 12.5px; color: var(--ink-3); display: block; margin-top: 2px; line-height: 1.45; }
+      .task-link { color: var(--blue); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
+      .badge {
+        flex: 0 0 auto; font-size: 11.5px; font-weight: 700; border-radius: 999px;
+        padding: 3px 9px; margin-top: 2px; white-space: nowrap;
+      }
+      .badge-todo { background: rgba(28,36,48,0.07); color: var(--ink-2); }
+      .badge-soon { background: var(--blue-soft); color: var(--blue); }
+      .badge-late { background: var(--red-soft); color: var(--orange); }
+      .badge-done { background: var(--green-soft); color: var(--green); }
+      .no-match {
+        background: var(--card); border: 1px dashed var(--line); border-radius: var(--radius);
+        padding: 22px; text-align: center; color: var(--ink-3); font-size: 14px;
+      }
+
+      /* ---------- Person view ---------- */
+      .person {
+        background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+        box-shadow: var(--shadow); padding: 15px 18px 8px; margin-bottom: 12px;
+        backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      }
+      .person-head { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+      .person-head h3 { font-size: 15.5px; margin: 0; }
+      .person-head .p-count { margin-left: auto; font-size: 13px; color: var(--ink-2); font-weight: 600; }
+      .person-head .p-count b { color: var(--blue); font-size: 15px; }
+      .person-head .p-late { color: var(--orange); font-weight: 700; font-size: 12.5px; }
+      .person-head .p-support {
+        font-size: 12px; font-weight: 700; color: var(--green); background: var(--green-soft);
+        border-radius: 999px; padding: 2px 9px;
+      }
+      .person-head .p-role, .plan-head .p-role {
+        font-size: 12px; font-weight: 700; color: var(--blue); background: var(--blue-soft);
+        border-radius: 999px; padding: 2px 9px;
+      }
+      .person .p-sub { font-size: 12px; font-weight: 700; color: var(--green); margin: 10px 0 2px; }
+      .person .bar { margin: 8px 0 6px; }
+      .person .tasks { border: 0; box-shadow: none; border-radius: 0; background: transparent; }
+      .person .task { padding-left: 2px; padding-right: 2px; }
+      .plan-tag {
+        display: inline-block; font-size: 11px; font-weight: 700; color: var(--blue);
+        background: var(--blue-soft); border-radius: 5px; padding: 0 5px; margin-right: 5px; vertical-align: 1px;
+      }
+      .plan-tag.p2 { color: var(--green); background: var(--green-soft); }
+
+      /* ---------- Footer / modal ---------- */
+      .credit { text-align: right; font-size: 12px; color: var(--ink-3); margin-top: 34px; }
+      .credit .c1 { color: var(--blue); }
+      .credit .c2 { color: var(--orange); font-weight: 600; }
+      .credit .c3 { color: var(--green); }
+      .page-head .org { width: 100%; color: var(--ink-2); font-size: 14px; margin: 0; }
+      .data-note { color: var(--ink-3); font-size: 13px; margin: 0 0 12px; }
+      .node { margin-top: 4px; }
+      .node-head { margin: 2px 0 14px; }
+      .node-head h2 { font-size: 20px; margin: 0 0 2px; letter-spacing: -0.01em; }
+      .node-head p { margin: 0; color: var(--ink-2); font-size: 13.5px; }
+      .node-head .node-note { color: var(--ink-3); font-size: 12.5px; margin-top: 3px; }
+      .mark {
+        flex: 0 0 auto; width: 22px; height: 22px; margin-top: 1px; border-radius: 7px;
+        border: 2px solid rgba(28,36,48,0.28); background: #fff; position: relative;
+      }
+      .mark.done { background: var(--green); border-color: var(--green); }
+      .mark.done::after {
+        content: ""; position: absolute; left: 6px; top: 2.5px; width: 5px; height: 10px;
+        border: solid #fff; border-width: 0 2.5px 2.5px 0; transform: rotate(45deg);
+      }
+
+      [hidden] { display: none !important; }
+
+      @media (max-width: 720px) {
+        .wrap { padding: 16px 12px 52px; }
+        .cards, .alerts { grid-template-columns: 1fr; }
+        .search { margin-left: 0; max-width: none; flex-basis: 100%; }
+        .page-head h1 { font-size: 23px; }
+        .task { padding: 10px 12px; }
+        .badge { font-size: 11px; padding: 2px 7px; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .bar i { transition: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="page-head">
+        <h1>Tổ KHTN</h1>
+        <p class="org">Tổ Khoa học tự nhiên &middot; Trường TH, THCS &amp; THPT FPT Hậu Giang</p>
+        <p class="today" id="todayLine"></p>
+      </header>
+      <p class="data-note" id="dataNote" hidden>Chưa có dữ liệu tiến độ.</p>
+
+      <section class="node" aria-label="Các cuộc thi">
+        <div class="node-head">
+          <h2>Các cuộc thi</h2>
+          <p>Điều phối kế hoạch &mdash; FAnRoC vòng loại nội bộ &middot; STEMPETITION cấp trường</p>
+          <p class="node-note">Bản hiển thị chỉ xem &mdash; không tick được; tiến độ do thầy cập nhật từ Muse rồi commit lên repo.</p>
+        </div>
+      <div class="tabs" role="tablist" aria-label="Chế độ xem">
+        <button role="tab" id="tab-overview" aria-selected="true" data-view="overview">Tổng quan</button>
+        <button role="tab" id="tab-plan" aria-selected="false" data-view="plan">Theo kế hoạch</button>
+        <button role="tab" id="tab-person" aria-selected="false" data-view="person">Theo người</button>
+      </div>
+
+      <div class="toolbar">
+        <div class="filters" role="group" aria-label="Bộ lọc việc">
+          <button data-filter="all" aria-pressed="true">Tất cả</button>
+          <button data-filter="open" aria-pressed="false">Chưa xong</button>
+          <button data-filter="done" aria-pressed="false">Đã xong</button>
+          <button data-filter="late" aria-pressed="false">Trễ hạn</button>
+        </div>
+        <div class="search">
+          <input type="search" id="searchInput" placeholder="Tìm việc theo tên…" aria-label="Tìm việc theo tên" />
+        </div>
+      </div>
+
+      <!-- ======= TỔNG QUAN ======= -->
+      <section id="view-overview" role="tabpanel" aria-labelledby="tab-overview">
+        <div class="cards" id="planCards"></div>
+        <div class="alerts">
+          <div class="panel late">
+            <h2>Trễ hạn <span class="n" id="lateCount">0</span></h2>
+            <ul id="lateList"></ul>
+            <p class="empty" id="lateEmpty" hidden>Không có việc nào trễ hạn.</p>
+          </div>
+          <div class="panel soon">
+            <h2>Sắp đến hạn · 14 ngày tới <span class="n" id="soonCount">0</span></h2>
+            <ul id="soonList"></ul>
+            <p class="empty" id="soonEmpty" hidden>Không có việc nào đến hạn trong 14 ngày tới.</p>
+          </div>
+        </div>
+        <div class="notes" id="overviewNotes"></div>
+      </section>
+
+      <!-- ======= THEO KẾ HOẠCH ======= -->
+      <section id="view-plan" role="tabpanel" aria-labelledby="tab-plan" hidden></section>
+
+      <!-- ======= THEO NGƯỜI ======= -->
+      <section id="view-person" role="tabpanel" aria-labelledby="tab-person" hidden></section>
+
+      </section>
+      <p class="credit"><span class="c1">Designed by</span> <span class="c2">QuanLHK</span> <span class="c3">(with AI)</span></p>
+    </div>
+
+    <script>
+      "use strict";
+
+      /* ================= DỮ LIỆU GỐC (2 file docx trên Drive) ================= */
+      var PLANS = [
+        {
+          id: "fanroc",
+          short: "FAnRoC",
+          title: "Kế hoạch tổ chức vòng loại nội bộ FAnRoC 2026–2027",
+          meta: "Ngày 26/11/2026 · Người lập: Lê Hữu Kỳ Quan · Chỉ đạo: Ban Giám hiệu",
+          drive: "https://docs.google.com/document/d/1lxHOGbwCT5yBNCIMGz8AzwYxGv7fVEyS/edit",
+          notes: [],
+          phases: [
+            { name: "Giai đoạn 1 — Phát động & đăng ký", tasks: [
+              { name: "Gửi email kick-off kèm link đăng ký", owner: "PhướcTH11", due: "2026-11-26" },
+              { name: "Thu hồ sơ đăng ký", owner: "PhướcTH11; NhưLTQ17", due: "2026-12-15" },
+              { name: "Hướng dẫn đăng ký đào tạo", owner: "PhướcTH11; NhưLTQ17", due: "2026-12-15" },
+              { name: "Truyền thông fanpage cơ sở", owner: "PhướcTH11; NhưLTQ17", due: "2026-12-15" }
+            ]},
+            { name: "Giai đoạn 2 — Chốt đội & đào tạo", tasks: [
+              { name: "Chốt danh sách đội", owner: "Ban Tổ chức cơ sở", due: "2026-12-20" },
+              { name: "Cấp tài khoản mô phỏng stemdrone.vn (05 tài khoản)", owner: "Ban Tổ chức cơ sở", due: "2026-12-20" },
+              { name: "Đào tạo trực tuyến đợt 1 (Robotics + Drone)", owner: "Hội đồng công nghệ", due: "2026-12-20" },
+              { name: "Thu video giới thiệu đội và ý tưởng, mỗi đội 01 video bắt buộc", owner: "Các đội / Ban Tổ chức", due: "2026-12-20" }
+            ]},
+            { name: "Giai đoạn 3 — Thi đấu", tasks: [
+              { name: "Vòng loại cơ sở: thi mô phỏng Drone", owner: "Ban Tổ chức cấp trường", due: "2027-01-31" },
+              { name: "Vòng cơ sở Robotics tại phòng máy/sân cơ sở", owner: "Ban Tổ chức cấp trường", due: "2027-01-31" },
+              { name: "Công bố kết quả từng vòng, tối đa 03 ngày sau từng vòng", owner: "Ban Tổ chức cấp trường", due: null },
+              { name: "Chung kết cơ sở: thi thiết bị thật", owner: "Ban Tổ chức cơ sở", due: "2027-02-28" },
+              { name: "Trao giải cơ sở", owner: "Ban Tổ chức cơ sở", due: "2027-02-28" }
+            ]},
+            { name: "Giai đoạn 4 — Sau giải & CKTQ", tasks: [
+              { name: "Gửi bảng điểm và video đội Nhất về HO", owner: "Ban Tổ chức cơ sở", due: "2027-03-02" },
+              { name: "Kiểm kê, báo cáo rút kinh nghiệm", owner: "Ban Tổ chức cơ sở", due: "2027-03-07" },
+              { name: "HO chốt danh sách CKTQ", owner: "HO", due: "2027-03-05" },
+              { name: "Đào tạo đợt 2 cho đội có vé CKTQ", owner: "Hội đồng công nghệ + HDFPV", due: "2027-03-20" }
+            ]},
+            { name: "Giai đoạn 5 — Mua sắm & hậu cần", tasks: [
+              { name: "Mua tài khoản stemdrone.vn (05 tài khoản), cần xong trước khi cấp 16/12", owner: "Phòng Tuyển sinh (mua chung)", due: "2026-12-15" },
+              { name: "Tìm nhà cung cấp lồng lưới Arena Skyfence (cần trước Chung kết cơ sở)", owner: "QuanLHK", due: null },
+              { name: "In ấn (name tag, thẻ đeo, chứng nhận, standee)", owner: "—", due: null },
+              { name: "Thiết kế backdrop, hashtag, chứng nhận (tìm nhà cung cấp)", owner: "ĐăngPH25", due: null },
+              { name: "Mua hashtag (02 cái)", owner: "—", due: null },
+              { name: "Mua dây đeo (132 cái, tìm nhà cung cấp)", owner: "ĐăngPH25", due: null },
+              { name: "Media ngày thi (chụp ảnh, quay phim, nhờ Phòng CTHS liên hệ hỗ trợ)", owner: "Phòng CTHS", due: "2027-02-28" },
+              { name: "Cộng tác viên ngày thi (04 người, nhờ Phòng CTHS liên hệ hỗ trợ)", owner: "Phòng CTHS", due: "2027-02-28" }
+            ]}
+          ]
+        },
+        {
+          id: "stempetition",
+          short: "STEMPETITION",
+          title: "Kế hoạch tổ chức cuộc thi STEMPETITION cấp trường 2026–2027",
+          meta: "Ngày 12/10/2026 · Người lập: Lê Hữu Kỳ Quan · Thi sơ loại: Thứ Bảy 19/12/2026 tại FPT School Hậu Giang · Hạn nộp bài thuyết trình: 22h00 Thứ Hai 14/12/2026",
+          drive: "https://docs.google.com/document/d/10DGMaoGRNL_-ZqFszFM_dFxgRKYIPp4m/edit",
+          links: [
+            { label: "Link nộp bài thuyết trình", url: "https://drive.google.com/drive/folders/1GccetpNaEAl1SqXuhZdK4KAhDT_W39-0" }
+          ],
+          reference: {
+            title: "Tham khảo — Kế hoạch tổng thể của HO",
+            linkLabel: "Kế hoạch tổng thể STEMPETITION 2026–2027 của HO (kèm tiêu chí chấm)",
+            link: "https://docs.google.com/document/d/1SwqLFviCgjo6Xb_0tLUMLn584ohyDIzW/edit",
+            lines: [
+              "Các mốc dưới đây diễn ra sau vòng cấp trường, chỉ để tham khảo — không nằm trong checklist và không tính vào tiến độ.",
+              "Bán kết online — tháng 01/2027: chọn Top 36 đội; Zone 3 (Hậu Giang) có 6 đội — 1 đội/tiểu ban/bảng.",
+              "Chung kết toàn quốc — tháng 03/2027 tại FPT School Bắc Giang: kèm triển lãm gian hàng và Hackathon Vibe Coding cho khối THCS, THPT.",
+              "Tiêu chí chấm 100 điểm (A 25 + B 65 + C — Vibe Coding 10) đã có trong kế hoạch cấp trường, chi tiết xem trong file gốc của HO."
+            ]
+          },
+          notes: [
+            "Theo thông báo của Ban Tổ chức: ngày thi vòng sơ loại đã dời từ 28/11/2026 sang thứ Bảy 19/12/2026 tại FPT School Hậu Giang; hạn nộp bài thuyết trình 22h00 thứ Hai 14/12/2026 (link nộp bài ở đầu mục STEMPETITION và tại việc “Các đội nộp bài thuyết trình”).",
+            "Hạn đăng ký: file gốc ghi không thống nhất — một chỗ ghi hạn đăng ký “trước 01/11/2026”, chỗ khác ghi đóng đăng ký 13/11/2026. Trang này lấy 13/11/2026 làm hạn cho các việc đăng ký.",
+            "Vòng chung kết: file gốc ghi “tháng 1/2026” — có thể là gõ nhầm. Trang này hiển thị tháng 01/2027 (sau vòng Sơ loại 19/12/2026, hạn các việc chung kết 31/01/2027)."
+          ],
+          phases: [
+            { name: "Giai đoạn 1 — Phát động & đăng ký", tasks: [
+              { name: "Chuẩn bị thể lệ và form đăng ký", owner: "Tổ KHTN", support: "ThưPHA4", due: "2026-10-13" },
+              { name: "Phát thông báo chính thức", owner: "Tổ KHTN", support: "ThưPHA4", due: "2026-10-13" },
+              { name: "Phòng Tuyển sinh hỗ trợ truyền thông", owner: "Phòng Tuyển sinh", due: "2026-11-13" },
+              { name: "CTHS phối hợp GVCN vận động các lớp", owner: "Phòng CTHS", due: "2026-11-13" },
+              { name: "Rà soát hồ sơ, cấp mã đội", owner: "Tổ KHTN", support: "ThưPHA4", due: "2026-11-13" },
+              { name: "Thông báo danh sách đội hợp lệ và hạn nộp bài sơ loại", owner: "Tổ KHTN", support: "ThưPHA4", due: "2026-11-13" }
+            ]},
+            { name: "Giai đoạn 2 — Sơ loại", tasks: [
+              { name: "Nhận hồ sơ sơ loại (mô tả ý tưởng + slides)", owner: "Tổ KHTN", support: "ThưPHA4", due: "2026-12-14" },
+              { name: "Đề xuất Hội đồng và thư ký trình duyệt", owner: "Tổ KHTN", support: "ThưPHA4", due: "2026-12-19" },
+              { name: "Gửi hồ sơ cho BGK theo từng tiểu ban", owner: "Tổ KHTN", support: "ThưPHA4", due: "2026-12-19" },
+              { name: "Các đội nộp bài thuyết trình", owner: "Các đội thi", due: "2026-12-14", dueTime: "22:00", key: "nopbai", link: "https://drive.google.com/drive/folders/1GccetpNaEAl1SqXuhZdK4KAhDT_W39-0" },
+              { name: "Thi sơ loại (trình bày 05 phút + hỏi đáp 05 phút/đội)", owner: "BTC / BGK", due: "2026-12-19" },
+              { name: "Thư ký thu phiếu chấm, tổng hợp điểm theo bảng/tiểu ban", owner: "ThưPHA4", due: "2026-12-19" },
+              { name: "BGK ký biên bản", owner: "BGK", due: "2026-12-19" },
+              { name: "Chọn tối đa 03 đội/tiểu ban/bảng (tối đa 18 đội)", owner: "BTC", due: "2026-12-19" },
+              { name: "Gửi kết quả và góp ý cho các đội", owner: "BTC", due: null },
+              { name: "Xác nhận hỗ trợ hoàn thiện 500.000đ/đội (18 đội)", owner: "BTC / Văn phòng", due: null },
+              { name: "Sắp xếp thời khóa biểu, lịch thi Sơ loại tránh trùng lịch kiểm tra định kỳ", owner: "Phòng Đào tạo", due: "2026-12-19" }
+            ]},
+            { name: "Giai đoạn 3 — Chung kết (tháng 01/2027)", tasks: [
+              { name: "Thu video giới thiệu + báo cáo khoa học/kỹ thuật của các đội", owner: "Tổ KHTN", support: "ThưPHA4", due: "2027-01-31" },
+              { name: "Mời 02 giám khảo ngoài trường", owner: "Tổ KHTN", support: "HuyLHN4", due: "2027-01-31" },
+              { name: "Thi chung kết (trình bày 05 phút + trả lời BGK 05 phút)", owner: "BTC / BGK", due: "2027-01-31" },
+              { name: "Chọn tối đa 01 đội/tiểu ban/bảng (tối đa 06 đội) dự bán kết", owner: "BTC", due: "2027-01-31" },
+              { name: "Tổ KHTN tổng hợp, trình Giám đốc điều hành phê duyệt kết quả", owner: "Tổ KHTN", support: "ThưPHA4", due: "2027-01-31" },
+              { name: "Công bố kết quả và trao giải cấp trường", owner: "BTC", due: "2027-01-31" },
+              { name: "Nộp hồ sơ 06 đội đại diện theo hạn HO", owner: "Tổ KHTN", support: "ThưPHA4", due: null },
+              { name: "Sắp xếp lịch thi Chung kết tránh trùng lịch kiểm tra định kỳ", owner: "Phòng Đào tạo", due: "2027-01-31" },
+              { name: "Đánh giá giải Phong trào tích cực", owner: "Phòng CTHS", due: "2027-01-31" }
+            ]},
+            { name: "Giai đoạn 4 — Hậu cần & kinh phí", tasks: [
+              { name: "Thiết kế ấn phẩm vòng Sơ loại (poster, standee, bảng tên BGK)", owner: "Tổ KHTN", support: "HuyLHN4", due: "2026-12-19" },
+              { name: "Thiết kế ấn phẩm vòng Chung kết (visual, bảng giải, giấy khen, thư mời)", owner: "Tổ KHTN", support: "HuyLHN4", due: "2027-01-31" },
+              { name: "Truyền thông vòng Chung kết (chụp ảnh, quay phim, clip highlight)", owner: "Phòng Tuyển sinh", due: "2027-01-31" },
+              { name: "In ấn phẩm hai vòng", owner: "Tổ KHTN", support: "HuyLHN4", due: "2027-01-31" },
+              { name: "Chuẩn bị phiếu điểm, danh sách, biên bản, bút", owner: "Tổ KHTN", support: "ThưPHA4", due: null },
+              { name: "Hậu cần bánh nước vòng Sơ loại", owner: "Văn phòng", due: "2026-12-19" },
+              { name: "Hậu cần bánh nước vòng Chung kết", owner: "Văn phòng", due: "2027-01-31" },
+              { name: "Quà tặng Ban giám khảo", owner: "Văn phòng", due: "2027-01-31" },
+              { name: "Bố trí cơ sở vật chất phòng hội đồng (bàn ghế, âm thanh, ánh sáng, LED)", owner: "Văn phòng", due: "2027-01-31" },
+              { name: "Lưu phiếu chấm, biên bản, danh sách nhận giải, hồ sơ đội tuyển", owner: "Tổ KHTN", support: "ThưPHA4", due: null }
+            ]}
+          ]
+        }
+      ];
+
+      /* Gán id ổn định cho từng việc: planId-số thứ tự */
+      PLANS.forEach(function (plan) {
+        var n = 0;
+        plan.flat = [];
+        plan.phases.forEach(function (phase) {
+          phase.tasks.forEach(function (task) {
+            if (task.key) {
+              /* Việc chèn thêm có key riêng, không chiếm số thứ tự — giữ nguyên id của mọi việc cũ để không mất tick đã lưu */
+              task.id = plan.id + "-" + task.key;
+            } else {
+              n += 1;
+              task.id = plan.id + "-" + n;
+            }
+            task.planId = plan.id;
+            task.phaseName = phase.name;
+            plan.flat.push(task);
+          });
+        });
+      });
+
+      /* ================= TRẠNG THÁI TICK (ticks.json — chỉ xem) ================= */
+      /* Bản hiển thị công khai: tiến độ đọc từ ticks.json trong cùng repo.
+         Không tick, không lưu ở trình duyệt. Nếu tải ticks.json lỗi thì hiện 0%
+         kèm dòng "Chưa có dữ liệu tiến độ". */
+      var ticks = {};
+      var ticksLoaded = false;
+      function loadTicks() {
+        return fetch("ticks.json", { cache: "no-store" })
+          .then(function (r) { if (!r.ok) throw new Error("no ticks.json"); return r.json(); })
+          .then(function (d) { ticks = (d && typeof d === "object") ? d : {}; ticksLoaded = true; })
+          .catch(function () { ticks = {}; ticksLoaded = false; });
+      }
+      function isDone(task) { return !!ticks[task.id]; }
+      function fmtStamp(iso) {
+        if (!iso) return "";
+        var d = new Date(iso);
+        if (isNaN(d.getTime())) return String(iso);
+        function p(n) { return (n < 10 ? "0" : "") + n; }
+        return p(d.getDate()) + "/" + p(d.getMonth() + 1) + "/" + d.getFullYear() + " " + p(d.getHours()) + ":" + p(d.getMinutes());
+      }
+
+      /* ================= NGÀY THÁNG ================= */
+      var now = new Date();
+      var TODAY = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      var DAY = 24 * 60 * 60 * 1000;
+      function parseDue(iso) {
+        if (!iso) return null;
+        var p = iso.split("-");
+        return new Date(+p[0], +p[1] - 1, +p[2]);
+      }
+      function fmtDue(iso) {
+        if (!iso) return "—";
+        var p = iso.split("-");
+        return p[2] + "/" + p[1] + "/" + p[0];
+      }
+      function daysTo(task) {
+        var d = parseDue(task.due);
+        if (!d) return null;
+        return Math.round((d - TODAY) / DAY);
+      }
+      /* Trạng thái tự động: done | late | soon | todo */
+      function statusOf(task) {
+        if (isDone(task)) return "done";
+        var dd = daysTo(task);
+        if (dd === null) return "todo";
+        if (dd < 0) return "late";
+        if (dd <= 14) return "soon";
+        return "todo";
+      }
+      var STATUS_LABEL = { done: "Xong", late: "Trễ hạn", soon: "Sắp đến hạn", todo: "Chưa làm" };
+      function whenText(task) {
+        var dd = daysTo(task);
+        if (dd === null) return "";
+        if (dd < 0) return "trễ " + Math.abs(dd) + " ngày";
+        if (dd === 0) return "hôm nay";
+        return "còn " + dd + " ngày";
+      }
+
+      /* ================= TIẾN ĐỘ — tính trực tiếp từ tick ================= */
+      function planStats(plan) {
+        var total = plan.flat.length;
+        var done = 0, late = 0;
+        plan.flat.forEach(function (t) {
+          if (isDone(t)) done += 1;
+          else if (statusOf(t) === "late") late += 1;
+        });
+        return { total: total, done: done, late: late, pct: total ? Math.round(done / total * 100) : 0 };
+      }
+
+      /* ================= BỘ LỌC + TÌM KIẾM ================= */
+      var currentFilter = "all";
+      var query = "";
+      function norm(s) {
+        return (s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d");
+      }
+      function taskVisible(task) {
+        var st = statusOf(task);
+        if (currentFilter === "open" && st === "done") return false;
+        if (currentFilter === "done" && st !== "done") return false;
+        if (currentFilter === "late" && st !== "late") return false;
+        if (query) {
+          var hay = norm(task.name) + " " + norm(ownerText(task));
+          if (hay.indexOf(norm(query)) === -1) return false;
+        }
+        return true;
+      }
+
+      /* ================= RENDER ================= */
+      function el(tag, cls, text) {
+        var e = document.createElement(tag);
+        if (cls) e.className = cls;
+        if (text != null) e.textContent = text;
+        return e;
+      }
+      function doneMark(task) {
+        var m = document.createElement("span");
+        m.className = "mark" + (isDone(task) ? " done" : "");
+        m.setAttribute("aria-hidden", "true");
+        return m;
+      }
+      function taskRow(task, showPlanTag) {
+        var st = statusOf(task);
+        var row = el("div", "task" + (st === "done" ? " done" : ""));
+        row.appendChild(doneMark(task));
+        var main = el("span", "t-main");
+        var name = el("span", "t-name");
+        if (showPlanTag) {
+          var plan = PLANS.filter(function (p) { return p.id === task.planId; })[0];
+          var tag = el("span", "plan-tag" + (plan.id === "stempetition" ? " p2" : ""), plan.short);
+          name.appendChild(tag);
+        }
+        name.appendChild(document.createTextNode(task.name));
+        main.appendChild(name);
+        var meta = el("span", "t-meta",
+          ownerText(task) + " · Hạn: " + fmtDue(task.due) + (task.dueTime ? " · " + task.dueTime : "") + (task.due ? " (" + whenText(task) + ")" : ""));
+        if (st === "done") {
+          var info = ticks[task.id] || {};
+          meta.textContent += " · Đã xong: " + (info.by || "—") + (info.at ? " · " + fmtStamp(info.at) : "");
+        }
+        if (task.link) {
+          meta.appendChild(document.createTextNode(" · "));
+          var lk = el("a", "task-link", "Link nộp bài");
+          lk.href = task.link; lk.target = "_blank"; lk.rel = "noopener";
+          meta.appendChild(lk);
+        }
+        main.appendChild(meta);
+        row.appendChild(main);
+        row.appendChild(el("span", "badge badge-" + st, STATUS_LABEL[st]));
+        return row;
+      }
+
+      function renderCards() {
+        var host = document.getElementById("planCards");
+        host.innerHTML = "";
+        PLANS.forEach(function (plan) {
+          var s = planStats(plan);
+          var card = el("article", "card");
+          card.appendChild(el("h2", null, plan.title));
+          card.appendChild(el("p", "meta", plan.meta));
+          var big = el("div", "big");
+          big.appendChild(el("span", "pct", s.pct + "%"));
+          big.appendChild(el("span", "count", s.done + "/" + s.total + " việc đã xong"));
+          card.appendChild(big);
+          var bar = el("div", "bar");
+          var fill = el("i");
+          fill.style.width = s.pct + "%";
+          bar.appendChild(fill);
+          card.appendChild(bar);
+          var stats = el("div", "stats");
+          var left = el("span"); left.innerHTML = "Còn lại: <b></b>";
+          left.querySelector("b").textContent = (s.total - s.done) + " việc";
+          var late = el("span", "late"); late.innerHTML = "Trễ hạn chưa xong: <b></b>";
+          late.querySelector("b").textContent = s.late + " việc";
+          stats.appendChild(left); stats.appendChild(late);
+          card.appendChild(stats);
+          var actions = el("div", "actions");
+          var a = el("a", "btn btn-drive", "Mở file docx gốc trên Drive");
+          a.href = plan.drive; a.target = "_blank"; a.rel = "noopener";
+          actions.appendChild(a);
+          (plan.links || []).forEach(function (lk) {
+            var b = el("a", "btn btn-ghost", lk.label);
+            b.href = lk.url; b.target = "_blank"; b.rel = "noopener";
+            actions.appendChild(b);
+          });
+          card.appendChild(actions);
+          host.appendChild(card);
+        });
+      }
+
+      function renderAlerts() {
+        var all = [];
+        PLANS.forEach(function (p) { p.flat.forEach(function (t) { all.push(t); }); });
+        var late = all.filter(function (t) { return statusOf(t) === "late"; })
+          .sort(function (a, b) { return a.due < b.due ? -1 : 1; });
+        var soon = all.filter(function (t) { return statusOf(t) === "soon"; })
+          .sort(function (a, b) { return a.due < b.due ? -1 : 1; });
+        function fill(listId, emptyId, countId, items) {
+          var ul = document.getElementById(listId);
+          ul.innerHTML = "";
+          items.forEach(function (t) {
+            var plan = PLANS.filter(function (p) { return p.id === t.planId; })[0];
+            var li = document.createElement("li");
+            var row = el("div", "alert-row");
+            row.appendChild(doneMark(t));
+            var mid = el("span");
+            mid.appendChild(el("span", "a-name", t.name));
+            var meta = el("div", "a-meta", plan.short + " · " + ownerText(t) + " · Hạn " + fmtDue(t.due));
+            mid.appendChild(meta);
+            row.appendChild(mid);
+            row.appendChild(el("span", "a-when", whenText(t)));
+            li.appendChild(row);
+            ul.appendChild(li);
+          });
+          document.getElementById(emptyId).hidden = items.length > 0;
+          document.getElementById(countId).textContent = items.length;
+        }
+        fill("lateList", "lateEmpty", "lateCount", late);
+        fill("soonList", "soonEmpty", "soonCount", soon);
+      }
+
+      function renderNotes() {
+        var host = document.getElementById("overviewNotes");
+        host.innerHTML = "";
+        var title = el("p"); title.innerHTML = "<b>Ghi chú STEMPETITION:</b>";
+        host.appendChild(title);
+        PLANS[1].notes.forEach(function (n) { host.appendChild(el("p", null, "• " + n)); });
+      }
+
+      function renderPlanView() {
+        var host = document.getElementById("view-plan");
+        host.innerHTML = "";
+        var anyVisible = false;
+        PLANS.forEach(function (plan) {
+          var s = planStats(plan);
+          var block = el("div", "plan-block");
+          var head = el("div", "plan-head");
+          head.appendChild(el("h2", null, plan.title));
+          head.appendChild(el("span", "p-role", "QuanLHK · " + ROLES["QuanLHK"]));
+          var prog = el("div", "prog");
+          prog.appendChild(el("span", "pct", s.pct + "%"));
+          prog.appendChild(el("span", "cnt", s.done + "/" + s.total + " việc · trễ " + s.late));
+          head.appendChild(prog);
+          head.appendChild(el("p", "meta", plan.meta));
+          var bar = el("div", "bar");
+          var fill = el("i"); fill.style.width = s.pct + "%";
+          bar.appendChild(fill);
+          head.appendChild(bar);
+          var actions = el("div", "actions");
+          var a = el("a", "btn btn-drive", "Mở file docx gốc trên Drive");
+          a.href = plan.drive; a.target = "_blank"; a.rel = "noopener";
+          actions.appendChild(a);
+          (plan.links || []).forEach(function (lk) {
+            var b = el("a", "btn btn-ghost", lk.label);
+            b.href = lk.url; b.target = "_blank"; b.rel = "noopener";
+            actions.appendChild(b);
+          });
+          head.appendChild(actions);
+          block.appendChild(head);
+
+          if (plan.notes.length) {
+            var notes = el("div", "notes");
+            var t = el("p"); t.innerHTML = "<b>Ghi chú:</b>";
+            notes.appendChild(t);
+            plan.notes.forEach(function (n) { notes.appendChild(el("p", null, "• " + n)); });
+            block.appendChild(notes);
+          }
+
+          if (plan.reference) {
+            var ref = el("div", "ref-block");
+            ref.appendChild(el("h3", null, plan.reference.title));
+            var rl = el("a", "btn btn-drive", plan.reference.linkLabel);
+            rl.href = plan.reference.link; rl.target = "_blank"; rl.rel = "noopener";
+            ref.appendChild(rl);
+            var rul = el("ul");
+            plan.reference.lines.forEach(function (ln) { rul.appendChild(el("li", null, ln)); });
+            ref.appendChild(rul);
+            block.appendChild(ref);
+          }
+
+          plan.phases.forEach(function (phase) {
+            var visible = phase.tasks.filter(taskVisible);
+            if (!visible.length) return;
+            anyVisible = true;
+            var doneInPhase = phase.tasks.filter(isDone).length;
+            var ph = el("div", "phase");
+            var h = el("h3", null, phase.name);
+            h.appendChild(el("span", "ph-count", doneInPhase + "/" + phase.tasks.length));
+            ph.appendChild(h);
+            var list = el("div", "tasks");
+            visible.forEach(function (t) { list.appendChild(taskRow(t, false)); });
+            ph.appendChild(list);
+            block.appendChild(ph);
+          });
+          host.appendChild(block);
+        });
+        if (!anyVisible) {
+          host.appendChild(el("div", "no-match", "Không có việc nào khớp bộ lọc / từ khoá hiện tại."));
+        }
+      }
+
+      function splitOwners(owner) {
+        if (!owner || owner === "—") return ["—"];
+        return owner.split(/\s*;\s*|\s*\+\s*|\s*\/\s*/).map(function (s) { return s.trim(); }).filter(Boolean);
+      }
+
+      /* Hỗ trợ chính: ghi thẳng trên việc (trường support) — các việc Tổ KHTN: việc giấy tờ,
+         thư ký, tổng hợp → ThưPHA4; việc sự kiện, hậu cần, triển khai → HuyLHN4.
+         Ngoài ra HuyLHN4 hỗ trợ mọi việc do PhướcTH11 hoặc ĐăngPH25 phụ trách chính.
+         ThưPHA4 và HuyLHN4 chỉ là hỗ trợ chính, không phải người phụ trách chính của các việc Tổ KHTN.
+         Hỗ trợ chỉ là vai trò kèm theo — tiến độ vẫn tính theo việc, mỗi việc một lần. */
+      /* Vai trò chung (không phải quyền sở hữu việc): QuanLHK giám sát & làm giám khảo ở cả hai kế hoạch */
+      var ROLES = { "QuanLHK": "Giám sát · Giám khảo" };
+      var SUPPORTER = "HuyLHN4";
+      var SUPPORTED_OWNERS = ["PhướcTH11", "ĐăngPH25"];
+      function supportOf(task) {
+        if (task.support) return task.support;
+        var owners = splitOwners(task.owner);
+        var hit = SUPPORTED_OWNERS.some(function (o) { return owners.indexOf(o) !== -1; });
+        return hit ? SUPPORTER : null;
+      }
+      function ownerText(task) {
+        var s = supportOf(task);
+        return s ? task.owner + " · hỗ trợ chính: " + s : task.owner;
+      }
+
+      function renderPersonView() {
+        var host = document.getElementById("view-person");
+        host.innerHTML = "";
+        var map = {}; var order = [];
+        function bucket(person) {
+          if (!map[person]) { map[person] = { main: [], support: [] }; order.push(person); }
+          return map[person];
+        }
+        PLANS.forEach(function (plan) {
+          plan.flat.forEach(function (task) {
+            var owners = splitOwners(task.owner);
+            owners.forEach(function (person) { bucket(person).main.push(task); });
+            var sup = supportOf(task);
+            if (sup && owners.indexOf(sup) === -1) bucket(sup).support.push(task);
+          });
+        });
+        /* 6 giáo viên ghi tên cụ thể lên đầu (theo đúng thứ tự này), rồi đến các Tổ/Phòng ban:
+           nhóm nào có việc trễ lên trước, rồi theo số việc giảm dần; "—" xuống cuối */
+        var NAMED = ["QuanLHK", "PhướcTH11", "ĐăngPH25", "HuyLHN4", "ThưPHA4", "NhưLTQ17"];
+        order.sort(function (a, b) {
+          if (a === "—") return 1;
+          if (b === "—") return -1;
+          var ia = NAMED.indexOf(a), ib = NAMED.indexOf(b);
+          if (ia !== -1 || ib !== -1) {
+            if (ia === -1) return 1;
+            if (ib === -1) return -1;
+            return ia - ib;
+          }
+          var la = map[a].main.filter(function (t) { return statusOf(t) === "late"; }).length;
+          var lb = map[b].main.filter(function (t) { return statusOf(t) === "late"; }).length;
+          if (lb !== la) return lb - la;
+          return (map[b].main.length + map[b].support.length) - (map[a].main.length + map[a].support.length);
+        });
+        var anyVisible = false;
+        order.forEach(function (person) {
+          var main = map[person].main;
+          var support = map[person].support;
+          var visMain = main.filter(taskVisible);
+          var visSupport = support.filter(taskVisible);
+          if (!visMain.length && !visSupport.length) return;
+          anyVisible = true;
+          var done = main.filter(isDone).length;
+          var late = main.filter(function (t) { return statusOf(t) === "late"; }).length;
+          var pct = main.length ? Math.round(done / main.length * 100) : 0;
+          var box = el("div", "person");
+          var head = el("div", "person-head");
+          head.appendChild(el("h3", null, person === "—" ? "Chưa ghi người phụ trách" : person));
+          if (ROLES[person]) head.appendChild(el("span", "p-role", ROLES[person]));
+          if (support.length) head.appendChild(el("span", "p-support", "Hỗ trợ chính · " + support.length + " việc"));
+          if (late > 0) head.appendChild(el("span", "p-late", late + " việc trễ hạn"));
+          var cnt = el("span", "p-count");
+          if (main.length) {
+            cnt.innerHTML = "<b></b> · " + done + "/" + main.length + " việc phụ trách chính";
+            cnt.querySelector("b").textContent = pct + "%";
+          } else {
+            cnt.textContent = "Chỉ hỗ trợ chính";
+          }
+          head.appendChild(cnt);
+          box.appendChild(head);
+          if (main.length) {
+            var bar = el("div", "bar");
+            var fill = el("i"); fill.style.width = pct + "%";
+            bar.appendChild(fill);
+            box.appendChild(bar);
+          }
+          function byDue(x, y) {
+            var dx = x.due || "9999", dy = y.due || "9999";
+            return dx < dy ? -1 : dx > dy ? 1 : 0;
+          }
+          if (visMain.length) {
+            var list = el("div", "tasks");
+            visMain.slice().sort(byDue).forEach(function (t) { list.appendChild(taskRow(t, true)); });
+            box.appendChild(list);
+          }
+          if (visSupport.length) {
+            box.appendChild(el("p", "p-sub", "Việc hỗ trợ chính"));
+            var slist = el("div", "tasks");
+            visSupport.slice().sort(byDue).forEach(function (t) { slist.appendChild(taskRow(t, true)); });
+            box.appendChild(slist);
+          }
+          host.appendChild(box);
+        });
+        if (!anyVisible) {
+          host.appendChild(el("div", "no-match", "Không có việc nào khớp bộ lọc / từ khoá hiện tại."));
+        }
+      }
+
+      function renderAll() {
+        renderCards();
+        renderAlerts();
+        renderPlanView();
+        renderPersonView();
+      }
+
+      /* ================= SỰ KIỆN ================= */
+      /* Bấm link trong dòng việc: mở link ở tab mới (bản chỉ xem, không tick) */
+      document.addEventListener("click", function (e) {
+        var a = e.target.closest ? e.target.closest("a.task-link") : null;
+        if (!a) return;
+        e.preventDefault();
+        e.stopPropagation();
+        window.open(a.href, "_blank", "noopener");
+      }, true);
+
+      var tabBtns = document.querySelectorAll(".tabs button");
+      tabBtns.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          tabBtns.forEach(function (b) { b.setAttribute("aria-selected", b === btn ? "true" : "false"); });
+          ["overview", "plan", "person"].forEach(function (v) {
+            document.getElementById("view-" + v).hidden = v !== btn.getAttribute("data-view");
+          });
+        });
+      });
+
+      var filterBtns = document.querySelectorAll(".filters button");
+      filterBtns.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          filterBtns.forEach(function (b) { b.setAttribute("aria-pressed", b === btn ? "true" : "false"); });
+          currentFilter = btn.getAttribute("data-filter");
+          renderPlanView();
+          renderPersonView();
+        });
+      });
+
+      document.getElementById("searchInput").addEventListener("input", function (e) {
+        query = e.target.value.trim();
+        renderPlanView();
+        renderPersonView();
+      });
+
+      /* ================= KHỞI TẠO ================= */
+      var DOW = ["Chủ nhật", "Thứ Hai", "Thứ Ba", "Thứ Tư", "Thứ Năm", "Thứ Sáu", "Thứ Bảy"];
+      function pad(n) { return (n < 10 ? "0" : "") + n; }
+      document.getElementById("todayLine").innerHTML =
+        "Hôm nay: <b>" + DOW[now.getDay()] + ", " + pad(now.getDate()) + "/" + pad(now.getMonth() + 1) + "/" + now.getFullYear() + "</b>";
+      loadTicks().then(function () {
+        document.getElementById("dataNote").hidden = ticksLoaded;
+        renderNotes();
+        renderAll();
+      });
+    </script>
+  </body>
+</html>
