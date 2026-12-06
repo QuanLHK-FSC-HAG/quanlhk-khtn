@@ -5,17 +5,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light" />
     <link rel="icon" type="image/png" href="/favicon.png" />
-    <meta name="description" content="Tiến độ các cuộc thi FAnRoC và STEMPETITION — Tổ Khoa học tự nhiên, Trường TH, THCS & THPT FPT Hậu Giang." />
+    <meta name="description" content="Tiến độ các cuộc thi FAnRoC và STEMPETITION · Hồ sơ giáo viên — Tổ Khoa học tự nhiên, Trường TH, THCS & THPT FPT Hậu Giang." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://quanlhk-khtn.vercel.app/" />
     <meta property="og:title" content="Tổ KHTN — Điều phối kế hoạch" />
-    <meta property="og:description" content="Tiến độ các cuộc thi FAnRoC và STEMPETITION — Tổ Khoa học tự nhiên, Trường TH, THCS & THPT FPT Hậu Giang." />
+    <meta property="og:description" content="Tiến độ các cuộc thi FAnRoC và STEMPETITION · Hồ sơ giáo viên — Tổ Khoa học tự nhiên, Trường TH, THCS & THPT FPT Hậu Giang." />
     <meta property="og:image" content="https://quanlhk-khtn.vercel.app/og-image.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Tổ KHTN — Điều phối kế hoạch" />
-    <meta name="twitter:description" content="Tiến độ các cuộc thi FAnRoC và STEMPETITION — Tổ Khoa học tự nhiên, Trường TH, THCS & THPT FPT Hậu Giang." />
+    <meta name="twitter:description" content="Tiến độ các cuộc thi FAnRoC và STEMPETITION · Hồ sơ giáo viên — Tổ Khoa học tự nhiên, Trường TH, THCS & THPT FPT Hậu Giang." />
     <meta name="twitter:image" content="https://quanlhk-khtn.vercel.app/og-image.png" />
     <title>Tổ KHTN</title>
     <style>
@@ -270,19 +270,42 @@
   </head>
   <body>
     <div class="wrap">
-      <header class="page-head">
+<header class="page-head">
         <h1>Tổ KHTN</h1>
         <p class="org">Tổ Khoa học tự nhiên &middot; Trường TH, THCS &amp; THPT FPT Hậu Giang</p>
         <p class="today" id="todayLine"></p>
       </header>
-      <p class="data-note" id="dataNote" hidden>Chưa có dữ liệu tiến độ.</p>
-
-      <section class="node" aria-label="Các cuộc thi">
+      <nav class="topnav" aria-label="Menu chính">
+        <a href="#home" data-nav="home" aria-current="page">Trang chủ</a>
+        <a href="#node-cac-cuoc-thi" data-nav="cac-cuoc-thi">Các cuộc thi</a>
+        <a href="#node-ho-so-giao-vien" data-nav="ho-so-giao-vien">Hồ sơ giáo viên</a>
+      </nav>
+      <section id="view-home" aria-label="Trang chủ">
+        <div class="nodes">
+          <a class="node-card" href="#node-cac-cuoc-thi">
+            <span class="kicker">Mục hồ sơ</span>
+            <h2>Các cuộc thi</h2>
+            <p>Checklist tiến độ 2 kế hoạch: FAnRoC vòng loại nội bộ 2026–2027 và STEMPETITION cấp trường 2026–2027.</p>
+            <span class="prog" id="homeCompProg">FAnRoC 25 việc · STEMPETITION 36 việc</span>
+            <span class="go">Xem tiến độ →</span>
+          </a>
+          <a class="node-card" href="#node-ho-so-giao-vien">
+            <span class="kicker">Mục hồ sơ</span>
+            <h2>Hồ sơ giáo viên</h2>
+            <p>Hồ sơ từng giáo viên Tổ KHTN: syllabus, KHBD, phụ lục theo môn/khối — mở trực tiếp trên Drive.</p>
+            <span class="prog">8 giáo viên</span>
+            <span class="go">Xem hồ sơ →</span>
+          </a>
+        </div>
+      </section>
+<section class="node" id="view-node-cac-cuoc-thi" aria-label="Các cuộc thi" hidden>
+      <a class="view-back" href="#home">← Về trang chủ</a>
         <div class="node-head">
           <h2>Các cuộc thi</h2>
           <p>Điều phối kế hoạch &mdash; FAnRoC vòng loại nội bộ &middot; STEMPETITION cấp trường</p>
           <p class="node-note">Bản hiển thị chỉ xem &mdash; không tick được; tiến độ do thầy cập nhật từ Muse rồi commit lên repo.</p>
         </div>
+      <p class="data-note" id="dataNote" hidden>Chưa có dữ liệu tiến độ.</p>
       <div class="tabs" role="tablist" aria-label="Chế độ xem">
         <button role="tab" id="tab-overview" aria-selected="true" data-view="overview">Tổng quan</button>
         <button role="tab" id="tab-plan" aria-selected="false" data-view="plan">Theo kế hoạch</button>
@@ -326,13 +349,34 @@
       <section id="view-person" role="tabpanel" aria-labelledby="tab-person" hidden></section>
 
       </section>
+      <section class="node" id="view-node-ho-so-giao-vien" aria-label="Hồ sơ giáo viên" hidden>
+        <a class="view-back" href="#home">← Về trang chủ</a>
+        <div class="node-head">
+          <h2>Hồ sơ giáo viên</h2>
+          <p>8 giáo viên Tổ KHTN — mỗi thẻ có nút Link thư mục Drive và link từng file hồ sơ, mở trực tiếp trên Drive.</p>
+          <p class="node-note">Bản hiển thị chỉ xem — hồ sơ do thầy cập nhật trên Drive.</p>
+        </div>
+        <div class="teachers" id="teacherGrid"></div>
+        <div class="ref-block common-strip">
+          <h3>Tài liệu chung về giáo viên</h3>
+          <div class="actions">
+            <a class="btn btn-drive" href="https://drive.google.com/file/d/183kVi3dLTHNAK8PAB3yBa3GAtz4Ouw1Z/view" target="_blank" rel="noopener">Báo cáo nhiệm vụ GV tổ KHTN</a>
+            <a class="btn btn-ghost" href="https://drive.google.com/file/d/193JF4oAMUPXvaW-6Xy0rXgGuNlqZrP2v/view" target="_blank" rel="noopener">Phân công GV — Cuối HK1</a>
+            <a class="btn btn-ghost" href="https://drive.google.com/drive/folders/14YCpe7FkXrtBMJYyN0whY81YYoQKKhyt" target="_blank" rel="noopener">KHBD tích hợp NLS · NL AI</a>
+          </div>
+          <ul>
+            <li>Báo cáo nhiệm vụ GV: bảng tổng hợp nhiệm vụ đủ 8 GV (số tiết/tuần, môn/khối, kiêm nhiệm, bồi dưỡng HSG/STEM/NCKH, FCIA &amp; EduNext).</li>
+            <li>Phân công GV cuối HK1: file “PHÂN CÔNG GV - CHKI 2627.xlsx”.</li>
+            <li>KHBD tích hợp NLS · NL AI: tài liệu tập huấn + KHBD mẫu tích hợp năng lực số &amp; năng lực AI (7 file).</li>
+          </ul>
+        </div>
+      </section>
       <p class="credit"><span class="c1">Designed by</span> <span class="c2">QuanLHK</span> <span class="c3">(with AI)</span></p>
     </div>
-
     <script>
       "use strict";
 
-      /* ================= DỮ LIỆU GỐC (2 file docx trên Drive) ================= */
+/* ================= DỮ LIỆU GỐC (2 file docx trên Drive) ================= */
       var PLANS = [
         {
           id: "fanroc",
@@ -908,16 +952,486 @@
         renderPersonView();
       });
 
+            /* ================= HỒ SƠ GIÁO VIÊN (chỉ xem — link Drive) ================= */
+      var TEACHERS = [
+  {
+    "code": "QuanLHK",
+    "role": "Tổ trưởng chuyên môn",
+    "subject": "Tin học",
+    "folder": "https://drive.google.com/drive/folders/10WSg-arOiAVW9eUtEVjPEyE824wWkqoB",
+    "groups": [
+      {
+        "label": null,
+        "files": [
+          {
+            "name": "FCIA_Huong_dan_Kich_ban_FCIA_2026-2027.docx",
+            "url": "https://drive.google.com/file/d/16yvkb1gqLEdTJBAW1rAdK5749kktlhmg/view"
+          },
+          {
+            "name": "QuanLHK_DuGio 2627.docx",
+            "url": "https://drive.google.com/file/d/1becnaYtR09Pm9BM7PuHdqjM3-PXviPhs/view"
+          },
+          {
+            "name": "GG AI Studio OR MASTER PROMPT.docx",
+            "url": "https://drive.google.com/file/d/1_jAMWmDw-0ml0H3t6TTYLbVRxWOtZE6d/view"
+          },
+          {
+            "name": "DAAI 11 Syllabus.xlsx",
+            "url": "https://drive.google.com/file/d/1I5_tGyaTxQ9NNTg8TevN43UsM9Rvxy6D/view"
+          },
+          {
+            "name": "DAAI 10 Syllabus.xlsx",
+            "url": "https://drive.google.com/file/d/1Ji-pvDaRn0kWSIbUYyM2-JL128P-v_AG/view"
+          },
+          {
+            "name": "Coding 8 Syllabus.xlsx",
+            "url": "https://drive.google.com/file/d/1LZQ_HJrX1qDl8TGeOieIqYccfibE5cdm/view"
+          },
+          {
+            "name": "Coding 7 Syllabus.xlsx",
+            "url": "https://drive.google.com/file/d/1FG4q72O2-ZUFf2btCL9Gm99pjpwwjMRk/view"
+          },
+          {
+            "name": "Coding 6 Syllabus.xlsx",
+            "url": "https://drive.google.com/file/d/1U2ic0ouimNsicRcmZdbZ-0F3-Ch_sibW/view"
+          },
+          {
+            "name": "skill_tn.md",
+            "url": "https://drive.google.com/file/d/1NS0YDAkqpJFMzET72AUdjhAuxoKwc8Nr/view"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "code": "PhuocTH11",
+    "role": null,
+    "subject": "Sinh học · KHTN · Công nghệ",
+    "folder": "https://drive.google.com/drive/folders/17HBiGEWdXZ35wIk-gbt2sSXGxMWyhOBJ",
+    "groups": [
+      {
+        "label": null,
+        "files": [
+          {
+            "name": "2026.2027_THPhuoc_Mục tiêu giảng dạy bộ môn.docx",
+            "url": "https://drive.google.com/file/d/1J1gcPhzN-UsM1bH6w8P7mX_a9Jo_nzO6/view"
+          },
+          {
+            "name": "2026.2027-FE-SYLLABUS-HKI.zip",
+            "url": "https://drive.google.com/file/d/1DgX2V89nMvKySm8AasnYTOycj9J8YiZT/view"
+          },
+          {
+            "name": "2026.2027-FE-SYLLABUS-HKII.zip",
+            "url": "https://drive.google.com/file/d/1NnMyAhP3Q33gtqLwZH8BQPKqYoL3ym5E/view"
+          },
+          {
+            "name": "2026.2027-FE-SINHHOC-K11-PHULUC4.zip",
+            "url": "https://drive.google.com/file/d/1PxUspZecWC-yaLPRTGHuHIZC7HNmfdT1/view"
+          },
+          {
+            "name": "2026.2027-FE-SINHHOC-K10-PHULUC4.zip",
+            "url": "https://drive.google.com/file/d/1l9audEBEYrWlDizplL2t3ALh38QSVtJX/view"
+          },
+          {
+            "name": "2026.2027-FE-KHTN-K8-PHULUC4.zip",
+            "url": "https://drive.google.com/file/d/1gAOVoUvK27in_eN4qY-ZASnK2PkE-s4P/view"
+          },
+          {
+            "name": "2026.2027-FE-CONGNGHE-K7-PHULUC4.zip",
+            "url": "https://drive.google.com/file/d/1mWGMQ2w06S-h8vXUjbsAt8WpZlkWRKqC/view"
+          },
+          {
+            "name": "2026.2027-FE-CONGNGHE-K6-PHULUC4.zip",
+            "url": "https://drive.google.com/file/d/10DbociZU7paEjSCZBlviIFtm2uIBjeG7/view"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "code": "DangPH25",
+    "role": null,
+    "subject": "Toán",
+    "folder": "https://drive.google.com/drive/folders/1IPz2nDFdmU8XzFB5jdiw-vxvffwuU-K3",
+    "groups": [
+      {
+        "label": "Toán 10",
+        "files": [
+          {
+            "name": "2026.2027-FE-PL1-TOAN-K10.doc",
+            "url": "https://drive.google.com/file/d/1wCO9ap88-JW0L6HFhUXi2U0MEton5EFR/view"
+          },
+          {
+            "name": "2026.2027-FE-PL3-TOAN-K10.doc",
+            "url": "https://drive.google.com/file/d/1J2_dp-XiFKM_LpjNpLfE3tlRnYS6PSAZ/view"
+          },
+          {
+            "name": "2026.2027-FE-SYLLABUS-K10-HKI.xlsx",
+            "url": "https://drive.google.com/file/d/1hod6k2FzQ49Oo2OWwBqC_ca2pcGZEaxb/view"
+          },
+          {
+            "name": "2026.2027-FE-SYLLABUS-TOAN-K10.xlsx",
+            "url": "https://drive.google.com/file/d/1WbrzdEGrbkh2bJTE85H1jQj1hxjpwdbL/view"
+          },
+          {
+            "name": "PL4-K10-2026-2027-Cả Năm.rar",
+            "url": "https://drive.google.com/file/d/1FjCz5RHwQClrrLbqv1OY72bT5eVS1_aq/view"
+          }
+        ]
+      },
+      {
+        "label": "Toán 8",
+        "files": [
+          {
+            "name": "2026.2027-FE-PL1-TOAN-K8.docx",
+            "url": "https://drive.google.com/file/d/1CQo939XJxUfvJMe31iBxdtQoOsr_Y77a/view"
+          },
+          {
+            "name": "2026.2027-FE-PL3-TOAN-K8.docx",
+            "url": "https://drive.google.com/file/d/1TeTEpLHrd913NcM54pyXM-z0cOeC-olq/view"
+          },
+          {
+            "name": "2026.2027-FE-SYLLABUS-K8-CANAM.xlsx",
+            "url": "https://drive.google.com/file/d/1VVRgzUXC1e6N5cKneJZts6V9pY-oCvLU/view"
+          },
+          {
+            "name": "2026.2027-FE-SYLLABUS-K8-HKI.xlsx",
+            "url": "https://drive.google.com/file/d/1US085Fgc44DaHszW5C6fPtUc8YGcHL4c/view"
+          },
+          {
+            "name": "PL4-K8-2026-2027-HKI.rar",
+            "url": "https://drive.google.com/file/d/1wgH3p2zn9Lik_kf9sWjaFBpmPyfzWgnp/view"
+          }
+        ]
+      },
+      {
+        "label": "Toán 7",
+        "files": [
+          {
+            "name": "2026.2027-FE-PL1-TOAN-K7.docx",
+            "url": "https://drive.google.com/file/d/1co6SCHf_QnIaU83t4az9Ng8u3eS6Fngd/view"
+          },
+          {
+            "name": "2026.2027-FE-PL3-TOAN-K7.docx",
+            "url": "https://drive.google.com/file/d/1PIhFG924PDsOwvTnWsLBym5vS3ICv6tD/view"
+          },
+          {
+            "name": "2026.2027-FE-SYLLABUS-K7-CANAM.xlsx",
+            "url": "https://drive.google.com/file/d/1zk928lonVFHUoDYGbVaKZAmgHqj8f37S/view"
+          },
+          {
+            "name": "2026.2027-FE-SYLLABUS-K7-HKI.xlsx",
+            "url": "https://drive.google.com/file/d/17ix_A-FAOotzPmhPXF3bv9TkwjxFPeWT/view"
+          },
+          {
+            "name": "PL4-K7-HKI-2026-2027.rar",
+            "url": "https://drive.google.com/file/d/1Hf3sKtTEvhSeQ7M97bnmil1XZ1lP0ukH/view"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "code": "HuyLHN4",
+    "role": null,
+    "subject": "Vật lí · Công nghệ · Robotics",
+    "folder": "https://drive.google.com/drive/folders/14YYd9aIqKnUWlMrd00ROmoGFmiAGYqqo",
+    "groups": [
+      {
+        "label": null,
+        "files": [
+          {
+            "name": "Syllabus_ ROBO_Lop_6_2627.xlsx",
+            "url": "https://drive.google.com/file/d/108SWtynRvchKPf2-iyMZJchQ6ifVYgVO/view"
+          },
+          {
+            "name": "Syllabus_VL11_HK1_26-27.xlsx",
+            "url": "https://drive.google.com/file/d/1H1ZV2kdgionTjuOPbI5L85NuTtn4Jut4/view"
+          },
+          {
+            "name": "Syllabus_VL11_HK2_26-27.xlsx",
+            "url": "https://drive.google.com/file/d/1obVTtb57FB89--EJyxMuvprhvC2bx_u0/view"
+          },
+          {
+            "name": "Syllabus_CDVL11_HKI_26-27.xlsx",
+            "url": "https://drive.google.com/file/d/1RxAJHke09YB9kF7ixPz023KKIjEt7sVF/view"
+          },
+          {
+            "name": "Syllabus_CDVL11_HKII_26-27.xlsx",
+            "url": "https://drive.google.com/file/d/1NvAuuuyo7mYucFG3OBGGHlbHnE0btcc1/view"
+          },
+          {
+            "name": "Syllabus_CN8_HK1_26-27.xlsx",
+            "url": "https://drive.google.com/file/d/1xeiQOUftDrfdNigbKvdppDerSf6UDHhD/view"
+          },
+          {
+            "name": "Syllabus_CN8_HK2_26-27.xlsx",
+            "url": "https://drive.google.com/file/d/1XDnsOX0v_OvKXVxfCaEe6xP7MtfmjxqO/view"
+          },
+          {
+            "name": "PL1_VATLI11_26-27.docx",
+            "url": "https://drive.google.com/file/d/1GXm6ojeXvseT8HCDaxyCzHaHBn0X_ATz/view"
+          },
+          {
+            "name": "PL3_VATLI11_26-27.docx",
+            "url": "https://drive.google.com/file/d/1S87bvNBZ0KYdBFbuAJePh-GKW1vRicut/view"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "code": "ThuPHA4",
+    "role": null,
+    "subject": "Hóa học",
+    "folder": "https://drive.google.com/drive/folders/1SDsKwPAZMexHldUKhTdfjSZJRNLKOJ32",
+    "groups": [
+      {
+        "label": null,
+        "files": [
+          {
+            "name": "2-PL1-KHDH BỘ MÔN HÓA 10, 11  2026-2027.docx",
+            "url": "https://drive.google.com/file/d/1CbdRnVgqytBsrUj9YbNJuAvtkoPQ-vDv/view"
+          },
+          {
+            "name": "Syllabus Hóa cả năm  FSP_K10 và 11.xlsx",
+            "url": "https://drive.google.com/file/d/1rVCeeS_74DQtT9b7a2JgE4rtGcNQHxvM/view"
+          },
+          {
+            "name": "PL4 KHBD HOA HOC6 2026 - 2027.docx",
+            "url": "https://drive.google.com/file/d/1z6ms2YO1dfby6RdIl8hRflXbn2M0mQse/view"
+          },
+          {
+            "name": "2026.2027-HKI-FE-KHTN-K6-SYLLABUS.xlsx",
+            "url": "https://drive.google.com/file/d/1QBC5Rauu07MAi31O9LZaE0D_CTfafEz-/view"
+          },
+          {
+            "name": "2026.2027-HKII-FE-KHTN-K6-SYLLABUS.xlsx",
+            "url": "https://drive.google.com/file/d/1U4edyzOEcdxkMKjYXFjWPPxEs0t2K6Fu/view"
+          },
+          {
+            "name": "2026.2027-FE-KHTN-K6-PHULUC1.doc",
+            "url": "https://drive.google.com/file/d/1Tu_VBmR0XFzP5pYCtBBtgTGqxsvMUD7T/view"
+          },
+          {
+            "name": "2026.2027-FE-KHTN-K6-PHULUC3.doc",
+            "url": "https://drive.google.com/file/d/1FNj_rzHM6N2u83DPF87Qa0gLto9y3BuD/view"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "code": "NhuLTQ17",
+    "role": null,
+    "subject": "Toán",
+    "folder": "https://drive.google.com/drive/folders/1nyFaOlyuhWzHg82jh0bGzMZC8FCzh06N",
+    "groups": [
+      {
+        "label": null,
+        "files": [
+          {
+            "name": "2026.2027_NhuLTQ17_Mục tiêu giảng dạy bộ môn.docx",
+            "url": "https://drive.google.com/file/d/1SVhekzgYbRUrLAqi-S5SqpnskqYK3gp5/view"
+          },
+          {
+            "name": "2026.2027-FE-SYLLABUS-TOAN-K11.xlsx",
+            "url": "https://drive.google.com/file/d/1j-BomsDxLnX20d5jTfKCwERwWh-VuK6m/view"
+          },
+          {
+            "name": "2026.2027-FE-SYLLABUS-TOAN-K6.xlsx",
+            "url": "https://drive.google.com/file/d/1bOCayb_-zATdXFAXD_BFH1uXJVAA5G_B/view"
+          },
+          {
+            "name": "2026.2027-HK1-FE-SYLLABUS-TOAN.zip",
+            "url": "https://drive.google.com/file/d/1LWqhgjcbVbG816eMe0YotJPSPfmlisdl/view"
+          },
+          {
+            "name": "2026.2027-HK2-FE-SYLLABUS-TOAN.zip",
+            "url": "https://drive.google.com/file/d/11ohTvef6bpQH5K-iOGzc-kGUb5-r5feo/view"
+          },
+          {
+            "name": "2026.2027-FE-PL3-CDTOAN-K10.doc",
+            "url": "https://drive.google.com/file/d/1i8om89sRlw0kbgN61oQOtcDUarXEjsUS/view"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "code": "LiemLT2",
+    "role": null,
+    "subject": "Vật lí · Công nghệ · SMART / Robotics",
+    "folder": "https://drive.google.com/drive/folders/1w-ub2bhmC_a4p_pIWx_MGOj7IQ4EfF_S",
+    "groups": [
+      {
+        "label": "Syllabus tổng hợp HK1",
+        "files": [
+          {
+            "name": "Syllabus_VatLi_Lop_10_2627.xlsx",
+            "url": "https://drive.google.com/file/d/1wdGHoXhfcwNEEuIdP3OhmfiYBOkvArmR/view"
+          },
+          {
+            "name": "Syllabus_ CĐVatLi_Lop_10_2627.xlsx",
+            "url": "https://drive.google.com/file/d/1e7mlMQ43CSh-vMSwbRSjGUD888i6LD88/view"
+          },
+          {
+            "name": "Syllabus_ VatLi_Lop_11_2627.xlsx",
+            "url": "https://drive.google.com/file/d/1DGzbGJtj6u5LPQmllqfU2f4qs9EscpoI/view"
+          },
+          {
+            "name": "Syllabus_ CĐVatLi_Lop_11_2627.xlsx",
+            "url": "https://drive.google.com/file/d/1p35-9IaiCZTtUk6yeT7WmJfls8RcrnTD/view"
+          },
+          {
+            "name": "Syllabus_ CN_Lop_8_2627.xlsx",
+            "url": "https://drive.google.com/file/d/1WFBUPg_Gcs1RK9ix7eXXxzgjtOzM_b5g/view"
+          },
+          {
+            "name": "Syllabus_ ROBO(CMU)_Lop_10_2627.xlsx",
+            "url": "https://drive.google.com/file/d/1cSbXaflkFr9wGbQcT0KOYp_y0TbCtagY/view"
+          },
+          {
+            "name": "Syllabus_ ROBO_Lop_7_2627.xlsx",
+            "url": "https://drive.google.com/file/d/1n_LPqJzM14-sg9wech9j-BPAX9_ridsq/view"
+          },
+          {
+            "name": "Syllabus_ ROBO_Lop_6_2627.xlsx",
+            "url": "https://drive.google.com/file/d/1XFNFThwKOTRDxjSYU6Qri91HI50UuwLm/view"
+          },
+          {
+            "name": "Syllabus_ ROBO_Lop_8_2627..xlsx",
+            "url": "https://drive.google.com/file/d/1CIAFHdjvfO74SOyj8EkJJcpJFEDa28BZ/view"
+          },
+          {
+            "name": "Syllabus_ ROBO(CMU)_Lop_11_2627.xlsx",
+            "url": "https://drive.google.com/file/d/1KqI1Re5smmr8axpOwC2AUv4_BJ8Romqm/view"
+          }
+        ]
+      },
+      {
+        "label": "PL1 / PL3 — Vật lí 10",
+        "files": [
+          {
+            "name": "PL1_VATLI_CĐ_Lop_10_2627_v2.docx",
+            "url": "https://drive.google.com/file/d/1BHi-fQb36bv2fnRzGz-HIKRXBbGiU90m/view"
+          },
+          {
+            "name": "PL3_VATLI_CĐ_Lop_10_2627_v2.docx",
+            "url": "https://drive.google.com/file/d/1fPZuCSPMv-nMv_4k2P2wjQMhV4B1VlGe/view"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "code": "LuomTV",
+    "role": null,
+    "subject": "Hóa học · Tiểu học (chưa rõ môn)",
+    "folder": "https://drive.google.com/drive/folders/1fBBc2zEG2L9IHomNUqKZ4Y0R3x09X92q",
+    "groups": [
+      {
+        "label": null,
+        "files": [
+          {
+            "name": "Syllabus Hóa cả năm FSP K11.xlsx",
+            "url": "https://drive.google.com/file/d/1XQaiHmsI6vdlWe2uXeR2FSaL7m-vWxLo/view"
+          },
+          {
+            "name": "PL1-KHDH BỘ MÔN HÓA 10, 11  2026-2027.docx",
+            "url": "https://drive.google.com/file/d/1fImOGWnGkiHMLLnOu2UTxrayfBM4pTBj/view"
+          }
+        ]
+      },
+      {
+        "label": "Thư mục KHTN THCS",
+        "files": [
+          {
+            "name": "KHTN 7 (phân môn Hóa)",
+            "url": "https://drive.google.com/drive/folders/1EqWrdbjRSgAhRRYrk_W-MgDpFw-iydMf"
+          },
+          {
+            "name": "KHTN 8 (phân môn hóa)",
+            "url": "https://drive.google.com/drive/folders/1PkdfeFgLBDk_axZc6C2pzntSM3uykoMD"
+          }
+        ]
+      }
+    ]
+  }
+];
+      function renderTeachers() {
+        var host = document.getElementById("teacherGrid");
+        if (!host) return;
+        host.innerHTML = "";
+        TEACHERS.forEach(function (t) {
+          var card = el("article", "teacher");
+          var head = el("div", "teacher-head");
+          head.appendChild(el("h3", null, t.code));
+          if (t.role) head.appendChild(el("span", "p-role", t.role));
+          card.appendChild(head);
+          card.appendChild(el("p", "t-sub", t.subject));
+          var actions = el("div", "actions");
+          var a = el("a", "btn btn-drive", "Link thư mục Drive");
+          a.href = t.folder; a.target = "_blank"; a.rel = "noopener";
+          actions.appendChild(a);
+          card.appendChild(actions);
+          (t.groups || []).forEach(function (g) {
+            var ul = el("ul", "t-files");
+            if (g.label) ul.appendChild(el("li", "t-group", g.label));
+            g.files.forEach(function (f) {
+              var li = document.createElement("li");
+              var lk = el("a", null, f.name);
+              lk.href = f.url; lk.target = "_blank"; lk.rel = "noopener";
+              li.appendChild(lk);
+              ul.appendChild(li);
+            });
+            card.appendChild(ul);
+          });
+          host.appendChild(card);
+        });
+      }
+
+      /* ================= CHUYỂN TRANG (menu) ================= */
+      function showView(name) {
+        var map = { home: "view-home", "cac-cuoc-thi": "view-node-cac-cuoc-thi", "ho-so-giao-vien": "view-node-ho-so-giao-vien" };
+        Object.keys(map).forEach(function (k) {
+          document.getElementById(map[k]).hidden = k !== name;
+        });
+        document.querySelectorAll(".topnav a").forEach(function (a) {
+          if (a.getAttribute("data-nav") === name) a.setAttribute("aria-current", "page");
+          else a.removeAttribute("aria-current");
+        });
+        window.scrollTo(0, 0);
+      }
+      function route() {
+        var h = (location.hash || "").replace(/^#/, "");
+        if (h === "node-cac-cuoc-thi") showView("cac-cuoc-thi");
+        else if (h === "node-ho-so-giao-vien") showView("ho-so-giao-vien");
+        else showView("home");
+      }
+      function renderHome() {
+        var host = document.getElementById("homeCompProg");
+        if (!host) return;
+        host.textContent = PLANS.map(function (plan) {
+          var s = planStats(plan);
+          return plan.short + " " + s.done + "/" + s.total + " (" + s.pct + "%)";
+        }).join(" · ");
+      }
+      window.addEventListener("hashchange", route);
+
       /* ================= KHỞI TẠO ================= */
       var DOW = ["Chủ nhật", "Thứ Hai", "Thứ Ba", "Thứ Tư", "Thứ Năm", "Thứ Sáu", "Thứ Bảy"];
       function pad(n) { return (n < 10 ? "0" : "") + n; }
       document.getElementById("todayLine").innerHTML =
         "Hôm nay: <b>" + DOW[now.getDay()] + ", " + pad(now.getDate()) + "/" + pad(now.getMonth() + 1) + "/" + now.getFullYear() + "</b>";
+      renderTeachers();
+      route();
       loadTicks().then(function () {
         document.getElementById("dataNote").hidden = ticksLoaded;
         renderNotes();
         renderAll();
+        renderHome();
       });
-    </script>
+        </script>
   </body>
 </html>
