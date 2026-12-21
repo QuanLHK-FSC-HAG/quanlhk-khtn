@@ -5,10 +5,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light" />
     <link rel="icon" type="image/png" href="favicon.png" />
-    <meta property="og:title" content="Tổ Khoa học Tự nhiên - Fschool Hậu Giang" />
-    <meta property="og:description" content="Tổ Khoa học Tự nhiên - Fschool Hậu Giang" />
+    <meta property="og:title" content="Tổ KHTN - Fschool Hậu Giang" />
+    <meta property="og:description" content="Tổ KHTN - Fschool Hậu Giang" />
     <meta property="og:image" content="og-image.png" />
-    <title>Tổ Khoa học Tự nhiên - Fschool Hậu Giang</title>
+    <title>Tổ KHTN - Fschool Hậu Giang</title>
+    <meta property="og:title" content="Tổ KHTN - Fschool Hậu Giang" />
+    <meta name="twitter:title" content="Tổ KHTN - Fschool Hậu Giang" />
+    <meta name="application-name" content="Tổ KHTN - Fschool Hậu Giang" />
+    <meta name="apple-mobile-web-app-title" content="Tổ KHTN - Fschool Hậu Giang" />
     <style>
       :root {
         --blue: #0066B3;
@@ -1905,17 +1909,17 @@
   <body>
     <div class="wrap">
       <header class="page-head">
-        <h1>Tổ Khoa học Tự nhiên - Fschool Hậu Giang</h1>
+        <h1>Tổ KHTN - Fschool Hậu Giang</h1>
       </header>
 
       <nav class="topnav" aria-label="Menu chính">
         <button type="button" data-nav="home" aria-current="page">Trang chủ</button>
         <button type="button" data-nav="thi">Các cuộc thi</button>
         <button type="button" data-nav="hoso">Hồ sơ giáo viên</button>
-        <button type="button" data-nav="okr">OKR tham chiếu</button>
         <button type="button" data-nav="smart">SMART</button>
         <button type="button" data-nav="hopto">Họp Tổ</button>
         <button type="button" data-nav="thongke">Thống kê &amp; nhắc nhở</button>
+        <button type="button" data-nav="okr">OKR tham chiếu</button>
         <button type="button" class="lock-btn" id="lockBtn" hidden>Khóa lại</button>
       </nav>
 
@@ -1957,16 +1961,6 @@
           </div>
           <span class="n-open">Mở mục Hồ sơ giáo viên →</span>
         </a>
-        <a class="node-card" href="#node-okr-tham-chieu" data-goto="okr">
-          <span class="n-icon n-icon-orange"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></span>
-          <span class="n-label">Mục hồ sơ</span>
-          <h2>OKR tham chiếu</h2>
-          <div class="n-stats gate-detail">
-            <span class="n-pct">225%</span>
-            <span class="n-count">báo cáo năm cả tổ · KR1 10/4 cuộc thi · KR2 4/2 hoạt động</span>
-          </div>
-          <span class="n-open">Mở mục OKR tham chiếu →</span>
-        </a>
         <a class="node-card" href="#node-smart" data-goto="smart">
           <span class="n-icon n-icon-blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="8" width="16" height="12" rx="2"/><path d="M12 8V4"/><circle cx="12" cy="4" r="1.6"/><path d="M9 14h.01M15 14h.01M9.5 17.5h5"/></svg></span>
           <span class="n-label">Mục hồ sơ</span>
@@ -1994,6 +1988,16 @@
             <span class="n-count">Số liệu tổng hợp từ các mục của Tổ</span>
           </div>
           <span class="n-open">Mở mục Thống kê &amp; nhắc nhở →</span>
+        </a>
+        <a class="node-card" href="#node-okr-tham-chieu" data-goto="okr">
+          <span class="n-icon n-icon-orange"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></span>
+          <span class="n-label">Mục hồ sơ</span>
+          <h2>OKR tham chiếu</h2>
+          <div class="n-stats gate-detail">
+            <span class="n-pct">225%</span>
+            <span class="n-count">báo cáo năm cả tổ · KR1 10/4 cuộc thi · KR2 4/2 hoạt động</span>
+          </div>
+          <span class="n-open">Mở mục OKR tham chiếu →</span>
         </a>
       </nav>
       </div>
@@ -5078,14 +5082,14 @@
               kids: ["Ngành GD", "Liên kết", "Nội khối FPT"] },
             { view: "hoso", section: "node-ho-so-giao-vien", name: "Hồ sơ giáo viên", c: "#16A34A", cl: "#6fce97", cd: "#0b5c2a", glow: "rgba(22,163,74,.65)",
               kids: ["Toán", "Tin học", "Vật lí", "Hóa học", "Sinh học"] },
-            { view: "okr", section: "node-okr-tham-chieu", name: "OKR", c: "#F26522", cl: "#ffb37e", cd: "#9c3a08", glow: "rgba(242,101,34,.65)",
-              kids: ["OKR của tổ", "OKR cá nhân", "Tham chiếu"] },
             { view: "smart", section: "node-smart", name: "SMART", c: "#2f83c4", cl: "#a8d2f0", cd: "#0a4a7d", glow: "rgba(47,131,196,.70)",
               kids: ["Tổng quan", "Văn bản", "Khảo sát HK1", "Đánh giá FSP|Đánh giá & FSP", "Học liệu|Học liệu & thiết bị"] },
             { view: "hopto", section: "node-hop-to", name: "Họp Tổ", c: "#2ea36b", cl: "#93dcb4", cd: "#0f6b3e", glow: "rgba(46,163,107,.65)",
               kids: ["Tháng 8", "Tháng 9", "Tháng 10", "Tháng 11", "Tháng 12"] },
             { view: "thongke", section: "node-thong-ke-nhac-nho", name: "Thống kê & nhắc nhở", c: "#ff8a50", cl: "#ffd0ae", cd: "#b34a10", glow: "rgba(255,138,80,.65)",
-              kids: ["Thống kê|Thống kê đào tạo", "Điểm danh|Điểm danh tiết học", "Nhắc nhở"] }
+              kids: ["Thống kê|Thống kê đào tạo", "Điểm danh|Điểm danh tiết học", "Nhắc nhở"] },
+            { view: "okr", section: "node-okr-tham-chieu", name: "OKR", c: "#F26522", cl: "#ffb37e", cd: "#9c3a08", glow: "rgba(242,101,34,.65)",
+              kids: ["OKR của tổ", "OKR cá nhân", "Tham chiếu"] }
           ];
           var NS = "http://www.w3.org/2000/svg";
           var svg = document.createElementNS(NS, "svg");
@@ -5147,6 +5151,8 @@
                 k.btn.classList.toggle("is-lit", on);
                 k.btn.classList.toggle("is-faint", !on);
                 k.btn.disabled = !on;
+                k.btn.inert = !on;
+                k.btn.setAttribute("aria-hidden", String(!on));
                 k.btn.tabIndex = on ? 0 : -1;
                 k.line.classList.toggle("is-lit", on);
               });
