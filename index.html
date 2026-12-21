@@ -5,10 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light" />
     <link rel="icon" type="image/png" href="favicon.png" />
-    <meta property="og:title" content="Tổ KHTN — Điều phối kế hoạch" />
-    <meta property="og:description" content="Điều phối kế hoạch Tổ Khoa học tự nhiên: các cuộc thi, hồ sơ giáo viên, OKR cá nhân GV cơ hữu và OKR của tổ, nhánh SMART." />
+    <meta property="og:title" content="Tổ Khoa học Tự nhiên - Fschool Hậu Giang" />
+    <meta property="og:description" content="Tổ Khoa học Tự nhiên - Fschool Hậu Giang" />
     <meta property="og:image" content="og-image.png" />
-    <title>Tổ KHTN — Điều phối kế hoạch</title>
+    <title>Tổ Khoa học Tự nhiên - Fschool Hậu Giang</title>
     <style>
       :root {
         --blue: #0066B3;
@@ -46,13 +46,8 @@
       .wrap { max-width: 1080px; margin: 0 auto; padding: 22px 18px 64px; }
 
       /* ---------- Header ---------- */
-      .page-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; margin-bottom: 16px; }
-      .page-head h1 { font-size: 27px; font-weight: 700; letter-spacing: -0.02em; margin: 0; }
-      .page-head .today { color: var(--ink-2); font-size: 14px; margin: 0; }
-      .page-head .today b { color: var(--blue); font-weight: 600; }
-      .page-head .org {
-        width: 100%; color: var(--ink-2); font-size: 14.5px; margin: 0; line-height: 1.45;
-      }
+      .page-head { margin-bottom: 14px; }
+      .page-head h1 { font-size: clamp(21px, 4.6vw, 27px); font-weight: 700; letter-spacing: -0.02em; margin: 0; line-height: 1.25; }
 
       /* ---------- Node (mục lớn) ---------- */
       .nodes { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; margin-bottom: 22px; }
@@ -1627,23 +1622,36 @@
       .dd-item-note { margin:5px 0 0; font-size:13px; line-height:1.6; color:var(--ink-3); }
       .btn-qd { background:var(--orange); color:#fff; }
       .btn-qd:hover { background:#d95517; }
-      .dd-kinds { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-top:12px; }
-      .dd-kind { border-radius:14px; padding:12px 14px; background:var(--blue-soft); }
-      .dd-kind:nth-child(2) { background:var(--red-soft); }
-      .dd-kind:nth-child(3) { background:var(--green-soft); }
-      .dd-kind b { display:block; font-size:24px; letter-spacing:-.02em; line-height:1.1; color:var(--blue); }
-      .dd-kind:nth-child(2) b { color:#c24e12; }
-      .dd-kind:nth-child(3) b { color:#128a3e; }
-      .dd-kind span { display:block; margin-top:3px; font-size:13px; font-weight:700; line-height:1.45; color:var(--ink-2); }
-      .dd-teachers { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
-      .dd-teacher { background:var(--card-solid); border:1px solid var(--line); border-radius:14px; padding:13px 15px; }
-      .dd-teacher h5 { margin:0 0 8px; font-size:14.5px; }
-      .dd-teacher .dd-nums { display:flex; flex-wrap:wrap; gap:6px 18px; font-size:12.5px; color:var(--ink-2); }
-      .dd-teacher .dd-nums b { display:block; font-size:19px; color:var(--ink); letter-spacing:-.02em; }
-      .dd-teacher .dd-hit b { color:#c24e12; }
-      .dd-teacher .dd-clear b { color:#128a3e; }
       .dd-week { font-size:11.5px; font-weight:800; border-radius:999px; padding:3px 10px; color:var(--blue); background:var(--blue-soft); white-space:nowrap; }
-      @media (max-width:640px){ .dd-kinds,.dd-teachers{grid-template-columns:1fr;} }
+      /* Điểm danh gọn: tổng một dòng + danh sách giáo viên, bấm tên mới mở chi tiết */
+      .dd-sum { display:flex; flex-wrap:wrap; gap:6px 8px; margin-top:12px; }
+      .dd-sum span { font-size:13px; font-weight:700; color:var(--ink-2); background:var(--blue-soft);
+        border-radius:999px; padding:5px 13px; }
+      .dd-sum span b { color:var(--blue); font-size:15px; }
+      .dd-sum span.dd-sum-hit { background:var(--red-soft); }
+      .dd-sum span.dd-sum-hit b { color:#c24e12; }
+      .dd-sum span.dd-sum-ok { background:var(--green-soft); }
+      .dd-sum span.dd-sum-ok b { color:#128a3e; }
+      .dd-kinds-line { margin:10px 0 0; font-size:13px; color:var(--ink-3); line-height:1.6; }
+      .dd-acc { display:flex; flex-direction:column; gap:8px; margin-top:14px; }
+      .dd-row { background:var(--card-solid); border:1px solid var(--line); border-radius:14px; overflow:hidden; }
+      .dd-row.dd-open { border-color:rgba(0,102,179,.45); }
+      .dd-row-btn { display:flex; flex-wrap:wrap; align-items:center; gap:4px 14px; width:100%;
+        border:0; background:none; cursor:pointer; font:inherit; text-align:left; padding:12px 16px; min-height:2.9rem; }
+      .dd-row-btn:hover { background:var(--blue-soft); }
+      .dd-row-btn .dd-row-name { font-size:14.5px; font-weight:800; color:var(--ink); flex:1 1 170px; }
+      .dd-row-btn .dd-row-nums { font-size:12.5px; font-weight:700; color:var(--ink-3); }
+      .dd-row-btn .dd-row-nums b { color:#c24e12; }
+      .dd-row-btn .dd-row-clear { font-size:12px; font-weight:800; color:#128a3e; background:var(--green-soft);
+        border-radius:999px; padding:3px 11px; white-space:nowrap; }
+      .dd-row-btn .dd-chev { flex:0 0 auto; width:18px; height:18px; color:var(--blue); transition:transform .2s; }
+      .dd-row.dd-open .dd-chev { transform:rotate(180deg); }
+      .dd-row-body { padding:2px 16px 14px; }
+      .dd-row-body .dd-list { gap:8px; }
+      .dd-row-body .dd-item { background:#f6f8fb; border:0; border-radius:12px; padding:11px 14px; }
+      .dd-row-body .dd-none { margin:0; font-size:13.5px; font-weight:700; color:#128a3e; }
+      .dd-note-toggle { margin-top:14px; }
+      @media (prefers-reduced-motion: reduce){ .dd-row-btn .dd-chev { transition:none; } }
 
       /* ---------- Ý kiến giáo viên: nút nổi + pop-up ---------- */
       .yk-fab { position:fixed; right:16px; z-index:60;
@@ -1897,9 +1905,7 @@
   <body>
     <div class="wrap">
       <header class="page-head">
-        <h1>Tổ KHTN</h1>
-        <p class="today" id="todayLine"></p>
-        <p class="org">Tổ Khoa học tự nhiên · Trường TH, THCS &amp; THPT FPT Hậu Giang — trung tâm quản lý các loại hồ sơ của Tổ.</p>
+        <h1>Tổ Khoa học Tự nhiên - Fschool Hậu Giang</h1>
       </header>
 
       <nav class="topnav" aria-label="Menu chính">
@@ -5027,8 +5033,6 @@
       /* ================= KHỞI TẠO ================= */
       var DOW = ["Chủ nhật", "Thứ Hai", "Thứ Ba", "Thứ Tư", "Thứ Năm", "Thứ Sáu", "Thứ Bảy"];
       function pad(n) { return (n < 10 ? "0" : "") + n; }
-      document.getElementById("todayLine").innerHTML =
-        "Hôm nay: <b>" + DOW[now.getDay()] + ", " + pad(now.getDate()) + "/" + pad(now.getMonth() + 1) + "/" + now.getFullYear() + "</b>";
       buildThiChips();
       renderNotes();
       renderAll();
@@ -7913,7 +7917,7 @@
             { tag: "SMART", tone: "", name: "Phiếu khảo sát SMART — mục III.3–III.6 chờ thầy chốt",
               desc: "Phiếu khảo sát SMART HK1 2026–2027: các mục <b>III.3 đến III.6</b> chờ thầy chốt nội dung rồi mới hoàn thiện bản gửi." },
             { tag: "Điểm danh", tone: "orange", name: "Điểm danh tiết học — ghi nhận sự vụ cụ thể từng tiết",
-              desc: "Tuần OR–15: <b>11 tiết có sự vụ</b> trong 1.632 tiết của Tổ, 19 lượt sự vụ — thiếu tên bài/Session 11, thiếu nhận xét lớp 4, thiếu điểm tiết học 4. Chi tiết từng tiết ở mục Điểm danh tiết học." }
+              desc: "Tuần OR–15: <b>7 tiết có sự vụ</b> trong 1.632 tiết của Tổ, 15 lượt sự vụ — thiếu tên bài/Session 7, thiếu nhận xét lớp 4, thiếu điểm tiết học 4. Bấm tên giáo viên ở mục Điểm danh tiết học để xem chi tiết." }
           ];
 
           function nnRow(x, dateBox, when, cls) {
@@ -7972,78 +7976,107 @@
           }
 
           /* Sự vụ đào tạo Tổ KHTN, tuần OR–15. */
-          var DD_TEACHERS = [{"gv": "Lê Hữu Kỳ Quan", "tong": 159, "tiet": 4, "luot": 4}, {"gv": "Trần Văn Lượm", "tong": 207, "tiet": 1, "luot": 1}, {"gv": "Lê Thanh Liêm", "tong": 141, "tiet": 0, "luot": 0}, {"gv": "Phạm Hải Đăng", "tong": 319, "tiet": 1, "luot": 3}, {"gv": "Tiêu Hoàng Phước", "tong": 280, "tiet": 0, "luot": 0}, {"gv": "Lê Hồ Nhật Huy", "tong": 197, "tiet": 2, "luot": 2}, {"gv": "Lê Thị Quỳnh Như", "tong": 196, "tiet": 0, "luot": 0}, {"gv": "Phạm Hoàng Anh Thư", "tong": 133, "tiet": 3, "luot": 9}];
-          var DD_SU_VU = [{"tuan": "Tuần OR", "ngay": "28/08/2026", "gv": "Phạm Hải Đăng", "lopMon": "10A · Orientation week", "tiet": "Tiết 8", "suVu": "Thiếu tên bài và Session; Thiếu nhận xét lớp; Thiếu điểm tiết học", "note": ""}, {"tuan": "Tuần OR", "ngay": "03/09/2026", "gv": "Lê Hồ Nhật Huy", "lopMon": "6A · Khoa học tự nhiên", "tiet": "Tiết 2", "suVu": "Thiếu tên bài và Session", "note": ""}, {"tuan": "Tuần OR", "ngay": "03/09/2026", "gv": "Lê Hồ Nhật Huy", "lopMon": "8A · Công nghệ", "tiet": "Tiết 3", "suVu": "Thiếu tên bài và Session", "note": ""}, {"tuan": "Tuần 3", "ngay": "25/09/2026", "gv": "Lê Hữu Kỳ Quan", "lopMon": "10A · Tin học", "tiet": "Tiết 6", "suVu": "Thiếu tên bài và Session", "note": ""}, {"tuan": "Tuần 8", "ngay": "31/10/2026", "gv": "Phạm Hoàng Anh Thư", "lopMon": "BD HSG HHOC_MTCT · Bồi dưỡng hsg hóa học mtct", "tiet": "Tiết 11", "suVu": "Thiếu tên bài và Session; Thiếu nhận xét lớp; Thiếu điểm tiết học", "note": ""}, {"tuan": "Tuần 8", "ngay": "31/10/2026", "gv": "Phạm Hoàng Anh Thư", "lopMon": "BD HSG HHOC_MTCT · Bồi dưỡng hsg hóa học mtct", "tiet": "Tiết 12", "suVu": "Thiếu tên bài và Session; Thiếu nhận xét lớp; Thiếu điểm tiết học", "note": ""}, {"tuan": "Tuần 8", "ngay": "31/10/2026", "gv": "Phạm Hoàng Anh Thư", "lopMon": "BD HSG HHOC_MTCT · Bồi dưỡng hsg hóa học mtct", "tiet": "Tiết 13", "suVu": "Thiếu tên bài và Session; Thiếu nhận xét lớp; Thiếu điểm tiết học", "note": ""}, {"tuan": "Tuần 9", "ngay": "03/11/2026", "gv": "Lê Hữu Kỳ Quan", "lopMon": "10A · Tin học", "tiet": "Tiết 7", "suVu": "Thiếu tên bài và Session", "note": "Lớp học tốt. (GV chưa cập nhật Syllabus do đang đi mail điều chỉnh chơ duyệt)"}, {"tuan": "Tuần 9", "ngay": "03/11/2026", "gv": "Lê Hữu Kỳ Quan", "lopMon": "10A · Tin học", "tiet": "Tiết 8", "suVu": "Thiếu tên bài và Session", "note": "Lớp học tốt. (GV chưa cập nhật Syllabus do đang đi mail điều chỉnh chơ duyệt)"}, {"tuan": "Tuần 10", "ngay": "13/11/2026", "gv": "Lê Hữu Kỳ Quan", "lopMon": "10A · Tin học", "tiet": "Tiết 8", "suVu": "Thiếu tên bài và Session", "note": "Lớp học tốt (chưa check syllabus do có điều chỉnh đang chờ duyệt)"}, {"tuan": "Tuần 12", "ngay": "27/11/2026", "gv": "Trần Văn Lượm", "lopMon": "3A · Tin học và công nghệ (tin học)", "tiet": "Tiết 2", "suVu": "Thiếu tên bài và Session", "note": ""}];
+          var DD_TEACHERS = [{"gv": "Lê Hữu Kỳ Quan", "tong": 159, "tiet": 0, "luot": 0}, {"gv": "Trần Văn Lượm", "tong": 207, "tiet": 1, "luot": 1}, {"gv": "Lê Thanh Liêm", "tong": 141, "tiet": 0, "luot": 0}, {"gv": "Phạm Hải Đăng", "tong": 319, "tiet": 1, "luot": 3}, {"gv": "Tiêu Hoàng Phước", "tong": 280, "tiet": 0, "luot": 0}, {"gv": "Lê Hồ Nhật Huy", "tong": 197, "tiet": 2, "luot": 2}, {"gv": "Lê Thị Quỳnh Như", "tong": 196, "tiet": 0, "luot": 0}, {"gv": "Phạm Hoàng Anh Thư", "tong": 133, "tiet": 3, "luot": 9}];
+          var DD_SU_VU = [{"tuan": "Tuần OR", "ngay": "28/08/2026", "gv": "Phạm Hải Đăng", "lopMon": "10A · Orientation week", "tiet": "Tiết 8", "suVu": "Thiếu tên bài và Session; Thiếu nhận xét lớp; Thiếu điểm tiết học", "note": ""}, {"tuan": "Tuần OR", "ngay": "03/09/2026", "gv": "Lê Hồ Nhật Huy", "lopMon": "6A · Khoa học tự nhiên", "tiet": "Tiết 2", "suVu": "Thiếu tên bài và Session", "note": ""}, {"tuan": "Tuần OR", "ngay": "03/09/2026", "gv": "Lê Hồ Nhật Huy", "lopMon": "8A · Công nghệ", "tiet": "Tiết 3", "suVu": "Thiếu tên bài và Session", "note": ""}, {"tuan": "Tuần 8", "ngay": "31/10/2026", "gv": "Phạm Hoàng Anh Thư", "lopMon": "BD HSG HHOC_MTCT · Bồi dưỡng hsg hóa học mtct", "tiet": "Tiết 11", "suVu": "Thiếu tên bài và Session; Thiếu nhận xét lớp; Thiếu điểm tiết học", "note": ""}, {"tuan": "Tuần 8", "ngay": "31/10/2026", "gv": "Phạm Hoàng Anh Thư", "lopMon": "BD HSG HHOC_MTCT · Bồi dưỡng hsg hóa học mtct", "tiet": "Tiết 12", "suVu": "Thiếu tên bài và Session; Thiếu nhận xét lớp; Thiếu điểm tiết học", "note": ""}, {"tuan": "Tuần 8", "ngay": "31/10/2026", "gv": "Phạm Hoàng Anh Thư", "lopMon": "BD HSG HHOC_MTCT · Bồi dưỡng hsg hóa học mtct", "tiet": "Tiết 13", "suVu": "Thiếu tên bài và Session; Thiếu nhận xét lớp; Thiếu điểm tiết học", "note": ""}, {"tuan": "Tuần 12", "ngay": "27/11/2026", "gv": "Trần Văn Lượm", "lopMon": "3A · Tin học và công nghệ (tin học)", "tiet": "Tiết 2", "suVu": "Thiếu tên bài và Session", "note": ""}];
           function showDiemDanh() {
             tkDetail.innerHTML = "";
             var card = el("div", "planet-detail-card");
             card.appendChild(el("h3", null, "Điểm danh tiết học — sự vụ cụ thể"));
             card.appendChild(el("p", "pd-meta",
               "Tuần OR đến tuần 15 (24/08/2026 – 20/12/2026) · 8 giáo viên Tổ KHTN."));
-            var grid = el("div", "tk-grid");
-            grid.appendChild(tkCard("TỔNG SỐ TIẾT CỦA TỔ", "1.632", "tiết",
-              "Tuần OR và tuần 1–15, cả 3 cấp Tiểu học, THCS, THPT.", ""));
-            grid.appendChild(tkCard("TIẾT CÓ SỰ VỤ", "11", "tiết",
-              "<b>0,7%</b> tổng số tiết. Tuần 1, 2, 4–7, 11 và 13–15 không có tiết nào có sự vụ.", "orange"));
-            grid.appendChild(tkCard("LƯỢT SỰ VỤ", "19", "lượt",
-              "Một tiết có thể thiếu nhiều mục cùng lúc.", "green"));
-            card.appendChild(grid);
-            var kinds = el("div", "dd-kinds");
-            [["11", "Thiếu tên bài và Session"], ["4", "Thiếu nhận xét lớp"], ["4", "Thiếu điểm tiết học"]].forEach(function (k) {
-              var box = el("div", "dd-kind");
-              box.appendChild(el("b", null, k[0] + " tiết"));
-              box.appendChild(el("span", null, k[1]));
-              kinds.appendChild(box);
+            /* Tổng gọn một hàng; chi tiết chỉ mở khi bấm tên giáo viên,
+               mỗi lần một giáo viên. */
+            var sum = el("div", "dd-sum");
+            [["1.632", " tiết của Tổ", ""], ["7", " tiết có sự vụ · 0,4%", "dd-sum-hit"],
+             ["15", " lượt sự vụ", "dd-sum-hit"], ["7", " tiết bị nhắc", ""],
+             ["4/8", " giáo viên không sự vụ", "dd-sum-ok"]].forEach(function (k) {
+              var chip = el("span", k[2] || null);
+              chip.appendChild(el("b", null, k[0]));
+              chip.appendChild(document.createTextNode(k[1]));
+              sum.appendChild(chip);
             });
-            card.appendChild(kinds);
-            var total = el("div", "dd-total");
-            total.appendChild(el("span", "dd-total-big", String(DD_SU_VU.length)));
-            var tp = el("p");
-            tp.innerHTML = "<b>tổng số tiết bị nhắc</b> — 4 tiết thiếu cả nhận xét lớp và điểm tiết học (1 tiết Orientation week 10A ngày 28/08/2026, 3 tiết bồi dưỡng HSG Hóa học MTCT ngày 31/10/2026) cần bổ sung trước; 7 tiết còn lại đã có nhận xét và điểm, chỉ thiếu tên bài/Session.";
-            total.appendChild(tp);
-            card.appendChild(total);
-            var byT = el("div", "tk-wide");
-            byT.appendChild(el("h4", null, "Theo giáo viên"));
-            var tgrid = el("div", "dd-teachers");
+            card.appendChild(sum);
+            card.appendChild(el("p", "dd-kinds-line",
+              "Thiếu tên bài và Session 7 tiết · thiếu nhận xét lớp 4 · thiếu điểm tiết học 4. Bấm tên giáo viên để xem chi tiết."));
+            var acc = el("div", "dd-acc");
+            var ddRows = [];
             DD_TEACHERS.forEach(function (t) {
-              var box = el("div", "dd-teacher");
-              box.appendChild(el("h5", null, t.gv));
-              var nums = el("div", "dd-nums");
-              [[t.tong, "tổng tiết", ""], [t.tiet, "tiết có sự vụ", t.tiet ? "dd-hit" : "dd-clear"], [t.luot, "lượt sự vụ", t.luot ? "dd-hit" : "dd-clear"]].forEach(function (n) {
-                var c = el("span", n[2] || null);
-                c.appendChild(el("b", null, String(n[0])));
-                c.appendChild(document.createTextNode(n[1]));
-                nums.appendChild(c);
+              var row = el("div", "dd-row");
+              var btn = el("button", "dd-row-btn");
+              btn.type = "button";
+              btn.setAttribute("aria-expanded", "false");
+              btn.appendChild(el("span", "dd-row-name", t.gv));
+              if (t.tiet) {
+                var nums = el("span", "dd-row-nums");
+                nums.appendChild(document.createTextNode(t.tong + " tiết · "));
+                nums.appendChild(el("b", null, t.tiet + " tiết sự vụ · " + t.luot + " lượt"));
+                btn.appendChild(nums);
+              } else {
+                btn.appendChild(el("span", "dd-row-nums", t.tong + " tiết"));
+                btn.appendChild(el("span", "dd-row-clear", "Không sự vụ"));
+              }
+              var chev = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+              chev.setAttribute("viewBox", "0 0 24 24"); chev.setAttribute("fill", "none");
+              chev.setAttribute("stroke", "currentColor"); chev.setAttribute("stroke-width", "2.5");
+              chev.setAttribute("stroke-linecap", "round"); chev.setAttribute("stroke-linejoin", "round");
+              chev.setAttribute("aria-hidden", "true"); chev.setAttribute("class", "dd-chev");
+              var path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+              path.setAttribute("d", "m6 9 6 6 6-6");
+              chev.appendChild(path);
+              btn.appendChild(chev);
+              row.appendChild(btn);
+              var body = el("div", "dd-row-body");
+              body.hidden = true;
+              var mine = DD_SU_VU.filter(function (x) { return x.gv === t.gv; });
+              if (!mine.length) {
+                body.appendChild(el("p", "dd-none", "Không có sự vụ nào từ tuần OR đến tuần 15."));
+              } else {
+                var list = el("div", "dd-list");
+                mine.forEach(function (x) {
+                  var item = el("article", "dd-item");
+                  var top = el("div", "dd-item-top");
+                  top.appendChild(el("span", "dd-when", x.ngay || ""));
+                  top.appendChild(el("h5", null, [x.lopMon, x.tiet].filter(Boolean).join(" · ")));
+                  top.appendChild(el("span", "dd-week", x.tuan || ""));
+                  item.appendChild(top);
+                  var what = el("p", "dd-what");
+                  what.appendChild(el("b", null, "Sự vụ: "));
+                  what.appendChild(document.createTextNode(x.suVu || ""));
+                  item.appendChild(what);
+                  if (x.note) item.appendChild(el("p", "dd-item-note", "Ghi chú trong nhận xét: " + x.note));
+                  list.appendChild(item);
+                });
+                body.appendChild(list);
+              }
+              row.appendChild(body);
+              btn.addEventListener("click", function () {
+                var wasOpen = row.classList.contains("dd-open");
+                ddRows.forEach(function (r) {
+                  r.row.classList.remove("dd-open");
+                  r.body.hidden = true;
+                  r.btn.setAttribute("aria-expanded", "false");
+                });
+                if (!wasOpen) {
+                  row.classList.add("dd-open");
+                  body.hidden = false;
+                  btn.setAttribute("aria-expanded", "true");
+                }
               });
-              box.appendChild(nums);
-              tgrid.appendChild(box);
+              ddRows.push({ row: row, body: body, btn: btn });
+              acc.appendChild(row);
             });
-            byT.appendChild(tgrid);
-            card.appendChild(byT);
-            var wide = el("div", "tk-wide");
-            wide.appendChild(el("h4", null, "Chi tiết từng sự vụ — 11 tiết"));
-            var list = el("div", "dd-list");
-            DD_SU_VU.forEach(function (x) {
-              var item = el("article", "dd-item");
-              var top = el("div", "dd-item-top");
-              top.appendChild(el("span", "dd-when", x.ngay || ""));
-              top.appendChild(el("h5", null, x.gv || ""));
-              top.appendChild(el("span", "dd-week", x.tuan || ""));
-              item.appendChild(top);
-              var meta = [x.lopMon, x.tiet].filter(Boolean).join(" · ");
-              if (meta) item.appendChild(el("p", "dd-meta", meta));
-              var what = el("p", "dd-what");
-              what.appendChild(el("b", null, "Sự vụ: "));
-              what.appendChild(document.createTextNode(x.suVu || ""));
-              item.appendChild(what);
-              if (x.note) item.appendChild(el("p", "dd-item-note", "Ghi chú trong nhận xét: " + x.note));
-              list.appendChild(item);
-            });
-            wide.appendChild(list);
-            card.appendChild(wide);
+            card.appendChild(acc);
 
+            var noteBtn = el("button", "btn btn-drive dd-note-toggle", "Note điểm danh");
+            noteBtn.type = "button";
+            noteBtn.setAttribute("aria-expanded", "false");
+            card.appendChild(noteBtn);
             var note = el("div", "tk-wide dd-note");
-            note.appendChild(el("h4", null, "Note điểm danh"));
+            note.hidden = true;
+            noteBtn.addEventListener("click", function () {
+              note.hidden = !note.hidden;
+              noteBtn.setAttribute("aria-expanded", note.hidden ? "false" : "true");
+            });
             var ta = el("textarea");
             ta.rows = 4;
             ta.placeholder = "Ghi chú để đó ngay tại đây: ngày, thầy cô, lớp/môn, tiết, sự vụ cụ thể, đã nhắc ngày nào, hẹn bổ sung khi nào…";
@@ -8092,12 +8125,12 @@
           addHint(tkStage, "Bấm một hành tinh để xem chi tiết.");
           tkHost.appendChild(tkStage);
           register(tkStage); wirePause(tkStage);
-          var DD_WEEKS = [["OR",124,3],["1",94,0],["2",94,0],["3",94,1],["4",95,0],["5",96,0],["6",93,0],["7",90,0],["8",134,3],["9",87,2],["10",115,1],["11",120,0],["12",96,1],["13",93,0],["14",110,0],["15",97,0]];
+          var DD_WEEKS = [["OR",124,3],["1",94,0],["2",94,0],["3",94,0],["4",95,0],["5",96,0],["6",93,0],["7",90,0],["8",134,3],["9",87,0],["10",115,0],["11",120,0],["12",96,1],["13",93,0],["14",110,0],["15",97,0]];
           var tkDash = dashBox("Dashboard thống kê & nhắc nhở");
           tiles(tkDash, [
             ["1.632", "Tiết của Tổ", "Tuần OR–15", "blue"],
-            ["11", "Tiết có sự vụ", "19 lượt sự vụ · 0,7% tổng tiết", "orange"],
-            ["3", "Giáo viên không sự vụ", "Liêm · Phước · Như", "green"],
+            ["7", "Tiết có sự vụ", "15 lượt sự vụ · 0,4% tổng tiết", "orange"],
+            ["4", "Giáo viên không sự vụ", "Quan · Liêm · Phước · Như", "green"],
             [String(NHAC.length), "Mốc có ngày", "Stempetition · Họp Tổ · FCIA", ""]
           ]);
           var tkTiet = chartCard(tkDash, "Tổng tiết theo giáo viên", "Tuần OR–15", true);
@@ -8150,7 +8183,7 @@
             ["225%", "OKR tổ · Năm 2026", "KR1 250% · KR2 200% · Amazing", "orange"],
             ["10", "Lần họp Tổ đã họp", "Tháng 8–12/2026", "blue"],
             ["5", "Quyết định SMART", "QĐ 418 · 499 · 574 · 981 · 1251", "green"],
-            ["1.632", "Tiết tuần OR–15", "11 tiết có sự vụ · 19 lượt", "orange"],
+            ["1.632", "Tiết tuần OR–15", "7 tiết có sự vụ · 15 lượt", "orange"],
             ["18 đội", "Stempetition sơ loại", "63 học sinh · Chung kết 16/01/2027", ""],
             ["15/28", "Đội FAnRoC mùa 2", "CYAN FLAMES · CKTQ 26–27/3/2027", ""]
           ]);
