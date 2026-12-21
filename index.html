@@ -6,7 +6,7 @@
     <meta name="color-scheme" content="light" />
     <link rel="icon" type="image/png" href="favicon.png" />
     <meta property="og:title" content="Tổ KHTN — Điều phối kế hoạch" />
-    <meta property="og:description" content="Điều phối kế hoạch Tổ Khoa học tự nhiên, tiến độ FAnRoC và STEMPETITION, hồ sơ giáo viên, OKR tham chiếu và nhánh SMART." />
+    <meta property="og:description" content="Điều phối kế hoạch Tổ Khoa học tự nhiên: các cuộc thi, hồ sơ giáo viên, OKR cá nhân GV cơ hữu và OKR của tổ, nhánh SMART." />
     <meta property="og:image" content="og-image.png" />
     <title>Tổ KHTN — Điều phối kế hoạch</title>
     <style>
@@ -388,6 +388,82 @@
         .of-planet { animation: none; }
       }
 
+
+      /* ---------- OKR & SMART: hệ hành tinh nhỏ đầu nhánh ----------
+         Cùng phong cách bản đồ hành tinh trang chủ (nền vũ trụ .orbit-stage,
+         mặt trời cam ở giữa, quỹ đạo, hành tinh dương/cam/xanh lá) nhưng mỗi
+         hành tinh là một <button> thật: bấm được bằng chuột, chạm và bàn phím,
+         nhãn luôn rõ, hành tinh đang chọn có vòng vàng. Hàng tab/chip cũ giữ
+         nguyên bên dưới làm nút dự phòng, hai bên luôn đồng bộ trạng thái. */
+      .pnav-stage { height: 398px; margin: 4px 0 16px; }
+      .pnav-orbits { position: absolute; inset: 0; width: 100%; height: 100%; }
+      .pnav-orbits ellipse {
+        fill: none; stroke: rgba(143, 193, 232, 0.40); stroke-width: 1.2;
+        vector-effect: non-scaling-stroke;
+      }
+      .pnav-orbits .pnav-orbit-in { stroke: rgba(143, 193, 232, 0.28); stroke-dasharray: 3 6; }
+      .pnav-stage .of-sun { z-index: 1; }
+      .pnav-planet {
+        position: absolute; left: var(--x); top: var(--y); z-index: 2;
+        transform: translateX(-50%); margin-top: calc(var(--s) / -2);
+        width: 174px; padding: 0 2px 4px; border: 0; background: transparent;
+        cursor: pointer; text-align: center; font: inherit; -webkit-tap-highlight-color: transparent;
+      }
+      .pnav-ball {
+        display: block; position: relative; width: var(--s); height: var(--s);
+        margin: 0 auto; border-radius: 50%;
+        background:
+          radial-gradient(circle at 32% 28%, rgba(255,255,255,0.85), rgba(255,255,255,0) 42%),
+          radial-gradient(circle at 35% 30%, var(--cl), var(--c) 58%, var(--cd) 100%);
+        box-shadow: inset -8px -10px 18px rgba(0,0,0,0.38), 0 12px 22px rgba(0,0,0,0.38);
+        transition: box-shadow 0.25s ease, filter 0.25s ease;
+        animation: pnavFloat 6.5s ease-in-out var(--d, 0s) infinite;
+      }
+      @keyframes pnavFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+      .pnav-planet.has-ring .pnav-ball::after {
+        content: ""; position: absolute; left: 50%; top: 50%; width: 152%; height: 44%;
+        transform: translate(-50%, -50%) rotate(-14deg);
+        border: 2px solid rgba(255,255,255,0.42); border-radius: 50%;
+      }
+      .pnav-planet:hover .pnav-ball { filter: brightness(1.14); }
+      .pnav-planet:focus-visible { outline: none; }
+      .pnav-planet:focus-visible .pnav-ball {
+        box-shadow: inset -8px -10px 18px rgba(0,0,0,0.38), 0 0 0 3px #0e1e38, 0 0 0 6px #ffffff;
+      }
+      .pnav-planet[aria-selected="true"] .pnav-ball {
+        box-shadow: inset -8px -10px 18px rgba(0,0,0,0.38), 0 0 0 3px #0e1e38,
+          0 0 0 5.5px #ffd9a8, 0 0 30px rgba(255,190,110,0.60), 0 12px 22px rgba(0,0,0,0.38);
+      }
+      .pnav-name {
+        display: inline-block; margin-top: 8px; padding: 2px 10px; border-radius: 999px;
+        color: #fff; font-size: 13px; font-weight: 700; line-height: 1.3;
+        text-shadow: 0 1px 5px rgba(0,0,0,0.8);
+      }
+      .pnav-planet[aria-selected="true"] .pnav-name {
+        background: rgba(255,217,168,0.20); color: #ffe6c2;
+        box-shadow: inset 0 0 0 1px rgba(255,217,168,0.70);
+      }
+      .pnav-sub {
+        display: block; margin-top: 2px; color: rgba(255,255,255,0.74);
+        font-size: 11.5px; font-weight: 600; line-height: 1.3;
+        text-shadow: 0 1px 5px rgba(0,0,0,0.8);
+      }
+      #okrPaneCaNhan, #okrPaneCaTo, #okrPaneFile,
+      #smPaneTong, #smPaneVanBan, #smPaneKhaoSat, #smPaneDanhGia, #smPaneHocLieu {
+        scroll-margin-top: 92px;
+      }
+      @media (max-width: 720px) {
+        .pnav-stage { height: 426px; }
+        .pnav-planet { width: 124px; margin-top: calc(var(--s) * -0.44); }
+        .pnav-ball { width: calc(var(--s) * 0.88); height: calc(var(--s) * 0.88); }
+        .pnav-name { font-size: 12px; padding: 2px 8px; }
+        .pnav-sub { font-size: 10.5px; }
+        .pnav-stage .of-sun { width: 76px; height: 76px; font-size: 12px; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .pnav-ball { animation: none; transition: none; }
+      }
+
       /* ---------- Menu điều hướng trang ---------- */
       .topnav {
         position: sticky; top: 10px; z-index: 45;
@@ -407,6 +483,14 @@
       .topnav .lock-btn:hover { color: #c24e12; }
       .gate-note { margin: 12px 2px 0; font-size: 13px; color: var(--ink-2); font-weight: 600; }
       .gate-note b { color: var(--blue); }
+      /* Chưa nhập pass: hành tinh + nhãn + mô tả tổng quan hiện công khai,
+         mọi khối chi tiết (.gate-detail) ẩn; nhập đúng pass mới hiện. */
+      body.is-locked .gate-detail { display: none !important; }
+      body:not(.is-locked) .only-locked { display: none !important; }
+      .gate-hint { margin: 4px 2px 14px; font-size: 13.5px; color: var(--ink-2); font-weight: 600; line-height: 1.55; }
+      .gate-hint b { color: var(--blue); }
+      .gate-slot .pass-gate { margin: 6px auto 18px; animation: detailIn 0.3s ease; }
+      @media (prefers-reduced-motion: reduce) { .gate-slot .pass-gate { animation: none; } }
       .pass-gate { max-width: 480px; margin: 34px auto 10px; background: #fff; border: 1px solid var(--line);
         border-radius: 24px; box-shadow: var(--shadow); padding: 32px 30px 28px; text-align: center; }
       .pass-gate .g-icon { width: 58px; height: 58px; margin: 0 auto 14px; border-radius: 18px; display: grid; place-items: center;
@@ -733,6 +817,129 @@
         border-radius: 12px; padding: 11px 14px; font-size: 13.5px; line-height: 1.6; color: var(--ink-2);
       }
       .okr-owner-note b { color: var(--ink); }
+
+
+      /* ---------- OKR: cá nhân / tổ x S1 / S2 / Năm ---------- */
+      .okr-cycle-note {
+        margin: 0 0 14px; font-size: 13.5px; line-height: 1.6; color: var(--ink-2);
+        background: var(--blue-soft); border: 1px solid rgba(0,102,179,0.22);
+        border-radius: 12px; padding: 11px 14px;
+      }
+      .okr-cycle-note b { color: var(--ink); }
+      .okr-cycle-note .now { color: var(--blue); font-weight: 800; }
+      .okr-periods {
+        display: flex; flex-wrap: wrap; gap: 2px; padding: 3px; margin-bottom: 16px;
+        background: rgba(255,255,255,0.65); border: 1px solid var(--line); border-radius: 999px;
+        width: fit-content; max-width: 100%;
+      }
+      .okr-periods button {
+        border: 0; background: transparent; color: var(--ink-2); padding: 7px 16px;
+        border-radius: 999px; cursor: pointer; font-weight: 700; font-size: 13.5px; min-height: 2.5rem;
+      }
+      .okr-periods button:hover { color: var(--blue); }
+      .okr-periods button[aria-selected="true"] { background: var(--orange); color: #fff; box-shadow: 0 2px 8px rgba(242,101,34,0.32); }
+      .okr-periods button .p-range { font-weight: 600; opacity: 0.82; font-size: 12.5px; }
+      .okr-people { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 10px; }
+      .okr-person-btn {
+        text-align: left; cursor: pointer; background: var(--card); border: 1.5px solid var(--line);
+        border-radius: 16px; padding: 13px 15px; box-shadow: var(--shadow); color: var(--ink);
+      }
+      .okr-person-btn:hover { border-color: rgba(0,102,179,0.5); }
+      .okr-person-btn[aria-pressed="true"] { border-color: var(--blue); background: #fff; box-shadow: 0 0 0 3px rgba(0,102,179,0.13), var(--shadow); }
+      .okr-person-btn .pp-name { display: block; font-size: 15px; font-weight: 800; line-height: 1.3; }
+      .okr-person-btn .pp-name .pp-code { color: var(--blue); font-size: 12.5px; }
+      .okr-person-btn .pp-role { display: block; font-size: 12.5px; color: var(--ink-2); margin: 3px 0 8px; line-height: 1.45; }
+      .pp-status { display: inline-block; font-size: 11.5px; font-weight: 800; border-radius: 999px; padding: 3px 10px; }
+      .pp-done { background: var(--green-soft); color: #128a3e; }
+      .pp-wait { background: rgba(242,101,34,0.13); color: #b34a10; }
+      .okr-next { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+      .okr-person-muted {
+        border: 1px dashed rgba(28,36,48,0.22); border-radius: 16px; padding: 11px 15px;
+        color: var(--ink-3); background: rgba(255,255,255,0.45); font-size: 13px; line-height: 1.5;
+      }
+      .okr-person-muted b { color: var(--ink-2); }
+      .okr-person-muted .pp-status { background: rgba(28,36,48,0.08); color: var(--ink-2); margin-left: 6px; }
+      .okr-staff-note { margin: 0 0 16px; font-size: 13.5px; line-height: 1.65; color: var(--ink-2); }
+      .okr-staff-note b { color: var(--ink); }
+      .okr-empty {
+        background: var(--card); border: 1px solid var(--line); border-radius: 20px;
+        box-shadow: var(--shadow); padding: 20px; margin-bottom: 14px;
+      }
+      .okr-empty-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+      .okr-empty-head h3 { font-size: 17.5px; margin: 0; letter-spacing: -0.01em; }
+      .okr-empty-head h3 .pp-code { color: var(--blue); font-size: 13px; }
+      .okr-empty .e-role { color: var(--ink-2); font-size: 13.5px; margin: 5px 0 0; line-height: 1.55; }
+      .kr-blank { margin-top: 15px; border: 1px dashed rgba(28,36,48,0.22); border-radius: 14px; overflow: hidden; }
+      .kr-blank .kb-obj {
+        padding: 12px 15px; background: rgba(0,102,179,0.06); font-size: 14px; font-weight: 700; color: var(--ink-2);
+      }
+      .kr-blank .kb-obj .o-label { color: var(--blue); }
+      .kr-blank .kb-row {
+        display: grid; grid-template-columns: 52px 1fr repeat(3, 86px); gap: 10px; align-items: center;
+        padding: 11px 15px; border-top: 1px solid var(--line); font-size: 13.5px; color: var(--ink-3);
+      }
+      .kr-blank .kb-head { font-size: 11.5px; font-weight: 800; letter-spacing: 0.03em; color: var(--ink-3); padding-top: 8px; padding-bottom: 8px; }
+      .kr-blank .kb-tag { font-size: 12px; font-weight: 800; color: #fff; background: rgba(28,36,48,0.35); border-radius: 7px; padding: 3px 0; text-align: center; }
+      .okr-empty .e-foot { font-size: 13px; color: var(--ink-2); line-height: 1.6; margin: 12px 0 0; }
+      .okr-archive-list { list-style: none; margin: 14px 0 0; padding: 0; }
+      .okr-archive-list li {
+        display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: center;
+        padding: 11px 2px; border-top: 1px solid var(--line); font-size: 14px;
+      }
+      .okr-archive-list .a-role { color: var(--ink-3); font-size: 12.5px; }
+      .okr-archive-list .pp-status { margin-left: auto; }
+      .e-links .e-ref {
+        display: inline-flex; align-items: center; font-size: 12px; font-weight: 700;
+        color: var(--ink-2); background: rgba(28,36,48,0.07); border-radius: 999px; padding: 4px 11px; min-height: 1.75rem;
+      }
+      @media (max-width: 820px) {
+        .okr-people { grid-template-columns: 1fr; }
+        .okr-next { grid-template-columns: 1fr; }
+        .kr-blank .kb-row { grid-template-columns: 46px 1fr; }
+        .kr-blank .kb-row .kb-num { grid-column: 2; }
+        .kr-blank .kb-head { display: none; }
+        .okr-empty { padding: 16px 14px; }
+      }
+
+
+      .okr-model {
+        margin: 0 0 14px; background: var(--card); border: 1px solid var(--line);
+        border-radius: 16px; box-shadow: var(--shadow); padding: 15px 17px;
+      }
+      .okr-model h3 { font-size: 14.5px; margin: 0 0 11px; }
+      .okr-flow { display: flex; flex-wrap: wrap; align-items: stretch; gap: 8px; }
+      .okr-flow .fl-box {
+        flex: 1 1 200px; border-radius: 13px; padding: 11px 14px; font-size: 13px; line-height: 1.55; color: var(--ink-2);
+      }
+      .okr-flow .fl-box b { display: block; font-size: 14px; color: var(--ink); margin-bottom: 2px; }
+      .okr-flow .fl-root { background: var(--blue-soft); border: 1.5px solid rgba(0,102,179,0.4); }
+      .okr-flow .fl-people { background: var(--green-soft); border: 1.5px solid rgba(22,163,74,0.38); }
+      .okr-flow .fl-sync { background: rgba(242,101,34,0.08); border: 1.5px solid rgba(242,101,34,0.34); }
+      .okr-flow .fl-arrow {
+        align-self: center; flex: 0 0 auto; font-size: 12px; font-weight: 800; color: var(--orange);
+        text-align: center; line-height: 1.3;
+      }
+      .okr-flow .fl-arrow .ar { display: block; font-size: 19px; line-height: 1; }
+      .okr-model .m-foot { font-size: 13px; color: var(--ink-2); line-height: 1.65; margin: 11px 0 0; }
+      .okr-model .m-foot b { color: var(--ink); }
+      @media (max-width: 720px) {
+        .okr-flow { flex-direction: column; }
+        .okr-flow .fl-arrow .ar { transform: rotate(90deg); }
+      }
+
+
+      .subtabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 14px; }
+      .subtabs button {
+        border: 1px solid var(--line); background: rgba(255,255,255,0.85); color: var(--ink-2);
+        border-radius: 999px; padding: 6px 14px; cursor: pointer; font-weight: 700; font-size: 13.5px; min-height: 2.5rem;
+      }
+      .subtabs button:hover { color: var(--blue); border-color: rgba(0,102,179,0.45); }
+      .subtabs button[aria-pressed="true"] { background: var(--blue); border-color: var(--blue); color: #fff; box-shadow: 0 2px 8px rgba(0,102,179,0.32); }
+      .okr-model { padding: 11px 14px; }
+      .okr-model h3 { margin-bottom: 8px; font-size: 13.5px; }
+      .okr-flow .fl-box { padding: 7px 12px; font-size: 12.5px; }
+      .okr-flow .fl-box b { display: inline; font-size: 13px; }
+      .okr-model .m-foot { margin-top: 8px; font-size: 12.5px; }
 
       /* ---------- Mô phỏng giao diện FOKR (theo ảnh hệ thống) ---------- */
       .fokr {
@@ -1207,7 +1414,7 @@
       <section class="pass-gate" id="passGate" aria-labelledby="passGateTitle" hidden>
         <span class="g-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>
         <h2 id="passGateTitle">Mục này đang khóa</h2>
-        <p class="g-desc">Không gian Tổ KHTN là không gian kín: trang chủ chỉ hiện thông tin tổng quan, nội dung chi tiết và cá nhân hóa cần mật khẩu. Nhập đúng một lần, trình duyệt này sẽ nhớ để lần sau khỏi nhập lại.</p>
+        <p class="g-desc">Các hành tinh xem thoải mái không cần pass — nội dung chi tiết bên trong mới cần mật khẩu. Nhập đúng một lần, trình duyệt này sẽ nhớ để lần sau bấm hành tinh nào mở thẳng mục đó.</p>
         <form id="passForm">
           <input type="password" id="passInput" placeholder="Mật khẩu" autocomplete="current-password" aria-label="Mật khẩu mở nội dung chi tiết" />
           <button type="submit" class="g-submit">Mở khóa</button>
@@ -1221,7 +1428,7 @@
       <section class="hero" id="heroPanel" aria-label="Giới thiệu không gian Tổ KHTN">
         <div class="hero-text">
           <h2 class="hero-title">Xin chào! Đây là không gian chung của Tổ KHTN</h2>
-          <p class="hero-desc">Theo dõi tiến độ các cuộc thi, mở nhanh hồ sơ của từng giáo viên, đối chiếu OKR cá nhân, OKR cả tổ kèm minh chứng và tra cứu SMART — văn bản, khảo sát HK1, đánh giá FSP. Bốn mục là bốn hành tinh bay quanh Tổ KHTN, bấm vào một hành tinh để mở mục đó.</p>
+          <p class="hero-desc">Theo dõi tiến độ các cuộc thi, mở nhanh hồ sơ của từng giáo viên, đối chiếu OKR cá nhân của giáo viên cơ hữu và OKR của tổ theo kỳ S1, S2 và năm, cùng tra cứu SMART — văn bản, khảo sát HK1, đánh giá FSP. Bốn mục là bốn hành tinh bay quanh Tổ KHTN, bấm vào một hành tinh để mở mục đó.</p>
           <div class="hero-actions">
             <button type="button" class="btn btn-drive" data-nav="thi">Xem các cuộc thi</button>
             <button type="button" class="btn btn-ghost hero-ghost" data-nav="hoso">Mở hồ sơ giáo viên</button>
@@ -1231,7 +1438,7 @@
           <div class="hero-chips">
             <span>2 kế hoạch thi đang theo dõi</span>
             <span>Hồ sơ của 8 giáo viên</span>
-            <span>OKR cá nhân + cả tổ · báo cáo năm 225%</span>
+            <span>OKR cá nhân GV cơ hữu + OKR của tổ · S2.2026<span class="gate-detail"> · năm 225%</span></span>
             <span>SMART · 5 văn bản · khảo sát HK1</span>
           </div>
         </div>
@@ -1242,7 +1449,7 @@
           <p class="orbit-hint">Bấm vào một hành tinh để mở mục đó · kéo để xoay · đưa chuột / chạm vào khung thì hành tinh đứng yên cho dễ chọn</p>
         </div>
         <div class="orbit-chips" id="heroOrbitChips" role="group" aria-label="Mở mục"></div>
-        <p class="gate-note">Nội dung chi tiết của từng mục cần mật khẩu — <b>liên hệ QuanLHK để được cung cấp pass</b>.</p>
+        <p class="gate-note">Mở xem các hành tinh không cần pass — bấm vào nội dung chi tiết mới cần mật khẩu, <b>liên hệ QuanLHK để được cung cấp pass</b>.</p>
       </section>
       <nav class="nodes" aria-label="Các mục hồ sơ của Tổ">
         <a class="node-card" href="#node-cac-cuoc-thi" data-goto="thi">
@@ -1250,11 +1457,11 @@
           <span class="n-label">Mục hồ sơ</span>
           <h2>Các cuộc thi</h2>
           <p class="n-desc">2 cuộc thi là 2 hành tinh 3D — chọn một hành tinh để xem checklist tiến độ của vòng loại nội bộ FAnRoC 2026–2027 và STEMPETITION cấp trường 2026–2027.</p>
-          <div class="n-stats">
+          <div class="n-stats gate-detail">
             <span class="n-pct" id="nodePct">0%</span>
             <span class="n-count" id="nodeCount"></span>
           </div>
-          <div class="bar"><i id="nodeBarFill"></i></div>
+          <div class="bar gate-detail"><i id="nodeBarFill"></i></div>
           <span class="n-open">Mở mục Các cuộc thi →</span>
         </a>
         <a class="node-card" href="#node-ho-so-giao-vien" data-goto="hoso">
@@ -1271,8 +1478,8 @@
           <span class="n-icon n-icon-orange"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></span>
           <span class="n-label">Mục hồ sơ</span>
           <h2>OKR tham chiếu</h2>
-          <p class="n-desc">Ba phần tách riêng: OKR cá nhân của QuanLHK kèm minh chứng, OKR cả Tổ KHTN — gồm báo cáo năm trọn 2026 — và file OKR / FOKR tham chiếu.</p>
-          <div class="n-stats">
+          <p class="n-desc">Cá nhân và tổ, mỗi nhóm theo kỳ S1, S2 và năm: OKR cá nhân — GV cơ hữu (S2.2026 có Quan, Phước, Đăng; kỳ sau thêm Huy, Như), OKR của tổ — gồm báo cáo Năm 2026 trọn năm — và tài liệu OKR / FOKR tham chiếu.</p>
+          <div class="n-stats gate-detail">
             <span class="n-pct">225%</span>
             <span class="n-count">báo cáo năm cả tổ · KR1 10/4 cuộc thi · KR2 4/2 hoạt động</span>
           </div>
@@ -1307,25 +1514,27 @@
             <p class="orbit-hint">Bấm vào một hành tinh để xem checklist của cuộc thi đó · kéo để xoay · đưa chuột / chạm vào khung thì hành tinh đứng yên cho dễ chọn</p>
           </div>
           <div class="orbit-chips" id="thiOrbitChips" role="group" aria-label="Chọn cuộc thi"></div>
+          <p class="gate-hint only-locked">Hành tinh xem thoải mái — <b>bấm một hành tinh rồi nhập pass</b> để mở nội dung chi tiết. Chưa có pass? Liên hệ QuanLHK.</p>
+          <div class="gate-slot" data-gate-slot="thi"></div>
           <div class="plan-detail" id="planDetail" aria-live="polite"></div>
         </div>
 
-      <div class="syncbar">
+      <div class="syncbar gate-detail">
         <button class="btn btn-save" id="saveBtn" type="button">Lưu tiến độ</button>
         <span class="sync-status" id="syncStatus" role="status"></span>
       </div>
-      <div class="sync-code" id="syncCodeBox" hidden>
+      <div class="sync-code gate-detail" id="syncCodeBox" hidden>
         <p class="sync-msg" id="syncMsg">Đã sao chép — dán mã này vào chat với Muse để cập nhật lên GitHub.</p>
         <textarea id="syncCode" readonly rows="3" aria-label="Mã tiến độ"></textarea>
       </div>
 
-      <div class="tabs" role="tablist" aria-label="Chế độ xem">
+      <div class="tabs gate-detail" role="tablist" aria-label="Chế độ xem">
         <button role="tab" id="tab-overview" aria-selected="true" data-view="overview">Tổng quan</button>
         <button role="tab" id="tab-plan" aria-selected="false" data-view="plan">Theo kế hoạch</button>
         <button role="tab" id="tab-person" aria-selected="false" data-view="person">Theo người</button>
       </div>
 
-      <div class="toolbar">
+      <div class="toolbar gate-detail">
         <div class="filters" role="group" aria-label="Bộ lọc việc">
           <button data-filter="all" aria-pressed="true">Tất cả</button>
           <button data-filter="open" aria-pressed="false">Chưa xong</button>
@@ -1338,7 +1547,7 @@
       </div>
 
       <!-- ======= TỔNG QUAN ======= -->
-      <section id="view-overview" role="tabpanel" aria-labelledby="tab-overview">
+      <section class="gate-detail" id="view-overview" role="tabpanel" aria-labelledby="tab-overview">
         <div class="cards" id="planCards"></div>
         <div class="alerts">
           <div class="panel late">
@@ -1356,10 +1565,10 @@
       </section>
 
       <!-- ======= THEO KẾ HOẠCH ======= -->
-      <section id="view-plan" role="tabpanel" aria-labelledby="tab-plan" hidden></section>
+      <section class="gate-detail" id="view-plan" role="tabpanel" aria-labelledby="tab-plan" hidden></section>
 
       <!-- ======= THEO NGƯỜI ======= -->
-      <section id="view-person" role="tabpanel" aria-labelledby="tab-person" hidden></section>
+      <section class="gate-detail" id="view-person" role="tabpanel" aria-labelledby="tab-person" hidden></section>
 
       </section>
 
@@ -1377,10 +1586,12 @@
             <p class="orbit-hint">Bấm vào một hành tinh để xem hồ sơ · kéo để xoay · đưa chuột / chạm vào khung thì hành tinh đứng yên cho dễ chọn</p>
           </div>
           <div class="orbit-chips" id="orbitChips" role="group" aria-label="Chọn giáo viên"></div>
+          <p class="gate-hint only-locked">Hành tinh xem thoải mái — <b>bấm một hành tinh rồi nhập pass</b> để mở nội dung chi tiết. Chưa có pass? Liên hệ QuanLHK.</p>
+          <div class="gate-slot" data-gate-slot="hoso"></div>
           <div class="teacher-detail" id="teacherDetail" aria-live="polite"></div>
         </div>
 
-        <div class="teachers" id="teachersGrid">
+        <div class="teachers gate-detail" id="teachersGrid">
           <article class="teacher">
             <h3>QuanLHK</h3>
             <p class="t-subject">Tin học · Tổ trưởng chuyên môn</p>
@@ -1511,7 +1722,7 @@
           </article>
         </div>
 
-        <div class="ref-block">
+        <div class="ref-block gate-detail">
           <h3>Tài liệu chung về giáo viên</h3>
           <div class="t-files">
             <a class="btn btn-drive" href="https://drive.google.com/file/d/183kVi3dLTHNAK8PAB3yBa3GAtz4Ouw1Z/view" target="_blank" rel="noopener">Bao cao nhiem vụ GV to KHTN.xlsx</a>
@@ -1530,23 +1741,162 @@
         <button type="button" class="back-link" data-nav="home">← Về trang chủ</button>
         <div class="node-head">
           <h2 id="nodeOkrTitle">OKR tham chiếu</h2>
-          <p class="n-meta">Ba phần tách riêng: OKR cá nhân của QuanLHK kèm minh chứng, OKR cả Tổ KHTN và tài liệu OKR / FOKR tham chiếu. Số liệu cá nhân và cả tổ không trộn lẫn.</p>
+          <p class="n-meta">Cá nhân và tổ, mỗi nhóm có kỳ và năm: OKR cá nhân — GV cơ hữu, OKR của tổ và tài liệu OKR / FOKR tham chiếu. Số liệu cá nhân và tổ, kỳ và năm tách riêng, không trộn lẫn.</p>
+        </div>
+
+        <div class="orbit-stage pnav-stage" data-planet-nav role="tablist" aria-label="Hệ hành tinh OKR — bấm một hành tinh để xem mục đó">
+          <svg class="pnav-orbits" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><ellipse cx="50" cy="50" rx="30" ry="31"/><ellipse class="pnav-orbit-in" cx="50" cy="50" rx="16" ry="19"/></svg>
+          <div class="of-sun" aria-hidden="true"><span>OKR</span></div>
+          <p class="orbit-now" data-planet-now></p>
+          <button type="button" class="pnav-planet" role="tab" aria-selected="false" aria-controls="okrPaneCaTo" data-planet-tab="okrTabCaTo" data-planet-name="OKR của tổ" style="--x:50%;--y:19%;--s:68px;--c:#16A34A;--cl:#6fce97;--cd:#0b5c2a;--d:-1.2s">
+            <span class="pnav-ball" aria-hidden="true"></span>
+            <span class="pnav-name">OKR của tổ</span>
+            <span class="pnav-sub">gốc phân rã</span>
+          </button>
+          <button type="button" class="pnav-planet" role="tab" aria-selected="true" aria-controls="okrPaneCaNhan" data-planet-tab="okrTabCaNhan" data-planet-name="Cá nhân — GV cơ hữu" style="--x:27%;--y:70%;--s:66px;--c:#0066B3;--cl:#7db8e3;--cd:#003a66;--d:0s">
+            <span class="pnav-ball" aria-hidden="true"></span>
+            <span class="pnav-name">Cá nhân — GV cơ hữu</span>
+            <span class="pnav-sub">5 giáo viên · S1 · S2 · Năm</span>
+          </button>
+          <button type="button" class="pnav-planet has-ring" role="tab" aria-selected="false" aria-controls="okrPaneFile" data-planet-tab="okrTabFile" data-planet-name="Tài liệu tham chiếu" style="--x:73%;--y:70%;--s:60px;--c:#F26522;--cl:#ffb37e;--cd:#9c3a08;--d:-2.6s">
+            <span class="pnav-ball" aria-hidden="true"></span>
+            <span class="pnav-name">Tài liệu tham chiếu</span>
+            <span class="pnav-sub">13 file OKR / FOKR</span>
+          </button>
+        </div>
+
+        <p class="okr-cycle-note">Mỗi năm có <b>2 kỳ</b>: <b>S1</b> — 6 tháng đầu năm (01/01–30/06) và <b>S2</b> — 6 tháng cuối năm (01/07–31/12), cộng phần <b>Năm</b> trọn năm. <span class="now">Hiện tại đang làm S2.2026 (01/07/2026–31/12/2026).</span></p>
+
+        <div class="okr-model gate-detail" aria-label="Mô hình OKR: tổ năm phân rã xuống cá nhân">
+          <h3>Mô hình OKR của tổ — đi từ tổ, năm rồi phân rã ra cá nhân</h3>
+          <div class="okr-flow">
+            <div class="fl-box fl-root"><b>OKR của tổ — Năm</b> · gốc chung, chốt trước</div>
+            <div class="fl-arrow" aria-hidden="true"><span class="ar">→</span>phân rã</div>
+            <div class="fl-box fl-people"><b>OKR cá nhân GV cơ hữu</b> · mỗi KR gắn một KR tổ</div>
+            <div class="fl-arrow" aria-hidden="true"><span class="ar">→</span>đồng bộ</div>
+            <div class="fl-box fl-sync"><b>Cùng mốc S1 / S2</b> · số cá nhân đối chiếu số tổ</div>
+          </div>
+          <p class="m-foot">Từ <b>S1.2027 (01/01/2027–30/06/2027)</b>, <b>cả 5 giáo viên cơ hữu — Quan, Phước, Đăng, Huy và Như — đều làm OKR cá nhân</b> theo mô hình này; khung chuẩn bị nằm ở tab OKR cá nhân, phần S1.2027. <b>Lượm, Liêm, Thư là thỉnh giảng</b> nên không tham gia OKR cá nhân.</p>
         </div>
 
         <div class="okr-tabs" role="tablist" aria-label="Các phần OKR">
-          <button type="button" role="tab" id="okrTabCaNhan" aria-controls="okrPaneCaNhan" aria-selected="true" data-okr-tab="okrPaneCaNhan">OKR cá nhân của QuanLHK</button>
-          <button type="button" role="tab" id="okrTabCaTo" aria-controls="okrPaneCaTo" aria-selected="false" data-okr-tab="okrPaneCaTo">OKR cả Tổ KHTN</button>
-          <button type="button" role="tab" id="okrTabFile" aria-controls="okrPaneFile" aria-selected="false" data-okr-tab="okrPaneFile">File tham chiếu</button>
+          <button type="button" role="tab" id="okrTabCaNhan" aria-controls="okrPaneCaNhan" aria-selected="true" data-okr-tab="okrPaneCaNhan">OKR cá nhân — GV cơ hữu</button>
+          <button type="button" role="tab" id="okrTabCaTo" aria-controls="okrPaneCaTo" aria-selected="false" data-okr-tab="okrPaneCaTo">OKR của tổ</button>
+          <button type="button" role="tab" id="okrTabFile" aria-controls="okrPaneFile" aria-selected="false" data-okr-tab="okrPaneFile">Tài liệu tham chiếu</button>
         </div>
 
-        <div id="okrPaneCaNhan" role="tabpanel" aria-labelledby="okrTabCaNhan">
+        <p class="gate-hint only-locked">Hành tinh xem thoải mái — <b>bấm một hành tinh rồi nhập pass</b> để mở nội dung chi tiết. Chưa có pass? Liên hệ QuanLHK.</p>
+        <div class="gate-slot" data-gate-slot="okr"></div>
+
+        <div class="gate-detail" id="okrPaneCaNhan" role="tabpanel" aria-labelledby="okrTabCaNhan">
+        <div class="okr-periods" role="tablist" aria-label="Chọn kỳ OKR">
+          <button type="button" role="tab" aria-selected="false" data-period-group="ca-nhan" data-period-target="okrCaNhanS1">S1.2026 <span class="p-range">01/01–30/06/2026</span></button>
+          <button type="button" role="tab" aria-selected="true" data-period-group="ca-nhan" data-period-target="okrCaNhanS2">S2.2026 <span class="p-range">01/07/2026–31/12/2026</span></button>
+          <button type="button" role="tab" aria-selected="false" data-period-group="ca-nhan" data-period-target="okrCaNhanS12027">S1.2027 <span class="p-range">01/01/2027–30/06/2027 · sắp tới</span></button>
+          <button type="button" role="tab" aria-selected="false" data-period-group="ca-nhan" data-period-target="okrCaNhanNam">Năm 2026</button>
+        </div>
+
+        <div id="okrCaNhanS1" hidden>
+        <p class="okr-staff-note"><b>S1.2026 — 6 tháng đầu năm (01/01/2026–30/06/2026), khung lưu trữ.</b> Chọn một giáo viên để xem; Lượm, Liêm, Thư thỉnh giảng nên không có OKR cá nhân.</p>
+        <div class="subtabs" role="group" aria-label="Chọn giáo viên cơ hữu">
+          <button type="button" aria-pressed="true" data-person-group="s1-2026" data-okr-person="okrS1Quan">Quan</button>
+          <button type="button" aria-pressed="false" data-person-group="s1-2026" data-okr-person="okrS1Phuoc">Phước</button>
+          <button type="button" aria-pressed="false" data-person-group="s1-2026" data-okr-person="okrS1Dang">Đăng</button>
+          <button type="button" aria-pressed="false" data-person-group="s1-2026" data-okr-person="okrS1Huy">Huy</button>
+          <button type="button" aria-pressed="false" data-person-group="s1-2026" data-okr-person="okrS1Nhu">Như</button>
+        </div>
+        <div id="okrS1Quan">
+        <div class="okr-empty">
+          <div class="okr-empty-head"><h3>Lê Hữu Kỳ Quan <span class="pp-code">QuanLHK</span></h3><span class="pp-status pp-wait">Chờ số liệu S1.2026</span></div>
+          <p class="e-role">Tin học · Tổ trưởng chuyên môn · OKR cá nhân S1.2026 (01/01/2026–30/06/2026)</p>
+          <div class="kr-blank">
+            <div class="kb-obj"><span class="o-label">Mục tiêu:</span> khung lưu trữ, chờ bản FOKR của kỳ</div>
+            <div class="kb-row kb-head" aria-hidden="true"><span>KR</span><span>Kết quả then chốt</span><span>Mục tiêu</span><span>Hiện tại</span><span>Hoàn thành</span></div>
+            <div class="kb-row"><span class="kb-tag">KR1</span><span>Chờ số liệu</span><span class="kb-num">—</span><span class="kb-num">—</span><span class="kb-num">—</span></div>
+            <div class="kb-row"><span class="kb-tag">KR2</span><span>Chờ số liệu</span><span class="kb-num">—</span><span class="kb-num">—</span><span class="kb-num">—</span></div>
+          </div>
+          <p class="e-foot">Không gian chưa có dữ liệu kỳ này nên không điền số suy đoán và không lấy số S2.2026 thay thế.</p>
+        </div>
+        </div>
+        <div id="okrS1Phuoc" hidden>
+        <div class="okr-empty">
+          <div class="okr-empty-head"><h3>Tiêu Hoàng Phước <span class="pp-code">PhuocTH</span></h3><span class="pp-status pp-wait">Chờ số liệu S1.2026</span></div>
+          <p class="e-role">Sinh học · GVCN 11A · OKR cá nhân S1.2026 (01/01/2026–30/06/2026)</p>
+          <div class="kr-blank">
+            <div class="kb-obj"><span class="o-label">Mục tiêu:</span> khung lưu trữ, chờ bản FOKR của kỳ</div>
+            <div class="kb-row kb-head" aria-hidden="true"><span>KR</span><span>Kết quả then chốt</span><span>Mục tiêu</span><span>Hiện tại</span><span>Hoàn thành</span></div>
+            <div class="kb-row"><span class="kb-tag">KR1</span><span>Chờ số liệu</span><span class="kb-num">—</span><span class="kb-num">—</span><span class="kb-num">—</span></div>
+            <div class="kb-row"><span class="kb-tag">KR2</span><span>Chờ số liệu</span><span class="kb-num">—</span><span class="kb-num">—</span><span class="kb-num">—</span></div>
+          </div>
+          <p class="e-foot">Không gian chưa có dữ liệu kỳ này nên không điền số suy đoán và không lấy số S2.2026 thay thế.</p>
+        </div>
+        </div>
+        <div id="okrS1Dang" hidden>
+        <div class="okr-empty">
+          <div class="okr-empty-head"><h3>Phạm Hải Đăng <span class="pp-code">DangPH</span></h3><span class="pp-status pp-wait">Chờ số liệu S1.2026</span></div>
+          <p class="e-role">Toán · GVCN 10A · OKR cá nhân S1.2026 (01/01/2026–30/06/2026)</p>
+          <div class="kr-blank">
+            <div class="kb-obj"><span class="o-label">Mục tiêu:</span> khung lưu trữ, chờ bản FOKR của kỳ</div>
+            <div class="kb-row kb-head" aria-hidden="true"><span>KR</span><span>Kết quả then chốt</span><span>Mục tiêu</span><span>Hiện tại</span><span>Hoàn thành</span></div>
+            <div class="kb-row"><span class="kb-tag">KR1</span><span>Chờ số liệu</span><span class="kb-num">—</span><span class="kb-num">—</span><span class="kb-num">—</span></div>
+            <div class="kb-row"><span class="kb-tag">KR2</span><span>Chờ số liệu</span><span class="kb-num">—</span><span class="kb-num">—</span><span class="kb-num">—</span></div>
+          </div>
+          <p class="e-foot">Không gian chưa có dữ liệu kỳ này nên không điền số suy đoán và không lấy số S2.2026 thay thế.</p>
+        </div>
+        </div>
+        <div id="okrS1Huy" hidden>
+        <div class="okr-empty">
+          <div class="okr-empty-head"><h3>Lê Hồ Nhật Huy <span class="pp-code"></span></h3><span class="pp-status pp-wait">Từ S1.2027</span></div>
+          <p class="e-role">Vật lí · giáo viên cơ hữu</p>
+          <p class="e-foot">Kỳ S1.2026 chưa có OKR cá nhân — bắt đầu làm OKR cá nhân từ S1.2027, phân rã từ OKR của tổ.</p>
+        </div>
+        </div>
+        <div id="okrS1Nhu" hidden>
+        <div class="okr-empty">
+          <div class="okr-empty-head"><h3>Lê Thị Quỳnh Như <span class="pp-code"></span></h3><span class="pp-status pp-wait">Từ S1.2027</span></div>
+          <p class="e-role">Toán · giáo viên cơ hữu</p>
+          <p class="e-foot">Kỳ S1.2026 chưa có OKR cá nhân — bắt đầu làm OKR cá nhân từ S1.2027, phân rã từ OKR của tổ.</p>
+        </div>
+        </div>
+        </div>
+
+        <div id="okrCaNhanS2">
+        <div class="okr-people" role="group" aria-label="Chọn giáo viên cơ hữu kỳ S2.2026">
+          <button type="button" class="okr-person-btn" aria-pressed="true" data-person-group="s2-2026" data-okr-person="okrPersonQuan">
+            <span class="pp-name">Lê Hữu Kỳ Quan <span class="pp-code">QuanLHK</span></span>
+            <span class="pp-role">Tin học · Tổ trưởng chuyên môn</span>
+            <span class="pp-status pp-done">Đã có số liệu S2.2026</span>
+          </button>
+          <button type="button" class="okr-person-btn" aria-pressed="false" data-person-group="s2-2026" data-okr-person="okrPersonPhuoc">
+            <span class="pp-name">Tiêu Hoàng Phước <span class="pp-code">PhuocTH</span></span>
+            <span class="pp-role">Sinh học · GVCN 11A</span>
+            <span class="pp-status pp-wait">Chờ số liệu FOKR</span>
+          </button>
+          <button type="button" class="okr-person-btn" aria-pressed="false" data-person-group="s2-2026" data-okr-person="okrPersonDang">
+            <span class="pp-name">Phạm Hải Đăng <span class="pp-code">DangPH</span></span>
+            <span class="pp-role">Toán · GVCN 10A</span>
+            <span class="pp-status pp-wait">Chờ số liệu FOKR</span>
+          </button>
+          <button type="button" class="okr-person-btn" aria-pressed="false" data-person-group="s2-2026" data-okr-person="okrPersonHuy">
+            <span class="pp-name">Lê Hồ Nhật Huy</span>
+            <span class="pp-role">Vật lí</span>
+            <span class="pp-status pp-wait">Từ S1.2027</span>
+          </button>
+          <button type="button" class="okr-person-btn" aria-pressed="false" data-person-group="s2-2026" data-okr-person="okrPersonNhu">
+            <span class="pp-name">Lê Thị Quỳnh Như</span>
+            <span class="pp-role">Toán</span>
+            <span class="pp-status pp-wait">Từ S1.2027</span>
+          </button>
+        </div>
+        <p class="okr-staff-note"><b>Giáo viên cơ hữu</b> của tổ gồm <b>Quan, Phước, Đăng, Huy và Như</b> — kỳ S2.2026 có OKR cá nhân của Quan, Phước và Đăng, <b>kỳ sau thêm Lê Hồ Nhật Huy và Lê Thị Quỳnh Như</b>. <b>Lượm, Liêm và Thư là giáo viên thỉnh giảng</b> nên không có OKR cá nhân. OKR cá nhân chỉ trình bày nội dung và số liệu, không mở link minh chứng.</p>
+
+        <div id="okrPersonQuan">
         <div class="okr-mine" aria-labelledby="okrMineTitle">
           <div class="okr-mine-head">
             <h3 id="okrMineTitle">OKR cá nhân của QuanLHK — Minh chứng</h3>
             <span class="okr-excellent">Amazing · Báo cáo hoàn thành</span>
-            <a class="btn btn-drive" href="https://docs.google.com/document/d/1Bu_qFArWvij1J64XOP4qCXdcSgr83V40/edit?usp=drivesdk&amp;ouid=115290489030694063954&amp;rtpof=true&amp;sd=true" target="_blank" rel="noopener">Mở file minh chứng trên Drive ↗</a>
           </div>
-          <p class="okr-owner-note"><b>Phụ trách: Lê Hữu Kỳ Quan (QuanLHK). Đây là OKR cá nhân, không phải OKR của cả Tổ KHTN.</b> Phần này đặt trong không gian điều phối để quản lý minh chứng; biên bản họp tổ chỉ là nguồn đối chiếu minh chứng. OKR của cả tổ nằm ở tab riêng bên cạnh.</p>
+          <p class="okr-owner-note"><b>Phụ trách: Lê Hữu Kỳ Quan (QuanLHK). Đây là OKR cá nhân kỳ S2.2026, không phải OKR của tổ.</b> Phần này đặt trong không gian điều phối để quản lý minh chứng; biên bản họp tổ chỉ là nguồn đối chiếu minh chứng. OKR của tổ nằm ở tab riêng bên cạnh.</p>
           <p class="okr-objective"><span class="o-label">Mục tiêu:</span> Tổ chức các hoạt động học tập và trải nghiệm cho học sinh</p>
           <p class="okr-scope">Kỳ đối chiếu <b>01/07/2026–21/12/2026</b> qua biên bản họp Tổ KHTN <b>Lần 1–10 (03/08–09/12/2026)</b>, kết quả <b>Trại hè Phương Nam cuối tháng 7/2026</b> và sự kiện đến <b>21/12/2026</b>. KR1 đạt <b>150%</b>, KR2 đạt <b>200%</b>, tiến độ ước tính <b>175%</b>.</p>
 
@@ -1593,18 +1943,18 @@
                     <li>
                       <span class="e-name">Python Master</span> <span class="e-when">TP.HCM · 02–03/10/2026</span>
                       <p class="e-desc">Thầy Quan bồi dưỡng lập trình cho <b>Trần Tiến Trung 11A, Trần Đức Trọng 11A, Phúc 10A</b> (biên bản Lần 5, 23/09/2026). Kết quả: <span class="e-result">Trần Đức Trọng (11A) vào chung kết, đạt chuẩn Level 2</span> (Lần 6, 13/10/2026).</p>
-                      <div class="e-links"><a href="https://docs.google.com/document/d/1WRozquVRTKVA0MdMiC0ZgAi7BQWCpTD_/edit?usp=drivesdk&amp;ouid=115290489030694063954&amp;rtpof=true&amp;sd=true" target="_blank" rel="noopener">Biên bản Lần 5 ↗</a><a href="https://docs.google.com/document/d/1Q3rhbTd8A-phYJLLm3d5ExrGbv8sioFP/edit?usp=drivesdk&amp;ouid=115290489030694063954&amp;rtpof=true&amp;sd=true" target="_blank" rel="noopener">Biên bản Lần 6 ↗</a></div>
+                      <div class="e-links"><span class="e-ref">Biên bản Lần 5</span><span class="e-ref">Biên bản Lần 6</span></div>
                     </li>
                     <li>
                       <span class="e-name">FUCT Falgo</span> <span class="e-when">04/10/2026</span>
                       <p class="e-desc">Thầy Quan bồi dưỡng thêm <b>Hiếu 7A, Lâm 7A</b> (cùng Trần Tiến Trung 11A, Trần Đức Trọng 11A, Phúc 10A; Lần 5). Kết quả: <b>05 học sinh dự thi</b>, <span class="e-result">Trần Đức Trọng (11A) đạt giải Ba bảng NewStar</span> (Lần 6).</p>
-                      <div class="e-links"><a href="https://docs.google.com/document/d/1WRozquVRTKVA0MdMiC0ZgAi7BQWCpTD_/edit?usp=drivesdk&amp;ouid=115290489030694063954&amp;rtpof=true&amp;sd=true" target="_blank" rel="noopener">Biên bản Lần 5 ↗</a><a href="https://docs.google.com/document/d/1Q3rhbTd8A-phYJLLm3d5ExrGbv8sioFP/edit?usp=drivesdk&amp;ouid=115290489030694063954&amp;rtpof=true&amp;sd=true" target="_blank" rel="noopener">Biên bản Lần 6 ↗</a></div>
+                      <div class="e-links"><span class="e-ref">Biên bản Lần 5</span><span class="e-ref">Biên bản Lần 6</span></div>
                     </li>
                   </ol>
                   <div class="kr-note">
                     <p><b>Enjoy AI không tính vào OKR cá nhân:</b> cuộc thi do thầy Huy (Lê Hồ Nhật Huy) làm huấn luyện viên — giải Nhất lớp 3A, giải Ba lớp 7A — đã chuyển sang phần <b>OKR cả Tổ KHTN</b> ở tab bên cạnh.</p>
                     <p><b>Không tính vào số:</b> HSG máy tính cầm tay TP. Cần Thơ, Bình Minh mới ghi “có thể đạt giải Ba” (Lần 10, 09/12/2026), chờ kết quả chính thức.</p>
-                    <div class="e-links"><a href="https://docs.google.com/document/d/1XZtsbHT2zcHQkoGm2glPUyaHxed-5W5f/edit?usp=drivesdk&amp;ouid=115290489030694063954&amp;rtpof=true&amp;sd=true" target="_blank" rel="noopener">Biên bản Lần 10 ↗</a></div>
+                    <div class="e-links"><span class="e-ref">Biên bản Lần 10</span></div>
                   </div>
                 </div>
               </div>
@@ -1644,17 +1994,17 @@
                     <li>
                       <span class="e-name">F-Pass Through</span> <span class="e-when">05/09/2026</span>
                       <p class="e-desc">Gian hàng trải nghiệm điều khiển robot qua trạm. Thầy Quan <b>thiết kế chương trình, phụ trách mua sắm</b>, cùng <b>NhưLTQ, ThưPHA, HuyLHN</b> điều hành (biên bản Lần 3, 01/09/2026).</p>
-                      <div class="e-links"><a href="https://docs.google.com/document/d/1g51odb0WqpOWYG2FKKCWpz7CJB9bQnXm/edit?usp=drivesdk&amp;ouid=115290489030694063954&amp;rtpof=true&amp;sd=true" target="_blank" rel="noopener">Biên bản Lần 3 ↗</a></div>
+                      <div class="e-links"><span class="e-ref">Biên bản Lần 3</span></div>
                     </li>
                     <li>
                       <span class="e-name">Stempetition — vòng sơ loại cấp trường</span> <span class="e-when">19/12/2026</span>
                       <p class="e-desc"><span class="e-result">18 đội, 63 học sinh tham gia</span>. Thầy Quan điều phối chung, tổ rà soát agenda, phòng, BGK, thiết bị (biên bản Lần 10 + checklist).</p>
-                      <div class="e-links"><a href="https://docs.google.com/document/d/1XZtsbHT2zcHQkoGm2glPUyaHxed-5W5f/edit?usp=drivesdk&amp;ouid=115290489030694063954&amp;rtpof=true&amp;sd=true" target="_blank" rel="noopener">Biên bản Lần 10 ↗</a></div>
+                      <div class="e-links"><span class="e-ref">Biên bản Lần 10</span></div>
                     </li>
                   </ol>
                   <div class="kr-note">
                     <p><b>Chưa triển khai, không tính số:</b> STEM Challenge cấp trường chưa triển khai, dời sang <b>tháng 2/2027</b>, không tính số (biên bản Lần 6 từng ghi kế hoạch phát động).</p>
-                    <div class="e-links"><a href="https://docs.google.com/document/d/1Q3rhbTd8A-phYJLLm3d5ExrGbv8sioFP/edit?usp=drivesdk&amp;ouid=115290489030694063954&amp;rtpof=true&amp;sd=true" target="_blank" rel="noopener">Biên bản Lần 6 ↗</a></div>
+                    <div class="e-links"><span class="e-ref">Biên bản Lần 6</span></div>
                   </div>
                 </div>
               </div>
@@ -1815,7 +2165,7 @@
                   <li>
                     <span class="e-name">FCIA Agent</span>
                     <p class="e-desc">Tổng hợp báo cáo lớp học đảo ngược, <span class="e-result">đang chạy hàng tuần nội bộ</span>.</p>
-                    <div class="e-links"><a href="https://fciafschag.vercel.app/" target="_blank" rel="noopener">Demo fciafschag.vercel.app ↗</a></div>
+                    <div class="e-links"><span class="e-ref">Demo fciafschag.vercel.app</span></div>
                   </li>
                   <li>
                     <span class="e-name">THOC — Bộ môn Tin học FSC HAG</span>
@@ -1851,8 +2201,221 @@
           </div>
         </div>
         </div>
+        <div id="okrPersonPhuoc" hidden>
+        <div class="okr-empty">
+          <div class="okr-empty-head">
+            <h3>Tiêu Hoàng Phước <span class="pp-code">PhuocTH</span></h3>
+            <span class="pp-status pp-wait">Chờ số liệu FOKR kỳ S2.2026</span>
+          </div>
+          <p class="e-role">Sinh học · GVCN 11A · giáo viên cơ hữu · OKR cá nhân kỳ S2.2026 (01/07/2026–31/12/2026)</p>
+          <div class="kr-blank" aria-label="Khung mục tiêu và KR chờ số liệu của Tiêu Hoàng Phước">
+            <div class="kb-obj"><span class="o-label">Mục tiêu:</span> chờ nội dung trên FOKR</div>
+            <div class="kb-row kb-head" aria-hidden="true"><span>KR</span><span>Kết quả then chốt</span><span>Mục tiêu</span><span>Hiện tại</span><span>Hoàn thành</span></div>
+            <div class="kb-row"><span class="kb-tag">KR1</span><span>Chờ số liệu</span><span class="kb-num">—</span><span class="kb-num">—</span><span class="kb-num">—</span></div>
+            <div class="kb-row"><span class="kb-tag">KR2</span><span>Chờ số liệu</span><span class="kb-num">—</span><span class="kb-num">—</span><span class="kb-num">—</span></div>
+          </div>
+          <p class="e-foot">Khung để sẵn cho kỳ S2.2026 — chưa có số liệu FOKR nên chưa điền mục tiêu, KR hay phần trăm. Có bản FOKR của thầy cô là điền đúng số mục tiêu, KR và nhận xét vào đây, trình bày dạng chữ như phần của QuanLHK.</p>
+        </div>
+        </div>
+        <div id="okrPersonDang" hidden>
+        <div class="okr-empty">
+          <div class="okr-empty-head">
+            <h3>Phạm Hải Đăng <span class="pp-code">DangPH</span></h3>
+            <span class="pp-status pp-wait">Chờ số liệu FOKR kỳ S2.2026</span>
+          </div>
+          <p class="e-role">Toán · GVCN 10A · giáo viên cơ hữu · OKR cá nhân kỳ S2.2026 (01/07/2026–31/12/2026)</p>
+          <div class="kr-blank" aria-label="Khung mục tiêu và KR chờ số liệu của Phạm Hải Đăng">
+            <div class="kb-obj"><span class="o-label">Mục tiêu:</span> chờ nội dung trên FOKR</div>
+            <div class="kb-row kb-head" aria-hidden="true"><span>KR</span><span>Kết quả then chốt</span><span>Mục tiêu</span><span>Hiện tại</span><span>Hoàn thành</span></div>
+            <div class="kb-row"><span class="kb-tag">KR1</span><span>Chờ số liệu</span><span class="kb-num">—</span><span class="kb-num">—</span><span class="kb-num">—</span></div>
+            <div class="kb-row"><span class="kb-tag">KR2</span><span>Chờ số liệu</span><span class="kb-num">—</span><span class="kb-num">—</span><span class="kb-num">—</span></div>
+          </div>
+          <p class="e-foot">Khung để sẵn cho kỳ S2.2026 — chưa có số liệu FOKR nên chưa điền mục tiêu, KR hay phần trăm. Có bản FOKR của thầy cô là điền đúng số mục tiêu, KR và nhận xét vào đây, trình bày dạng chữ như phần của QuanLHK.</p>
+        </div>
+        </div>
+        <div id="okrPersonHuy" hidden>
+        <div class="okr-empty">
+          <div class="okr-empty-head"><h3>Lê Hồ Nhật Huy <span class="pp-code"></span></h3><span class="pp-status pp-wait">Từ S1.2027</span></div>
+          <p class="e-role">Vật lí · giáo viên cơ hữu</p>
+          <p class="e-foot">Kỳ S2.2026 chưa có OKR cá nhân. Từ S1.2027 thầy Huy làm OKR cá nhân cùng cả 5 giáo viên cơ hữu, phân rã từ OKR của tổ — khung chuẩn bị nằm ở phần S1.2027.</p>
+        </div>
+        </div>
+        <div id="okrPersonNhu" hidden>
+        <div class="okr-empty">
+          <div class="okr-empty-head"><h3>Lê Thị Quỳnh Như <span class="pp-code"></span></h3><span class="pp-status pp-wait">Từ S1.2027</span></div>
+          <p class="e-role">Toán · giáo viên cơ hữu</p>
+          <p class="e-foot">Kỳ S2.2026 chưa có OKR cá nhân. Từ S1.2027 cô Như làm OKR cá nhân cùng cả 5 giáo viên cơ hữu, phân rã từ OKR của tổ — khung chuẩn bị nằm ở phần S1.2027.</p>
+        </div>
+        </div>
+        </div>
 
-        <div id="okrPaneCaTo" role="tabpanel" aria-labelledby="okrTabCaTo" hidden>
+        <div id="okrCaNhanS12027" hidden>
+        <p class="okr-staff-note"><b>Chuẩn bị S1.2027: cả 5 giáo viên cơ hữu đều làm OKR cá nhân</b>, phân rã từ OKR của tổ phần Năm, mỗi KR cá nhân ghi rõ KR tổ tương ứng. Chưa chốt mục tiêu năm của tổ cho chu kỳ tới nên chưa ghi trước mục tiêu hay số liệu. Chọn một giáo viên để xem.</p>
+        <div class="subtabs" role="group" aria-label="Chọn giáo viên cơ hữu">
+          <button type="button" aria-pressed="true" data-person-group="s1-2027" data-okr-person="okr27Quan">Quan</button>
+          <button type="button" aria-pressed="false" data-person-group="s1-2027" data-okr-person="okr27Phuoc">Phước</button>
+          <button type="button" aria-pressed="false" data-person-group="s1-2027" data-okr-person="okr27Dang">Đăng</button>
+          <button type="button" aria-pressed="false" data-person-group="s1-2027" data-okr-person="okr27Huy">Huy</button>
+          <button type="button" aria-pressed="false" data-person-group="s1-2027" data-okr-person="okr27Nhu">Như</button>
+        </div>
+        <div id="okr27Quan">
+        <div class="okr-empty">
+          <div class="okr-empty-head"><h3>Lê Hữu Kỳ Quan <span class="pp-code">QuanLHK</span></h3><span class="pp-status pp-wait">Chờ phân rã từ OKR tổ</span></div>
+          <p class="e-role">Tin học · Tổ trưởng chuyên môn · OKR cá nhân S1.2027 (01/01/2027–30/06/2027)</p>
+          <div class="kr-blank">
+            <div class="kb-obj"><span class="o-label">Mục tiêu:</span> chờ phân rã từ mục tiêu năm của tổ</div>
+            <div class="kb-row kb-head" aria-hidden="true"><span>KR</span><span>Kết quả then chốt</span><span>Mục tiêu</span><span>Hiện tại</span><span>Hoàn thành</span></div>
+            <div class="kb-row"><span class="kb-tag">KR1</span><span>Chờ phân rã · KR tổ tương ứng: —</span><span class="kb-num">—</span><span class="kb-num">—</span><span class="kb-num">—</span></div>
+            <div class="kb-row"><span class="kb-tag">KR2</span><span>Chờ phân rã · KR tổ tương ứng: —</span><span class="kb-num">—</span><span class="kb-num">—</span><span class="kb-num">—</span></div>
+          </div>
+          <p class="e-foot">Khi OKR năm của tổ được chốt, khung này điền mục tiêu cá nhân, từng KR kèm KR tổ tương ứng và mức mục tiêu của kỳ; số KR theo đúng bản phân rã.</p>
+        </div>
+        </div>
+        <div id="okr27Phuoc" hidden>
+        <div class="okr-empty">
+          <div class="okr-empty-head"><h3>Tiêu Hoàng Phước <span class="pp-code">PhuocTH</span></h3><span class="pp-status pp-wait">Chờ phân rã từ OKR tổ</span></div>
+          <p class="e-role">Sinh học · GVCN 11A · OKR cá nhân S1.2027 (01/01/2027–30/06/2027)</p>
+          <div class="kr-blank">
+            <div class="kb-obj"><span class="o-label">Mục tiêu:</span> chờ phân rã từ mục tiêu năm của tổ</div>
+            <div class="kb-row kb-head" aria-hidden="true"><span>KR</span><span>Kết quả then chốt</span><span>Mục tiêu</span><span>Hiện tại</span><span>Hoàn thành</span></div>
+            <div class="kb-row"><span class="kb-tag">KR1</span><span>Chờ phân rã · KR tổ tương ứng: —</span><span class="kb-num">—</span><span class="kb-num">—</span><span class="kb-num">—</span></div>
+            <div class="kb-row"><span class="kb-tag">KR2</span><span>Chờ phân rã · KR tổ tương ứng: —</span><span class="kb-num">—</span><span class="kb-num">—</span><span class="kb-num">—</span></div>
+          </div>
+          <p class="e-foot">Khi OKR năm của tổ được chốt, khung này điền mục tiêu cá nhân, từng KR kèm KR tổ tương ứng và mức mục tiêu của kỳ; số KR theo đúng bản phân rã.</p>
+        </div>
+        </div>
+        <div id="okr27Dang" hidden>
+        <div class="okr-empty">
+          <div class="okr-empty-head"><h3>Phạm Hải Đăng <span class="pp-code">DangPH</span></h3><span class="pp-status pp-wait">Chờ phân rã từ OKR tổ</span></div>
+          <p class="e-role">Toán · GVCN 10A · OKR cá nhân S1.2027 (01/01/2027–30/06/2027)</p>
+          <div class="kr-blank">
+            <div class="kb-obj"><span class="o-label">Mục tiêu:</span> chờ phân rã từ mục tiêu năm của tổ</div>
+            <div class="kb-row kb-head" aria-hidden="true"><span>KR</span><span>Kết quả then chốt</span><span>Mục tiêu</span><span>Hiện tại</span><span>Hoàn thành</span></div>
+            <div class="kb-row"><span class="kb-tag">KR1</span><span>Chờ phân rã · KR tổ tương ứng: —</span><span class="kb-num">—</span><span class="kb-num">—</span><span class="kb-num">—</span></div>
+            <div class="kb-row"><span class="kb-tag">KR2</span><span>Chờ phân rã · KR tổ tương ứng: —</span><span class="kb-num">—</span><span class="kb-num">—</span><span class="kb-num">—</span></div>
+          </div>
+          <p class="e-foot">Khi OKR năm của tổ được chốt, khung này điền mục tiêu cá nhân, từng KR kèm KR tổ tương ứng và mức mục tiêu của kỳ; số KR theo đúng bản phân rã.</p>
+        </div>
+        </div>
+        <div id="okr27Huy" hidden>
+        <div class="okr-empty">
+          <div class="okr-empty-head"><h3>Lê Hồ Nhật Huy <span class="pp-code"></span></h3><span class="pp-status pp-wait">Chờ phân rã từ OKR tổ</span></div>
+          <p class="e-role">Vật lí · kỳ đầu tiên làm OKR cá nhân · OKR cá nhân S1.2027 (01/01/2027–30/06/2027)</p>
+          <div class="kr-blank">
+            <div class="kb-obj"><span class="o-label">Mục tiêu:</span> chờ phân rã từ mục tiêu năm của tổ</div>
+            <div class="kb-row kb-head" aria-hidden="true"><span>KR</span><span>Kết quả then chốt</span><span>Mục tiêu</span><span>Hiện tại</span><span>Hoàn thành</span></div>
+            <div class="kb-row"><span class="kb-tag">KR1</span><span>Chờ phân rã · KR tổ tương ứng: —</span><span class="kb-num">—</span><span class="kb-num">—</span><span class="kb-num">—</span></div>
+            <div class="kb-row"><span class="kb-tag">KR2</span><span>Chờ phân rã · KR tổ tương ứng: —</span><span class="kb-num">—</span><span class="kb-num">—</span><span class="kb-num">—</span></div>
+          </div>
+          <p class="e-foot">Khi OKR năm của tổ được chốt, khung này điền mục tiêu cá nhân, từng KR kèm KR tổ tương ứng và mức mục tiêu của kỳ; số KR theo đúng bản phân rã.</p>
+        </div>
+        </div>
+        <div id="okr27Nhu" hidden>
+        <div class="okr-empty">
+          <div class="okr-empty-head"><h3>Lê Thị Quỳnh Như <span class="pp-code"></span></h3><span class="pp-status pp-wait">Chờ phân rã từ OKR tổ</span></div>
+          <p class="e-role">Toán · kỳ đầu tiên làm OKR cá nhân · OKR cá nhân S1.2027 (01/01/2027–30/06/2027)</p>
+          <div class="kr-blank">
+            <div class="kb-obj"><span class="o-label">Mục tiêu:</span> chờ phân rã từ mục tiêu năm của tổ</div>
+            <div class="kb-row kb-head" aria-hidden="true"><span>KR</span><span>Kết quả then chốt</span><span>Mục tiêu</span><span>Hiện tại</span><span>Hoàn thành</span></div>
+            <div class="kb-row"><span class="kb-tag">KR1</span><span>Chờ phân rã · KR tổ tương ứng: —</span><span class="kb-num">—</span><span class="kb-num">—</span><span class="kb-num">—</span></div>
+            <div class="kb-row"><span class="kb-tag">KR2</span><span>Chờ phân rã · KR tổ tương ứng: —</span><span class="kb-num">—</span><span class="kb-num">—</span><span class="kb-num">—</span></div>
+          </div>
+          <p class="e-foot">Khi OKR năm của tổ được chốt, khung này điền mục tiêu cá nhân, từng KR kèm KR tổ tương ứng và mức mục tiêu của kỳ; số KR theo đúng bản phân rã.</p>
+        </div>
+        </div>
+        </div>
+
+        <div id="okrCaNhanNam" hidden>
+        <p class="okr-staff-note"><b>OKR Năm 2026 của từng giáo viên cơ hữu</b>, tách riêng với số của kỳ S1 và S2. Chọn một giáo viên để xem.</p>
+        <div class="subtabs" role="group" aria-label="Chọn giáo viên cơ hữu">
+          <button type="button" aria-pressed="true" data-person-group="nam-2026" data-okr-person="okrNamQuan">Quan</button>
+          <button type="button" aria-pressed="false" data-person-group="nam-2026" data-okr-person="okrNamPhuoc">Phước</button>
+          <button type="button" aria-pressed="false" data-person-group="nam-2026" data-okr-person="okrNamDang">Đăng</button>
+          <button type="button" aria-pressed="false" data-person-group="nam-2026" data-okr-person="okrNamHuy">Huy</button>
+          <button type="button" aria-pressed="false" data-person-group="nam-2026" data-okr-person="okrNamNhu">Như</button>
+        </div>
+        <div id="okrNamQuan">
+        <div class="okr-empty">
+          <div class="okr-empty-head"><h3>Lê Hữu Kỳ Quan <span class="pp-code">QuanLHK</span></h3><span class="pp-status pp-wait">Chờ số liệu Năm 2026</span></div>
+          <p class="e-role">Tin học · Tổ trưởng chuyên môn · OKR cá nhân Năm 2026</p>
+          <div class="kr-blank">
+            <div class="kb-obj"><span class="o-label">Mục tiêu:</span> chờ nội dung trên FOKR</div>
+            <div class="kb-row kb-head" aria-hidden="true"><span>KR</span><span>Kết quả then chốt</span><span>Mục tiêu</span><span>Hiện tại</span><span>Hoàn thành</span></div>
+            <div class="kb-row"><span class="kb-tag">KR1</span><span>Chờ số liệu</span><span class="kb-num">—</span><span class="kb-num">—</span><span class="kb-num">—</span></div>
+            <div class="kb-row"><span class="kb-tag">KR2</span><span>Chờ số liệu</span><span class="kb-num">—</span><span class="kb-num">—</span><span class="kb-num">—</span></div>
+          </div>
+          <p class="e-foot">Chưa có số liệu năm nên chưa điền mục tiêu, KR hay phần trăm, và không lấy số của kỳ S2.2026 thay cho số năm.</p>
+        </div>
+        </div>
+        <div id="okrNamPhuoc" hidden>
+        <div class="okr-empty">
+          <div class="okr-empty-head"><h3>Tiêu Hoàng Phước <span class="pp-code">PhuocTH</span></h3><span class="pp-status pp-wait">Chờ số liệu Năm 2026</span></div>
+          <p class="e-role">Sinh học · GVCN 11A · OKR cá nhân Năm 2026</p>
+          <div class="kr-blank">
+            <div class="kb-obj"><span class="o-label">Mục tiêu:</span> chờ nội dung trên FOKR</div>
+            <div class="kb-row kb-head" aria-hidden="true"><span>KR</span><span>Kết quả then chốt</span><span>Mục tiêu</span><span>Hiện tại</span><span>Hoàn thành</span></div>
+            <div class="kb-row"><span class="kb-tag">KR1</span><span>Chờ số liệu</span><span class="kb-num">—</span><span class="kb-num">—</span><span class="kb-num">—</span></div>
+            <div class="kb-row"><span class="kb-tag">KR2</span><span>Chờ số liệu</span><span class="kb-num">—</span><span class="kb-num">—</span><span class="kb-num">—</span></div>
+          </div>
+          <p class="e-foot">Chưa có số liệu năm nên chưa điền mục tiêu, KR hay phần trăm, và không lấy số của kỳ S2.2026 thay cho số năm.</p>
+        </div>
+        </div>
+        <div id="okrNamDang" hidden>
+        <div class="okr-empty">
+          <div class="okr-empty-head"><h3>Phạm Hải Đăng <span class="pp-code">DangPH</span></h3><span class="pp-status pp-wait">Chờ số liệu Năm 2026</span></div>
+          <p class="e-role">Toán · GVCN 10A · OKR cá nhân Năm 2026</p>
+          <div class="kr-blank">
+            <div class="kb-obj"><span class="o-label">Mục tiêu:</span> chờ nội dung trên FOKR</div>
+            <div class="kb-row kb-head" aria-hidden="true"><span>KR</span><span>Kết quả then chốt</span><span>Mục tiêu</span><span>Hiện tại</span><span>Hoàn thành</span></div>
+            <div class="kb-row"><span class="kb-tag">KR1</span><span>Chờ số liệu</span><span class="kb-num">—</span><span class="kb-num">—</span><span class="kb-num">—</span></div>
+            <div class="kb-row"><span class="kb-tag">KR2</span><span>Chờ số liệu</span><span class="kb-num">—</span><span class="kb-num">—</span><span class="kb-num">—</span></div>
+          </div>
+          <p class="e-foot">Chưa có số liệu năm nên chưa điền mục tiêu, KR hay phần trăm, và không lấy số của kỳ S2.2026 thay cho số năm.</p>
+        </div>
+        </div>
+        <div id="okrNamHuy" hidden>
+        <div class="okr-empty">
+          <div class="okr-empty-head"><h3>Lê Hồ Nhật Huy <span class="pp-code"></span></h3><span class="pp-status pp-wait">Từ S1.2027</span></div>
+          <p class="e-role">Vật lí · giáo viên cơ hữu</p>
+          <p class="e-foot">Chưa có OKR cá nhân Năm 2026 — bắt đầu từ S1.2027 theo mô hình phân rã từ OKR của tổ.</p>
+        </div>
+        </div>
+        <div id="okrNamNhu" hidden>
+        <div class="okr-empty">
+          <div class="okr-empty-head"><h3>Lê Thị Quỳnh Như <span class="pp-code"></span></h3><span class="pp-status pp-wait">Từ S1.2027</span></div>
+          <p class="e-role">Toán · giáo viên cơ hữu</p>
+          <p class="e-foot">Chưa có OKR cá nhân Năm 2026 — bắt đầu từ S1.2027 theo mô hình phân rã từ OKR của tổ.</p>
+        </div>
+        </div>
+        </div>
+        </div>
+
+        <div class="gate-detail" id="okrPaneCaTo" role="tabpanel" aria-labelledby="okrTabCaTo" hidden>
+        <div class="okr-periods" role="tablist" aria-label="Chọn kỳ OKR">
+          <button type="button" role="tab" aria-selected="false" data-period-group="cua-to" data-period-target="okrToS1">S1.2026 <span class="p-range">01/01–30/06/2026</span></button>
+          <button type="button" role="tab" aria-selected="true" data-period-group="cua-to" data-period-target="okrToS2">S2.2026 <span class="p-range">01/07/2026–31/12/2026</span></button>
+          <button type="button" role="tab" aria-selected="false" data-period-group="cua-to" data-period-target="okrToS12027">S1.2027 <span class="p-range">01/01/2027–30/06/2027 · sắp tới</span></button>
+          <button type="button" role="tab" aria-selected="false" data-period-group="cua-to" data-period-target="okrToNam">Năm 2026</button>
+        </div>
+
+        <div id="okrToS1" hidden>
+        <div class="okr-empty">
+          <div class="okr-empty-head">
+            <h3>S1.2026 của tổ — khung lưu trữ</h3>
+            <span class="pp-status pp-wait">Chờ số liệu kỳ</span>
+          </div>
+          <p class="e-role">Kỳ 6 tháng đầu năm 2026 (01/01/2026–30/06/2026) của cả Tổ chuyên môn. Không gian chưa có bản số liệu riêng của kỳ này nên để khung lưu trữ, không điền số suy đoán.</p>
+          <div class="kr-blank" aria-label="Khung mục tiêu và KR S1.2026 của tổ chờ số liệu">
+            <div class="kb-obj"><span class="o-label">Mục tiêu:</span> chờ nội dung FOKR S1.2026 của tổ</div>
+            <div class="kb-row kb-head" aria-hidden="true"><span>KR</span><span>Kết quả then chốt</span><span>Mục tiêu</span><span>Hiện tại</span><span>Hoàn thành</span></div>
+            <div class="kb-row"><span class="kb-tag">KR1</span><span>Chờ số liệu</span><span class="kb-num">—</span><span class="kb-num">—</span><span class="kb-num">—</span></div>
+            <div class="kb-row"><span class="kb-tag">KR2</span><span>Chờ số liệu</span><span class="kb-num">—</span><span class="kb-num">—</span><span class="kb-num">—</span></div>
+          </div>
+          <p class="e-foot">Thành tích nửa đầu năm 2026 hiện đã được tính trong <b>báo cáo Năm 2026 của tổ</b> (6 trong 10 mốc cuộc thi) ở phần Năm 2026 bên cạnh — số đó là số năm, không ghi lại thành số của kỳ S1.</p>
+        </div>
+        </div>
+
+        <div id="okrToS2">
         <div class="okr-team" aria-labelledby="okrTeamTitle">
           <div class="okr-team-head">
             <h3 id="okrTeamTitle">OKR cả Tổ KHTN — Tổ chuyên môn</h3>
@@ -1860,7 +2423,7 @@
             <span class="okr-excellent">Trải nghiệm: Amazing · 200%</span>
           </div>
           <p class="okr-objective"><span class="o-label">Mục tiêu 1:</span> Phát triển chuyên môn giáo viên</p>
-          <p class="okr-scope">OKR của <b>cả Tổ chuyên môn</b>, tách riêng với OKR cá nhân của thầy Quan. Lần báo cáo này <b>KR2 đạt 6/5 = 120%</b> và <b>KR3 đạt 7/5 = 140%</b>; <b>KR1 chưa điền số</b>, chờ điểm feedback GPA cả tổ cuối kỳ.</p>
+          <p class="okr-scope">OKR của <b>cả Tổ chuyên môn</b>, kỳ <b>S2.2026 (01/07/2026–31/12/2026)</b>, tách riêng với OKR cá nhân của từng giáo viên cơ hữu. Lần báo cáo này <b>KR2 đạt 6/5 = 120%</b> và <b>KR3 đạt 7/5 = 140%</b>; <b>KR1 chưa điền số</b>, chờ điểm feedback GPA cả tổ cuối kỳ.</p>
 
           <div class="fokr2 team-fokr" aria-label="Mô phỏng bảng FOKR của OKR tổ chuyên môn">
             <div class="fokr2-top">
@@ -2190,7 +2753,30 @@
               </div>
             </div>
           </div>
+          </div>
+        </div>
 
+        <div id="okrToS12027" hidden>
+        <div class="okr-empty">
+          <div class="okr-empty-head"><h3>OKR của tổ — S1.2027 <span class="pp-code"></span></h3><span class="pp-status pp-wait">Chờ chốt mục tiêu năm và phân rã</span></div>
+          <p class="e-role">Cả Tổ chuyên môn · 01/01/2027–30/06/2027 · sắp tới</p>
+          <div class="kr-blank">
+            <div class="kb-obj"><span class="o-label">Mục tiêu:</span> chờ chốt mục tiêu năm của tổ cho chu kỳ tới</div>
+            <div class="kb-row kb-head" aria-hidden="true"><span>KR</span><span>Kết quả then chốt</span><span>Mục tiêu</span><span>Hiện tại</span><span>Hoàn thành</span></div>
+            <div class="kb-row"><span class="kb-tag">KR1</span><span>Chờ phân rã xuống 5 GV cơ hữu</span><span class="kb-num">—</span><span class="kb-num">—</span><span class="kb-num">—</span></div>
+            <div class="kb-row"><span class="kb-tag">KR2</span><span>Chờ phân rã xuống 5 GV cơ hữu</span><span class="kb-num">—</span><span class="kb-num">—</span><span class="kb-num">—</span></div>
+          </div>
+          <p class="e-foot">OKR năm của tổ chốt trước, rồi phân rã thành OKR cá nhân S1.2027 của Quan, Phước, Đăng, Huy và Như — mỗi KR cá nhân gắn KR tổ tương ứng. Chưa có mục tiêu hay số liệu nên khung để trống.</p>
+        </div>
+        </div>
+
+        <div id="okrToNam" hidden>
+        <div class="okr-team" aria-labelledby="okrTeamYearHead">
+          <div class="okr-team-head">
+            <h3 id="okrTeamYearHead">OKR của tổ — Năm 2026</h3>
+            <span class="okr-excellent">Amazing · 225% · Báo cáo hoàn thành</span>
+          </div>
+          <p class="okr-owner-note"><b>Đây là gốc phân rã xuống cá nhân.</b> OKR đi từ tổ — năm: mục tiêu và KR năm của tổ chốt trước, rồi phân rã thành OKR cá nhân của từng giáo viên cơ hữu, mỗi KR cá nhân gắn với KR tổ tương ứng và báo cáo cùng mốc kỳ S1/S2. Từ <b>S1.2027</b> cả 5 giáo viên cơ hữu (Quan, Phước, Đăng, Huy, Như) làm theo mô hình này; số Năm 2026 dưới đây giữ nguyên như đã báo cáo.</p>
           <div class="okr-obj2" aria-labelledby="teamYearTitle">
             <p class="okr-objective"><span class="o-label">Báo cáo năm cả tổ:</span> <span id="teamYearTitle">Tổ chức các hoạt động học tập và trải nghiệm cho học sinh</span></p>
             <p class="okr-scope">Mục tiêu năm của <b>cả Tổ chuyên môn</b> (Y26.1, đã chấp thuận), hạn <b>31/01/2027</b>, phụ trách <b>Lê Hữu Kỳ Quan (QuanLHK) +2</b>. Tính <b>trọn năm dương lịch 2026</b> — gồm cả học kỳ 2 năm học 2025–2026 và nửa cuối năm 2026: <b>KR1 đạt 10/4 cuộc thi làm mốc = 250%</b> (số giải diễn giải dưới từng mốc, không tính mỗi giải một lượt), <b>KR2 đạt 4/2 = 200%</b>, tiến độ ước tính <b>225%</b>, trạng thái <b>Amazing</b>, <b>BÁO CÁO HOÀN THÀNH</b>. Kế hoạch <b>Mobile App Club đã cancel, không tính</b>.</p>
@@ -2395,9 +2981,10 @@
           </div>
         </div>
         </div>
+        </div>
 
-        <div id="okrPaneFile" role="tabpanel" aria-labelledby="okrTabFile" hidden>
-        <h3 class="okr-ref-head">File tham chiếu</h3>
+        <div class="gate-detail" id="okrPaneFile" role="tabpanel" aria-labelledby="okrTabFile" hidden>
+        <h3 class="okr-ref-head">Tài liệu tham chiếu</h3>
         <div class="okr-bar">
           <a class="btn btn-drive" href="https://drive.google.com/drive/folders/1qZsjk6wpmKg3FZFQZFxLLJ0LM9jkxHv4" target="_blank" rel="noopener">Mở thư mục Drive “OKR tham chiếu”</a>
           <span class="okr-total"><b>13</b> file · 4 nhóm</span>
@@ -2468,6 +3055,37 @@
           <p class="n-meta">Hoạt động giáo dục đặc thù SMART tại FSC Hậu Giang năm học 2026–2027: tổng quan triển khai, 5 văn bản căn cứ, khảo sát HK1, quy định đánh giá – ghi nhận FSP và học liệu – thiết bị.</p>
         </div>
 
+        <div class="orbit-stage pnav-stage" data-planet-nav role="tablist" aria-label="Hệ hành tinh SMART — bấm một hành tinh để xem mục đó">
+          <svg class="pnav-orbits" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><ellipse cx="50" cy="50" rx="36" ry="35"/><ellipse class="pnav-orbit-in" cx="50" cy="50" rx="18" ry="30"/></svg>
+          <div class="of-sun" aria-hidden="true"><span>SMART</span></div>
+          <p class="orbit-now" data-planet-now></p>
+          <button type="button" class="pnav-planet" role="tab" aria-selected="true" aria-controls="smPaneTong" data-planet-tab="smTabTong" data-planet-name="Tổng quan" style="--x:50%;--y:20%;--s:62px;--c:#0066B3;--cl:#7db8e3;--cd:#003a66;--d:0s">
+            <span class="pnav-ball" aria-hidden="true"></span>
+            <span class="pnav-name">Tổng quan</span>
+            <span class="pnav-sub">5 hoạt động</span>
+          </button>
+          <button type="button" class="pnav-planet has-ring" role="tab" aria-selected="false" aria-controls="smPaneVanBan" data-planet-tab="smTabVanBan" data-planet-name="Văn bản" style="--x:18%;--y:38%;--s:64px;--c:#F26522;--cl:#ffb37e;--cd:#9c3a08;--d:-1.4s">
+            <span class="pnav-ball" aria-hidden="true"></span>
+            <span class="pnav-name">Văn bản</span>
+            <span class="pnav-sub">5 quyết định · đọc ngay</span>
+          </button>
+          <button type="button" class="pnav-planet" role="tab" aria-selected="false" aria-controls="smPaneKhaoSat" data-planet-tab="smTabKhaoSat" data-planet-name="Khảo sát HK1" style="--x:82%;--y:38%;--s:60px;--c:#16A34A;--cl:#6fce97;--cd:#0b5c2a;--d:-2.8s">
+            <span class="pnav-ball" aria-hidden="true"></span>
+            <span class="pnav-name">Khảo sát HK1</span>
+            <span class="pnav-sub">phiếu FHD · bản v5</span>
+          </button>
+          <button type="button" class="pnav-planet" role="tab" aria-selected="false" aria-controls="smPaneDanhGia" data-planet-tab="smTabDanhGia" data-planet-name="Đánh giá &amp; FSP" style="--x:24.5%;--y:73%;--s:62px;--c:#2f83c4;--cl:#a8d2f0;--cd:#0a4a7d;--d:-0.7s">
+            <span class="pnav-ball" aria-hidden="true"></span>
+            <span class="pnav-name">Đánh giá &amp; FSP</span>
+            <span class="pnav-sub">QĐ 1251 · phương án C</span>
+          </button>
+          <button type="button" class="pnav-planet has-ring" role="tab" aria-selected="false" aria-controls="smPaneHocLieu" data-planet-tab="smTabHocLieu" data-planet-name="Học liệu &amp; thiết bị" style="--x:75.5%;--y:73%;--s:60px;--c:#2ea36b;--cl:#93dcb4;--cd:#0f6b3e;--d:-3.6s">
+            <span class="pnav-ball" aria-hidden="true"></span>
+            <span class="pnav-name">Học liệu &amp; thiết bị</span>
+            <span class="pnav-sub">QĐ 574 · 981</span>
+          </button>
+        </div>
+
         <div class="sm-tabs" role="tablist" aria-label="Các mục SMART">
           <button type="button" role="tab" id="smTabTong" aria-controls="smPaneTong" aria-selected="true" data-sm-tab="smPaneTong">Tổng quan</button>
           <button type="button" role="tab" id="smTabVanBan" aria-controls="smPaneVanBan" aria-selected="false" data-sm-tab="smPaneVanBan">Văn bản · 5 quyết định</button>
@@ -2476,8 +3094,11 @@
           <button type="button" role="tab" id="smTabHocLieu" aria-controls="smPaneHocLieu" aria-selected="false" data-sm-tab="smPaneHocLieu">Học liệu &amp; thiết bị</button>
         </div>
 
+        <p class="gate-hint only-locked">Hành tinh xem thoải mái — <b>bấm một hành tinh rồi nhập pass</b> để mở nội dung chi tiết. Chưa có pass? Liên hệ QuanLHK.</p>
+        <div class="gate-slot" data-gate-slot="smart"></div>
+
         <!-- ===== 1. TỔNG QUAN ===== -->
-        <div id="smPaneTong" role="tabpanel" aria-labelledby="smTabTong">
+        <div class="gate-detail" id="smPaneTong" role="tabpanel" aria-labelledby="smTabTong">
           <div class="sm-frame" aria-label="Khung tổng SMART theo QĐ 418">
             <div><span>Tiểu học</span><b>L1–2: 105 · L3: 70 · L4–5: 35</b><small>giờ/năm</small></div>
             <div><span>THCS</span><b>L6–7: 70 · L8: 53 · L9: –</b><small>giờ/năm</small></div>
@@ -2550,7 +3171,7 @@
         </div>
 
         <!-- ===== 2. VĂN BẢN ===== -->
-        <div id="smPaneVanBan" role="tabpanel" aria-labelledby="smTabVanBan" hidden>
+        <div class="gate-detail" id="smPaneVanBan" role="tabpanel" aria-labelledby="smTabVanBan" hidden>
           <p class="sm-lead">Năm quyết định làm căn cứ cho SMART 2026–2027, theo thứ tự ban hành — từ khung kế hoạch giáo dục đến đánh giá, chấm điểm. Bản PDF gốc đã gom trong thư mục Drive được chia sẻ <b>Các quyết định &gt; FEHO Smart</b>: bấm một số quyết định để đọc nguyên văn ngay tại đây, tóm tắt tra cứu nhanh ở ngay bên dưới khung đọc.</p>
           <div class="sm-reader" id="smReader">
             <div class="sm-reader-head">
@@ -2649,7 +3270,7 @@
         </div>
 
         <!-- ===== 3. KHẢO SÁT HK1 ===== -->
-        <div id="smPaneKhaoSat" role="tabpanel" aria-labelledby="smTabKhaoSat" hidden>
+        <div class="gate-detail" id="smPaneKhaoSat" role="tabpanel" aria-labelledby="smTabKhaoSat" hidden>
           <div class="sm-survey-head">
             <div>
               <h3>Phiếu khảo sát triển khai hoạt động giáo dục đặc thù FSC — lớp FHD, mảng SMART</h3>
@@ -2719,7 +3340,7 @@
         </div>
 
         <!-- ===== 4. ĐÁNH GIÁ & FSP ===== -->
-        <div id="smPaneDanhGia" role="tabpanel" aria-labelledby="smTabDanhGia" hidden>
+        <div class="gate-detail" id="smPaneDanhGia" role="tabpanel" aria-labelledby="smTabDanhGia" hidden>
           <p class="sm-lead">Theo QĐ 1251/QĐ-ĐHFPT (30/9/2026), SMART thuộc <b>Mục III</b> của Phụ lục 01. Không quy định đỗ/trượt hay qua/không qua môn.</p>
           <div class="sm-grid sm-grid-2">
             <article class="sm-card sm-green">
@@ -2833,7 +3454,7 @@
         </div>
 
         <!-- ===== 5. HỌC LIỆU & THIẾT BỊ ===== -->
-        <div id="smPaneHocLieu" role="tabpanel" aria-labelledby="smTabHocLieu" hidden>
+        <div class="gate-detail" id="smPaneHocLieu" role="tabpanel" aria-labelledby="smTabHocLieu" hidden>
           <div class="sm-flm">
             <h3>Syllabus trên FLM là căn cứ chính thức</h3>
             <p>Theo QĐ 981: học liệu chính thức ở <b>flm.fpt.edu.vn</b>, đường dẫn <b>View Material</b> là đường dẫn duy nhất tới thư mục học liệu. Bản quyền nội bộ FSC — không tự sửa nội dung gốc. Muốn điều chỉnh phương án triển khai phải email PTCT-PT (cc BGH + Quản lý đào tạo) và <b>chỉ triển khai sau khi được xác nhận</b>, giữ nguyên mục tiêu, chuẩn đầu ra và nguyên tắc đánh giá.</p>
@@ -2867,7 +3488,7 @@
       <p class="credit"><span class="c1">Designed by</span> <span class="c2">QuanLHK</span> <span class="c3">with AI</span></p>
     </div>
 
-    <button class="fab" id="fabSave" type="button" hidden>Lưu tiến độ</button>
+    <button class="fab gate-detail" id="fabSave" type="button" hidden>Lưu tiến độ</button>
 
     <!-- Reset confirm -->
     <div class="overlay" id="resetOverlay" role="dialog" aria-modal="true" aria-labelledby="resetTitle">
@@ -3312,6 +3933,39 @@
         }
       }
 
+
+      /* Subtab bấm-mới-hiện: mỗi lần chỉ hiện một khối (một kế hoạch / một người),
+         nhớ lựa chọn qua các lần vẽ lại khi tick việc hay đổi bộ lọc. */
+      var subtabState = {};
+      function applySubtabs(host, selector, key, headingSel) {
+        var blocks = Array.prototype.slice.call(host.querySelectorAll(":scope > " + selector));
+        if (blocks.length < 2) return;
+        var labels = blocks.map(function (b) {
+          var h = b.querySelector(headingSel);
+          return h ? h.textContent.trim() : "Mục";
+        });
+        var current = labels.indexOf(subtabState[key]);
+        if (current === -1) current = 0;
+        var bar = el("div", "subtabs");
+        bar.setAttribute("role", "group");
+        bar.setAttribute("aria-label", "Chọn nội dung hiển thị");
+        blocks.forEach(function (block, i) {
+          var btn = el("button", null, labels[i]);
+          btn.type = "button";
+          btn.setAttribute("aria-pressed", i === current ? "true" : "false");
+          block.hidden = i !== current;
+          btn.addEventListener("click", function () {
+            subtabState[key] = labels[i];
+            blocks.forEach(function (b2, j) { b2.hidden = j !== i; });
+            Array.prototype.forEach.call(bar.children, function (b2, j) {
+              b2.setAttribute("aria-pressed", j === i ? "true" : "false");
+            });
+          });
+          bar.appendChild(btn);
+        });
+        host.insertBefore(bar, host.firstChild);
+      }
+
       function renderPlanView() {
         var host = document.getElementById("view-plan");
         host.innerHTML = "";
@@ -3324,6 +3978,7 @@
         if (!anyVisible) {
           host.appendChild(el("div", "no-match", "Không có việc nào khớp bộ lọc / từ khoá hiện tại."));
         }
+        applySubtabs(host, ".plan-block", "thi-plan", "h2");
       }
 
       function splitOwners(owner) {
@@ -3436,6 +4091,7 @@
         if (!anyVisible) {
           host.appendChild(el("div", "no-match", "Không có việc nào khớp bộ lọc / từ khoá hiện tại."));
         }
+        applySubtabs(host, ".person", "thi-person", "h3");
       }
 
       /* ================= CÁC CUỘC THI: HỆ HÀNH TINH =================
@@ -3473,7 +4129,8 @@
       function updateThiChips() {
         thiChipBtns.forEach(function (c) {
           var s = planStats(c.plan);
-          c.label.textContent = c.plan.short + " · " + s.done + "/" + s.total + " · " + s.pct + "%";
+          c.label.textContent = (window.isGateUnlocked && window.isGateUnlocked())
+            ? c.plan.short + " · " + s.done + "/" + s.total + " · " + s.pct + "%" : c.plan.short;
           c.btn.setAttribute("aria-pressed", c.plan.id === selectedPlanId ? "true" : "false");
         });
       }
@@ -3505,7 +4162,9 @@
       }
 
       function selectPlan(id) {
-        if (!PLANS.some(function (p) { return p.id === id; })) return;
+        var plan = PLANS.filter(function (p) { return p.id === id; })[0];
+        if (!plan) return;
+        if (!requireUnlock("thi", plan.short, function () { selectPlan(id); })) return;
         selectedPlanId = id;
         renderPlanDetail();
         if (window.thiOrbitSetSelected) window.thiOrbitSetSelected(id);
@@ -3676,11 +4335,14 @@
          Trang chủ gồm tổng quan + bản đồ hành tinh + thẻ các mục; mỗi mục mở thành trang xem riêng sau cổng mật khẩu. */
       var VIEWS = { home: "view-home", thi: "node-cac-cuoc-thi", hoso: "node-ho-so-giao-vien", okr: "node-okr-tham-chieu", smart: "node-smart" };
       var currentView = "home";
-      /* ================= CỔNG MẬT KHẨU (không gian kín) =================
-         Mặc định chỉ hiện tổng quan trang chủ + bản đồ hành tinh. Nội dung chi
-         tiết / cá nhân hóa của cả 4 mục (checklist cuộc thi, hồ sơ từng giáo
-         viên, OKR cá nhân + cả tổ, minh chứng, nhận xét FOKR, file minh chứng)
-         chỉ mở sau khi nhập đúng mật khẩu. Mã nguồn chỉ giữ chuỗi băm SHA-256,
+      /* ================= CỔNG MẬT KHẨU (hành tinh công khai, chi tiết kín) =================
+         Mở thấy các hành tinh thì chưa cần pass: trang chủ, bản đồ 4 hành tinh
+         và hệ hành tinh của từng nhánh (nhãn + mô tả tổng quan ngắn) hiện công
+         khai. Bấm vào một hành tinh / mục con để xem nội dung chi tiết mà chưa
+         mở khóa thì ô nhập pass hiện ngay tại nhánh đó; nhập đúng mới mở đúng
+         mục vừa bấm. Nội dung chi tiết / cá nhân hóa (checklist cuộc thi, hồ sơ
+         từng giáo viên, số liệu OKR, khảo sát, khung đọc văn bản, link Drive)
+         chỉ hiện sau khi nhập đúng mật khẩu. Mã nguồn chỉ giữ chuỗi băm SHA-256,
          không có mật khẩu dạng chữ rõ. Nhập đúng thì lưu cờ đã mở khóa vào
          localStorage (chỉ cờ + dấu băm kiểm chứng) để lần sau khỏi nhập lại;
          nút "Khóa lại" xóa cờ đó. */
@@ -3747,29 +4409,62 @@
       var UNLOCK_TOKEN = sha256Hex("to-khtn-unlocked::" + PASS_HASH);
       var gateUnlocked = false;
       try { gateUnlocked = localStorage.getItem(UNLOCK_KEY) === UNLOCK_TOKEN; } catch (e) {}
-      var gatePending = "home";
+      var gatePendingAction = null;
       var gateEl = document.getElementById("passGate");
       var gateForm = document.getElementById("passForm");
       var gateInput = document.getElementById("passInput");
       var gateError = document.getElementById("passError");
       var gateTitle = document.getElementById("passGateTitle");
       var lockBtn = document.getElementById("lockBtn");
-      function syncLockBtn() { if (lockBtn) lockBtn.hidden = !gateUnlocked; }
-      function showGate(name) {
-        gatePending = name;
-        Object.keys(VIEWS).forEach(function (k) { document.getElementById(VIEWS[k]).hidden = true; });
+      function syncLockBtn() {
+        if (lockBtn) lockBtn.hidden = !gateUnlocked;
+        document.body.classList.toggle("is-locked", !gateUnlocked);
+        if (window.planetNavSyncAll) window.planetNavSyncAll();
+        updateThiChips();
+        if (window.heroOrbitRefresh) window.heroOrbitRefresh();
+      }
+      /* Ô nhập pass hiện ngay tại nhánh đang xem (dưới hệ hành tinh của nhánh đó),
+         nhớ đúng hành tinh / mục vừa bấm để nhập đúng là mở thẳng mục đó. */
+      function showInlineGate(branch, label) {
+        var slot = document.querySelector('[data-gate-slot="' + branch + '"]');
+        if (slot) slot.appendChild(gateEl);
         gateEl.hidden = false;
-        gateTitle.textContent = "Mục “" + (VIEW_NAMES[name] || name) + "” đang khóa";
+        gateTitle.textContent = label ? "“" + label + "” đang khóa" : "Nội dung chi tiết đang khóa";
         gateError.hidden = true;
         gateInput.value = "";
-        document.querySelectorAll("[data-nav]").forEach(function (b) {
-          if (b.getAttribute("data-nav") === name) b.setAttribute("aria-current", "page");
-          else b.removeAttribute("aria-current");
-        });
-        fab.hidden = true;
-        window.scrollTo(0, 0);
-        gateInput.focus();
+        var reducedQ = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (gateEl.scrollIntoView) gateEl.scrollIntoView({ behavior: reducedQ ? "auto" : "smooth", block: "center" });
+        try { gateInput.focus({ preventScroll: true }); } catch (e) { gateInput.focus(); }
       }
+      function requireUnlock(branch, label, action) {
+        if (gateUnlocked) return true;
+        gatePendingAction = action || null;
+        showInlineGate(branch, label);
+        return false;
+      }
+      window.requireUnlock = requireUnlock;
+      window.isGateUnlocked = function () { return gateUnlocked; };
+
+      /* Hành tinh OKR / SMART và chip tab dự phòng bên dưới: chưa mở khóa thì
+         chặn ở pha capture (trước mọi handler tab), hiện ô pass tại chỗ và nhớ
+         đúng nút vừa bấm; nhập đúng pass thì bấm lại nút đó nên mở đúng mục. */
+      var GATE_BRANCH_BY_SECTION = {
+        "node-cac-cuoc-thi": "thi", "node-ho-so-giao-vien": "hoso",
+        "node-okr-tham-chieu": "okr", "node-smart": "smart"
+      };
+      document.addEventListener("click", function (e) {
+        if (gateUnlocked || !e.target.closest) return;
+        var el = e.target.closest("[data-planet-tab], [data-okr-tab], [data-sm-tab]");
+        if (!el) return;
+        e.preventDefault();
+        e.stopPropagation();
+        var section = el.closest("section.node");
+        var branch = (section && GATE_BRANCH_BY_SECTION[section.id]) || "okr";
+        var label = (el.getAttribute("data-planet-name") || el.textContent || "")
+          .replace(/&amp;/g, "&").replace(/\s+/g, " ").trim();
+        requireUnlock(branch, label, function () { el.click(); });
+      }, true);
+
       if (gateForm) gateForm.addEventListener("submit", function (e) {
         e.preventDefault();
         var entered = gateInput.value.trim();
@@ -3777,8 +4472,11 @@
           gateUnlocked = true;
           try { localStorage.setItem(UNLOCK_KEY, UNLOCK_TOKEN); } catch (err) {}
           gateInput.value = "";
+          gateEl.hidden = true;
           syncLockBtn();
-          showView(gatePending === "home" ? "home" : gatePending);
+          var action = gatePendingAction;
+          gatePendingAction = null;
+          if (action) action();
         } else {
           gateError.hidden = false;
           gateInput.select();
@@ -3786,16 +4484,25 @@
       });
       if (lockBtn) lockBtn.addEventListener("click", function () {
         gateUnlocked = false;
+        gatePendingAction = null;
         try { localStorage.removeItem(UNLOCK_KEY); } catch (e) {}
+        gateEl.hidden = true;
+        /* Chi tiết đã dựng trong phiên cũng gỡ xuống, chỉ còn hành tinh công khai */
+        selectedPlanId = null;
+        renderPlanDetail();
+        if (window.thiOrbitSetSelected) window.thiOrbitSetSelected(null);
+        if (window.resetTeacherDetail) window.resetTeacherDetail();
         syncLockBtn();
-        showView("home");
+        showView(currentView, false);
       });
       syncLockBtn();
 
       function showView(name, push) {
         if (!VIEWS[name]) name = "home";
-        if (name !== "home" && !gateUnlocked) { showGate(name); return; }
+        /* Mở trang chủ và hệ hành tinh của mọi nhánh đều không cần pass;
+           chỉ nội dung chi tiết bên trong mới khóa (xem requireUnlock). */
         gateEl.hidden = true;
+        gatePendingAction = null;
         currentView = name;
         Object.keys(VIEWS).forEach(function (k) {
           document.getElementById(VIEWS[k]).hidden = k !== name;
@@ -3879,7 +4586,7 @@
         var HERO_ITEMS = [
           { view: "thi", name: "Các cuộc thi", meta: "", color: 0x0066b3, css: "#2f83c4", size: 0.52, orbit: 2.05, speed: 0.150, ring: false },
           { view: "hoso", name: "Hồ sơ giáo viên", meta: "8 giáo viên", color: 0x16a34a, css: "#2ea36b", size: 0.54, orbit: 3.00, speed: 0.118, ring: true },
-          { view: "okr", name: "OKR tham chiếu", meta: "cá nhân + cả tổ · năm 225%", color: 0xf26522, css: "#f26522", size: 0.54, orbit: 3.95, speed: 0.095, ring: false },
+          { view: "okr", name: "OKR tham chiếu", meta: "cá nhân GV cơ hữu + của tổ · S2.2026", color: 0xf26522, css: "#f26522", size: 0.54, orbit: 3.95, speed: 0.095, ring: false },
           { view: "smart", name: "SMART", meta: "5 văn bản · khảo sát HK1", color: 0x004f87, css: "#00558f", size: 0.56, orbit: 4.90, speed: 0.078, ring: true }
         ];
         function heroGo(view) { if (window.showView) window.showView(view); }
@@ -3903,7 +4610,7 @@
         }
         function heroRefreshChips() {
           heroChipLabels.forEach(function (c) {
-            if (c.item.view === "thi" && typeof PLANS !== "undefined" && typeof planStats === "function") {
+            if (c.item.view === "thi" && window.isGateUnlocked && window.isGateUnlocked() && typeof PLANS !== "undefined" && typeof planStats === "function") {
               var total = 0, done = 0;
               PLANS.forEach(function (p) { var s = planStats(p); total += s.total; done += s.done; });
               var pct = total ? Math.round(done / total * 100) : 0;
@@ -4257,6 +4964,8 @@
 
         function selectTeacher(i) {
           if (i < 0 || i >= teachers.length) return;
+          if (window.requireUnlock &&
+              !window.requireUnlock("hoso", "Hồ sơ " + teachers[i].name, function () { selectTeacher(i); })) return;
           selected = i;
           chipBtns.forEach(function (b, j) { b.setAttribute("aria-pressed", j === i ? "true" : "false"); });
           detail.innerHTML = "";
@@ -4275,6 +4984,19 @@
             detail.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "nearest" });
           }
         }
+
+        /* Khóa lại: gỡ hồ sơ đang hiện, chỉ còn 8 hành tinh công khai */
+        window.resetTeacherDetail = function () {
+          selected = -1;
+          chipBtns.forEach(function (b) { b.setAttribute("aria-pressed", "false"); });
+          detail.innerHTML = "";
+          var ph = document.createElement("p");
+          ph.className = "teacher-empty";
+          ph.textContent = "Chưa chọn giáo viên — bấm vào một hành tinh (hoặc chọn tên bên trên) để hiện hồ sơ của thầy cô đó tại đây.";
+          detail.appendChild(ph);
+          if (nowLine) nowLine.textContent = "Bấm vào một hành tinh để xem hồ sơ bên dưới";
+          if (onSelect) onSelect(-1);
+        };
 
         /* ----- Hạ cấp: hành tinh CSS bấm được khi không dựng được WebGL ----- */
         var ofBtns = [];
@@ -5028,6 +5750,30 @@
           });
         });
 
+        /* ----- Kỳ S1 / S2 / Năm trong từng tab OKR ----- */
+        document.querySelectorAll("[data-period-target]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            var group = btn.getAttribute("data-period-group");
+            document.querySelectorAll('[data-period-group="' + group + '"]').forEach(function (b) {
+              var on = b === btn;
+              b.setAttribute("aria-selected", on ? "true" : "false");
+              document.getElementById(b.getAttribute("data-period-target")).hidden = !on;
+            });
+          });
+        });
+
+        /* ----- Chọn giáo viên cơ hữu ở OKR cá nhân S2.2026 ----- */
+        document.querySelectorAll("[data-okr-person]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            var group = btn.getAttribute("data-person-group");
+            document.querySelectorAll('[data-person-group="' + group + '"]').forEach(function (b) {
+              var on = b === btn;
+              b.setAttribute("aria-pressed", on ? "true" : "false");
+              document.getElementById(b.getAttribute("data-okr-person")).hidden = !on;
+            });
+          });
+        });
+
         function fmt(n) {
           if (!isFinite(n)) return "0";
           var r = Math.round(n * 10) / 10;
@@ -5519,6 +6265,65 @@
         wire("[data-sm-hours]", function (b) { hours = parseInt(b.getAttribute("data-sm-hours"), 10); });
         [tx, tx2, tx3, gk, ck].forEach(function (i) { i.addEventListener("input", render); });
         render();
+      })();
+    </script>
+    <script>
+      /* ===== OKR & SMART: hệ hành tinh đầu nhánh =====
+         Mỗi hành tinh là một button thật (role=tab, aria-selected) gắn với đúng
+         tab/chip dự phòng bên dưới: bấm hành tinh thì kích hoạt tab đó (chỉ hiện
+         một mục), bấm chip thì hành tinh tự đổi trạng thái chọn. Phím mũi tên
+         chuyển hành tinh; chuyển động tôn trọng prefers-reduced-motion. */
+      (function () {
+        "use strict";
+        var reduced = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+        var syncFns = [];
+        window.planetNavSyncAll = function () { syncFns.forEach(function (f) { f(); }); };
+        document.querySelectorAll("[data-planet-nav]").forEach(function (stage) {
+          var planets = Array.prototype.slice.call(stage.querySelectorAll("[data-planet-tab]"));
+          var now = stage.querySelector("[data-planet-now]");
+          if (!planets.length) return;
+          function sync() {
+            var locked = !!(window.isGateUnlocked && !window.isGateUnlocked());
+            if (locked && now) now.textContent = "Bấm một hành tinh, nhập pass để xem chi tiết";
+            planets.forEach(function (pl) {
+              var tab = document.getElementById(pl.getAttribute("data-planet-tab"));
+              var on = !!tab && tab.getAttribute("aria-selected") === "true";
+              pl.setAttribute("aria-selected", on ? "true" : "false");
+              if (on && now && !locked) {
+                now.innerHTML = "";
+                now.appendChild(document.createTextNode("Đang xem: "));
+                var b = document.createElement("b");
+                b.textContent = pl.getAttribute("data-planet-name").replace(/&amp;/g, "&");
+                now.appendChild(b);
+              }
+            });
+          }
+          planets.forEach(function (pl, i) {
+            var tab = document.getElementById(pl.getAttribute("data-planet-tab"));
+            if (!tab) return;
+            pl.addEventListener("click", function () {
+              tab.click();
+              sync();
+              var pane = document.getElementById(pl.getAttribute("aria-controls"));
+              if (pane && pane.scrollIntoView) {
+                var top = pane.getBoundingClientRect().top;
+                if (top > window.innerHeight * 0.72 || top < 60) {
+                  pane.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
+                }
+              }
+            });
+            tab.addEventListener("click", sync);
+            pl.addEventListener("keydown", function (e) {
+              var step = e.key === "ArrowRight" || e.key === "ArrowDown" ? 1
+                : e.key === "ArrowLeft" || e.key === "ArrowUp" ? -1 : 0;
+              if (!step) return;
+              e.preventDefault();
+              planets[(i + step + planets.length) % planets.length].focus();
+            });
+          });
+          syncFns.push(sync);
+          sync();
+        });
       })();
     </script>
   </body>
