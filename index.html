@@ -396,7 +396,8 @@
          nhãn luôn rõ, hành tinh đang chọn có vòng vàng. Hàng tab/chip cũ giữ
          nguyên bên dưới làm nút dự phòng, hai bên luôn đồng bộ trạng thái. */
       .pnav-stage { height: 398px; margin: 4px 0 16px; }
-      .pnav-orbits { position: absolute; inset: 0; width: 100%; height: 100%; }
+      .pnav-orbits { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events:none; }
+      .orbit-now:empty { display:none; }
       .pnav-orbits ellipse {
         fill: none; stroke: rgba(143, 193, 232, 0.40); stroke-width: 1.2;
         vector-effect: non-scaling-stroke;
@@ -1732,7 +1733,27 @@
       #smReaderSummary dd{margin:0 0 7px;font-size:13.5px;line-height:1.6}
       /* Một hệ hành tinh duy nhất cho mỗi nhánh: nhiều vòng quỹ đạo elip
          nghiêng khác nhau trên cùng một bảng, hành tinh mẹ ở tâm. */
-      .stage-unified { height:680px; cursor:grab; touch-action:pan-y; }
+      .stage-unified { height:730px; cursor:grab; touch-action:pan-y; }
+      /* Tâm + bậc 1 luôn rõ; bậc 2 bám quanh mẹ nhưng mờ, nhỏ và chưa bấm
+         được khi chưa chọn mẹ. Chọn một mẹ thì đúng vệ tinh của mẹ đó sáng
+         lên, nở ra quỹ đạo rộng và bấm được; chọn mẹ khác thì đổi theo. */
+      .stage-unified .pnav-planet[hidden] { display:none !important; }
+      .stage-unified .is-faint { opacity:.30; pointer-events:none; }
+      .stage-unified .is-faint .pnav-sub { display:none; }
+      .stage-unified .is-faint .pnav-name { font-size:10.5px; background:rgba(8,18,34,.38); box-shadow:none; }
+      .stage-unified .is-lit { opacity:1; }
+      .stage-unified .is-soft { opacity:.42; }
+      .stage-unified .is-lit .pnav-name { background:rgba(8,18,34,.88); }
+      .stage-unified .is-active-mother .pnav-ball {
+        box-shadow: inset -8px -10px 18px rgba(0,0,0,.38), 0 0 0 3px #0e1e38,
+          0 0 0 5.5px #ffd9a8, 0 0 34px rgba(255,190,110,.65), 0 12px 22px rgba(0,0,0,.38); }
+      .stage-unified .is-active-mother .pnav-name { background:rgba(255,217,168,.30); color:#ffe6c2; }
+      .pnav-orbits .moon-ring { stroke:rgba(255,217,168,.55); stroke-dasharray:3 6; }
+      .pnav-orbits .moon-ring-3 { stroke:rgba(255,255,255,.45); stroke-dasharray:2 5; }
+      .stage-unified .orbit-hint { z-index:40; background:rgba(8,18,34,.55); border:1px solid rgba(255,255,255,.14);
+        border-radius:999px; padding:4px 12px; backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px); }
+      /* Hành tinh là điều hướng chính của OKR và SMART — bỏ hàng tab trùng */
+      .okr-tabs, .sm-tabs { display:none !important; }
       .stage-unified:active { cursor:grabbing; }
       .stage-unified .pnav-planet { width:136px; }
       .stage-unified .pnav-name { background:rgba(8,18,34,.62); box-shadow:inset 0 0 0 1px rgba(255,255,255,.14); }
@@ -1743,14 +1764,14 @@
       .stage-unified .is-child .pnav-sub { font-size:10px; }
       .stage-unified .is-doc { width:102px; }
       .stage-unified .is-doc .pnav-name { font-size:10.5px; }
-      .stage-okr { height:780px; }
+      .stage-okr { height:750px; }
       .stage-tk { height:520px; }
       .stage-unified .of-sun { z-index:2; }
       .stage-unified .orbit-now { z-index:40; }
       .pnav-planet:hover, .pnav-planet:focus-visible { z-index:30 !important; }
       .pnav-planet:hover .pnav-name { background:rgba(8,18,34,.92); color:#fff; }
       @media (max-width:720px){
-        .stage-unified { height:660px; }
+        .stage-unified { height:760px; }
         .stage-okr { height:760px; }
         .stage-tk { height:520px; }
         .stage-unified .pnav-planet { width:96px; }
@@ -1761,6 +1782,65 @@
         .stage-unified .is-doc { width:76px; }
         .stage-unified .is-doc .pnav-name { font-size:9.5px; }
         .stage-unified .of-sun { width:70px; height:70px; font-size:11px; }
+      }
+      /* Trang chủ: đồ thị não (Brain graph) — tâm + bậc 1 rõ, bậc 2 mờ,
+         chọn bậc 1 thì đúng con của nhánh đó sáng lên. Chuyển động nhẹ,
+         nhãn ngắn, không hiệu ứng thừa. */
+      .hero .brain-stage { height:760px; background:
+        radial-gradient(560px 360px at 50% 50%, rgba(0,102,179,.30), transparent 65%),
+        radial-gradient(420px 260px at 88% 8%, rgba(242,101,34,.14), transparent 60%),
+        radial-gradient(420px 260px at 8% 92%, rgba(22,163,74,.14), transparent 60%),
+        linear-gradient(180deg,#0a1526 0%,#0d1c34 55%,#0a1526 100%); }
+      .brain-lines { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
+      .brain-lines line { stroke-linecap:round; }
+      .brain-lines .bl-main { stroke-width:1.6; opacity:.55; }
+      .brain-lines .bl-child { stroke-width:1.1; opacity:.16; }
+      .brain-lines .bl-child.is-lit { opacity:.75; stroke-width:1.5; }
+      .brain-lines line.is-hot { opacity:1; stroke-width:2.6; }
+      .brain-center { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); z-index:5;
+        width:104px; height:104px; border-radius:50%; display:flex; align-items:center; justify-content:center;
+        text-align:center; color:#fff; font-weight:800; font-size:17px; line-height:1.2; padding:10px;
+        background:radial-gradient(circle at 34% 28%, #ffb37e, #F26522 60%, #c24e12);
+        box-shadow:0 0 46px rgba(242,101,34,.50), inset -10px -12px 24px rgba(120,40,0,.35); }
+      .brain-node { position:absolute; z-index:6; transform:translate(-50%,0); width:150px; padding:0 2px 4px;
+        border:0; background:transparent; cursor:grab; text-align:center; font:inherit;
+        touch-action:none; -webkit-tap-highlight-color:transparent; }
+      .brain-node:active { cursor:grabbing; }
+      .brain-dot { display:block; margin:0 auto; border-radius:50%;
+        background:radial-gradient(circle at 32% 28%, rgba(255,255,255,.9), rgba(255,255,255,0) 42%),
+          radial-gradient(circle at 35% 30%, var(--cl), var(--c) 60%, var(--cd));
+        box-shadow:inset -5px -6px 12px rgba(0,0,0,.35), 0 0 18px var(--glow); }
+      .brain-name { display:inline-block; margin-top:6px; padding:2px 10px; border-radius:999px; color:#fff;
+        font-size:13.5px; font-weight:700; line-height:1.3; background:rgba(8,18,34,.72);
+        box-shadow:inset 0 0 0 1px rgba(255,255,255,.16); text-shadow:0 1px 5px rgba(0,0,0,.8); }
+      .brain-node.is-branch .brain-dot { width:34px; height:34px; }
+      .brain-node.is-branch:hover .brain-name, .brain-node.is-branch:focus-visible .brain-name { background:rgba(8,18,34,.95); }
+      .brain-node.is-active .brain-dot { box-shadow:inset -5px -6px 12px rgba(0,0,0,.35), 0 0 0 3px #0d1c34, 0 0 0 5.5px #ffd9a8, 0 0 30px var(--glow); }
+      .brain-node.is-active .brain-name { background:rgba(255,217,168,.30); color:#ffe6c2; }
+      .brain-node.is-child { width:118px; z-index:4; }
+      .brain-node.is-child .brain-dot { width:15px; height:15px; }
+      .brain-node.is-child .brain-name { font-size:11.5px; padding:1px 8px; margin-top:4px; }
+      .brain-node.is-faint { opacity:.34; pointer-events:none; }
+      .brain-node.is-faint .brain-name { font-size:10.5px; background:rgba(8,18,34,.40); box-shadow:none; }
+      .brain-node.is-lit { opacity:1; z-index:9; }
+      .brain-node.is-lit .brain-dot { width:19px; height:19px; }
+      .brain-node.is-lit .brain-name { background:rgba(8,18,34,.92); }
+      .brain-node:focus-visible { outline:none; }
+      .brain-node:focus-visible .brain-dot { box-shadow:0 0 0 3px #0d1c34, 0 0 0 6px #fff; }
+      .brain-stage .orbit-hint { z-index:40; background:rgba(8,18,34,.60); border:1px solid rgba(255,255,255,.14);
+        border-radius:999px; padding:4px 12px; }
+      @media (max-width:720px){
+        .hero { padding:12px; }
+        .hero .brain-stage { height:880px; }
+        /* Điện thoại: bậc 2 chưa chọn chỉ là chấm mờ, chọn mẹ mới hiện nhãn */
+        .brain-node.is-faint .brain-name { display:none; }
+        .stage-unified .is-faint .pnav-name { display:none; }
+        .brain-center { width:84px; height:84px; font-size:14.5px; }
+        .brain-node { width:104px; }
+        .brain-node.is-branch .brain-dot { width:30px; height:30px; }
+        .brain-name { font-size:12px; padding:2px 8px; }
+        .brain-node.is-child { width:92px; }
+        .brain-node.is-child .brain-name { font-size:10.5px; }
       }
       /* Dashboard biểu đồ từng node */
       .dash { margin:18px 0 20px; }
@@ -1847,13 +1927,8 @@
       </section>
 
       <div id="view-home">
-      <section class="hero" id="heroPanel" aria-label="Hệ hành tinh Tổ KHTN">
-        <div class="orbit-stage" id="heroOrbitStage">
-          <canvas id="heroOrbitCanvas"></canvas>
-          <div class="orbit-fallback" id="heroOrbitFallback" hidden></div>
-          <p class="orbit-now" id="heroOrbitNow"></p>
-        </div>
-        <div class="orbit-chips" id="heroOrbitChips" role="group" aria-label="Mở mục"></div>
+      <section class="hero" id="heroPanel" aria-label="Đồ thị Tổ KHTN — bấm một nhánh để xem các mục con">
+        <div class="orbit-stage brain-stage" id="brainStage"></div>
       </section>
       <nav class="nodes" aria-label="Các mục hồ sơ của Tổ">
         <a class="node-card" href="#node-cac-cuoc-thi" data-goto="thi">
@@ -2138,19 +2213,19 @@
           <svg class="pnav-orbits" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><ellipse cx="50" cy="50" rx="30" ry="31"/><ellipse class="pnav-orbit-in" cx="50" cy="50" rx="16" ry="19"/></svg>
           <div class="of-sun" aria-hidden="true"><span>OKR</span></div>
           <p class="orbit-now" data-planet-now></p>
-          <button type="button" class="pnav-planet" role="tab" aria-selected="false" aria-controls="okrPaneCaTo" data-planet-tab="okrTabCaTo" data-planet-name="OKR của tổ" style="--x:50%;--y:19%;--s:68px;--c:#16A34A;--cl:#6fce97;--cd:#0b5c2a;--d:-1.2s">
+          <button type="button" class="pnav-planet" role="tab" aria-selected="false" aria-controls="okrPaneCaTo" data-planet-tab="okrTabCaTo" data-planet-name="OKR của tổ" style="--x:50%;--y:19%;--s:58px;--c:#16A34A;--cl:#6fce97;--cd:#0b5c2a;--d:-1.2s">
             <span class="pnav-ball" aria-hidden="true"></span>
             <span class="pnav-name">OKR của tổ</span>
             <span class="pnav-sub">gốc phân rã</span>
           </button>
-          <button type="button" class="pnav-planet" role="tab" aria-selected="true" aria-controls="okrPaneCaNhan" data-planet-tab="okrTabCaNhan" data-planet-name="OKR cá nhân — GV cơ hữu" style="--x:27%;--y:70%;--s:66px;--c:#0066B3;--cl:#7db8e3;--cd:#003a66;--d:0s">
+          <button type="button" class="pnav-planet" role="tab" aria-selected="true" aria-controls="okrPaneCaNhan" data-planet-tab="okrTabCaNhan" data-planet-name="OKR cá nhân — GV cơ hữu" style="--x:27%;--y:70%;--s:58px;--c:#0066B3;--cl:#7db8e3;--cd:#003a66;--d:0s">
             <span class="pnav-ball" aria-hidden="true"></span>
-            <span class="pnav-name">OKR cá nhân — GV cơ hữu</span>
-            <span class="pnav-sub">5 giáo viên · S1 · S2 · Năm</span>
+            <span class="pnav-name">OKR cá nhân</span>
+            <span class="pnav-sub">5 GV cơ hữu · S1 · S2 · Năm</span>
           </button>
-          <button type="button" class="pnav-planet has-ring" role="tab" aria-selected="false" aria-controls="okrPaneFile" data-planet-tab="okrTabFile" data-planet-name="Tài liệu tham chiếu" style="--x:73%;--y:70%;--s:60px;--c:#F26522;--cl:#ffb37e;--cd:#9c3a08;--d:-2.6s">
+          <button type="button" class="pnav-planet has-ring" role="tab" aria-selected="false" aria-controls="okrPaneFile" data-planet-tab="okrTabFile" data-planet-name="Tài liệu tham chiếu" style="--x:73%;--y:70%;--s:54px;--c:#F26522;--cl:#ffb37e;--cd:#9c3a08;--d:-2.6s">
             <span class="pnav-ball" aria-hidden="true"></span>
-            <span class="pnav-name">Tài liệu tham chiếu</span>
+            <span class="pnav-name">Tham chiếu</span>
             <span class="pnav-sub">13 file OKR / FOKR</span>
           </button>
         </div>
@@ -3445,27 +3520,27 @@
           <svg class="pnav-orbits" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><ellipse cx="50" cy="50" rx="36" ry="35"/><ellipse class="pnav-orbit-in" cx="50" cy="50" rx="18" ry="30"/></svg>
           <div class="of-sun" aria-hidden="true"><span>SMART</span></div>
           <p class="orbit-now" data-planet-now></p>
-          <button type="button" class="pnav-planet" role="tab" aria-selected="true" aria-controls="smPaneTong" data-planet-tab="smTabTong" data-planet-name="Tổng quan" style="--x:50%;--y:20%;--s:62px;--c:#0066B3;--cl:#7db8e3;--cd:#003a66;--d:0s">
+          <button type="button" class="pnav-planet" role="tab" aria-selected="true" aria-controls="smPaneTong" data-planet-tab="smTabTong" data-planet-name="Tổng quan" style="--x:50%;--y:20%;--s:56px;--c:#0066B3;--cl:#7db8e3;--cd:#003a66;--d:0s">
             <span class="pnav-ball" aria-hidden="true"></span>
             <span class="pnav-name">Tổng quan</span>
             <span class="pnav-sub">5 hoạt động</span>
           </button>
-          <button type="button" class="pnav-planet has-ring" role="tab" aria-selected="false" aria-controls="smPaneVanBan" data-planet-tab="smTabVanBan" data-planet-name="Văn bản" style="--x:18%;--y:38%;--s:64px;--c:#F26522;--cl:#ffb37e;--cd:#9c3a08;--d:-1.4s">
+          <button type="button" class="pnav-planet has-ring" role="tab" aria-selected="false" aria-controls="smPaneVanBan" data-planet-tab="smTabVanBan" data-planet-name="Văn bản" style="--x:18%;--y:38%;--s:58px;--c:#F26522;--cl:#ffb37e;--cd:#9c3a08;--d:-1.4s">
             <span class="pnav-ball" aria-hidden="true"></span>
             <span class="pnav-name">Văn bản</span>
-            <span class="pnav-sub">5 quyết định · đọc ngay</span>
+            <span class="pnav-sub">5 quyết định</span>
           </button>
-          <button type="button" class="pnav-planet" role="tab" aria-selected="false" aria-controls="smPaneKhaoSat" data-planet-tab="smTabKhaoSat" data-planet-name="Khảo sát HK1" style="--x:82%;--y:38%;--s:60px;--c:#16A34A;--cl:#6fce97;--cd:#0b5c2a;--d:-2.8s">
+          <button type="button" class="pnav-planet" role="tab" aria-selected="false" aria-controls="smPaneKhaoSat" data-planet-tab="smTabKhaoSat" data-planet-name="Khảo sát HK1" style="--x:82%;--y:38%;--s:54px;--c:#16A34A;--cl:#6fce97;--cd:#0b5c2a;--d:-2.8s">
             <span class="pnav-ball" aria-hidden="true"></span>
             <span class="pnav-name">Khảo sát HK1</span>
             <span class="pnav-sub">phiếu FHD · bản v5</span>
           </button>
-          <button type="button" class="pnav-planet" role="tab" aria-selected="false" aria-controls="smPaneDanhGia" data-planet-tab="smTabDanhGia" data-planet-name="Đánh giá &amp; FSP" style="--x:24.5%;--y:73%;--s:62px;--c:#2f83c4;--cl:#a8d2f0;--cd:#0a4a7d;--d:-0.7s">
+          <button type="button" class="pnav-planet" role="tab" aria-selected="false" aria-controls="smPaneDanhGia" data-planet-tab="smTabDanhGia" data-planet-name="Đánh giá &amp; FSP" style="--x:24.5%;--y:73%;--s:56px;--c:#2f83c4;--cl:#a8d2f0;--cd:#0a4a7d;--d:-0.7s">
             <span class="pnav-ball" aria-hidden="true"></span>
             <span class="pnav-name">Đánh giá &amp; FSP</span>
             <span class="pnav-sub">QĐ 1251 · phương án C</span>
           </button>
-          <button type="button" class="pnav-planet has-ring" role="tab" aria-selected="false" aria-controls="smPaneHocLieu" data-planet-tab="smTabHocLieu" data-planet-name="Học liệu &amp; thiết bị" style="--x:75.5%;--y:73%;--s:60px;--c:#2ea36b;--cl:#93dcb4;--cd:#0f6b3e;--d:-3.6s">
+          <button type="button" class="pnav-planet has-ring" role="tab" aria-selected="false" aria-controls="smPaneHocLieu" data-planet-tab="smTabHocLieu" data-planet-name="Học liệu &amp; thiết bị" style="--x:75.5%;--y:73%;--s:54px;--c:#2ea36b;--cl:#93dcb4;--cd:#0f6b3e;--d:-3.6s">
             <span class="pnav-ball" aria-hidden="true"></span>
             <span class="pnav-name">Học liệu &amp; thiết bị</span>
             <span class="pnav-sub">QĐ 574 · 981</span>
@@ -4986,341 +5061,215 @@
           });
         }
 
-        /* ===== Hero trang chủ: hệ hành tinh CÙNG FORM Hồ sơ giáo viên =====
-           Mặt trời "Tổ KHTN" ở giữa; mỗi mục của không gian là một hành tinh —
-           Các cuộc thi (xanh dương), Hồ sơ giáo viên (xanh lá), OKR tham chiếu
-           (cam), SMART (xanh dương đậm, có vành) Họp Tổ (xanh lá) và Thống kê & nhắc nhở (xanh dương nhạt, ngoài cùng). Ý kiến giáo viên là nút nổi mở pop-up, không phải hành tinh. Bấm hành tinh / chip tên
-           thì mở mục đó. Khung .orbit-stage, hàng chip tên, vùng bấm vô hình
-           lớn, đứng yên khi đưa chuột vào và bản hạ cấp CSS dùng đúng cùng
-           cơ chế với hệ hành tinh Hồ sơ giáo viên và Các cuộc thi. */
-        var heroStage = document.getElementById("heroOrbitStage");
-        var heroCanvas = document.getElementById("heroOrbitCanvas");
-        var heroFallbackEl = document.getElementById("heroOrbitFallback");
-        var heroNowEl = document.getElementById("heroOrbitNow");
-        var heroChipsHost = document.getElementById("heroOrbitChips");
-        var homeViewEl = document.getElementById("view-home");
-        /* Đủ 6 mục hành tinh của không gian (đúng 6 mục trong menu, ngoài Trang chủ; Ý kiến giáo viên là nút nổi mở pop-up, không phải hành tinh).
-           Thêm mục mới vào không gian thì thêm một dòng ở đây: hành tinh, chip tên,
-           bản hạ cấp CSS và góc xuất phát đều tự chia đều theo số mục. */
-        var HERO_ITEMS = [
-          { view: "thi", name: "Các cuộc thi", meta: "", color: 0x0066b3, css: "#2f83c4", size: 0.47, orbit: 1.85, speed: 0.150, ring: false },
-          { view: "hoso", name: "Hồ sơ giáo viên", meta: "8 giáo viên", color: 0x16a34a, css: "#2ea36b", size: 0.49, orbit: 2.60, speed: 0.122, ring: true },
-          { view: "okr", name: "OKR tham chiếu", meta: "cá nhân GV cơ hữu + của tổ · S2.2026", color: 0xf26522, css: "#f26522", size: 0.49, orbit: 3.35, speed: 0.102, ring: false },
-          { view: "smart", name: "SMART", meta: "5 văn bản · khảo sát HK1", color: 0x004f87, css: "#00558f", size: 0.51, orbit: 4.10, speed: 0.086, ring: true },
-          { view: "hopto", name: "Họp Tổ", meta: "20h00 Thứ Tư · 2 tuần/lần", color: 0x2ea36b, css: "#16a34a", size: 0.48, orbit: 4.85, speed: 0.074, ring: false },
-          { view: "thongke", name: "Thống kê & nhắc nhở", meta: "sự vụ đào tạo · mốc sắp tới", color: 0x2f83c4, css: "#2f83c4", size: 0.49, orbit: 5.60, speed: 0.064, ring: false }
-        ];
-        function heroGo(view) { if (window.showView) window.showView(view); }
+        /* ===== Trang chủ: đồ thị não (Brain graph kiểu Obsidian) =====
+           Tâm Tổ KHTN rõ, 6 nút bậc 1 rõ nét nối dây phát sáng, nút bậc 2 của
+           từng nhánh mờ nhỏ quanh mẹ. Bấm bậc 1 thì đúng con của nhánh đó sáng
+           lên; bấm con mở thẳng nhánh và mục đó, bấm lại bậc 1 mở nhánh.
+           Chuyển động nhẹ (trôi vài pixel), kéo nút được rồi lò xo đưa về,
+           hover làm nổi nút và dây liên quan. Ưu tiên rõ, dễ chọn. */
+        var brainStage = document.getElementById("brainStage");
+        if (brainStage) {
+          var BRANCHES = [
+            { view: "thi", section: "node-cac-cuoc-thi", name: "Các cuộc thi", c: "#0066B3", cl: "#7db8e3", cd: "#003a66", glow: "rgba(0,102,179,.65)",
+              kids: ["Ngành GD", "Liên kết", "Nội khối FPT"] },
+            { view: "hoso", section: "node-ho-so-giao-vien", name: "Hồ sơ giáo viên", c: "#16A34A", cl: "#6fce97", cd: "#0b5c2a", glow: "rgba(22,163,74,.65)",
+              kids: ["Toán", "Tin học", "Vật lí", "Hóa học", "Sinh học"] },
+            { view: "okr", section: "node-okr-tham-chieu", name: "OKR", c: "#F26522", cl: "#ffb37e", cd: "#9c3a08", glow: "rgba(242,101,34,.65)",
+              kids: ["OKR của tổ", "OKR cá nhân", "Tham chiếu"] },
+            { view: "smart", section: "node-smart", name: "SMART", c: "#2f83c4", cl: "#a8d2f0", cd: "#0a4a7d", glow: "rgba(47,131,196,.70)",
+              kids: ["Tổng quan", "Văn bản", "Khảo sát HK1", "Đánh giá FSP|Đánh giá & FSP", "Học liệu|Học liệu & thiết bị"] },
+            { view: "hopto", section: "node-hop-to", name: "Họp Tổ", c: "#2ea36b", cl: "#93dcb4", cd: "#0f6b3e", glow: "rgba(46,163,107,.65)",
+              kids: ["Tháng 8", "Tháng 9", "Tháng 10", "Tháng 11", "Tháng 12"] },
+            { view: "thongke", section: "node-thong-ke-nhac-nho", name: "Thống kê & nhắc nhở", c: "#ff8a50", cl: "#ffd0ae", cd: "#b34a10", glow: "rgba(255,138,80,.65)",
+              kids: ["Thống kê|Thống kê đào tạo", "Điểm danh|Điểm danh tiết học", "Nhắc nhở"] }
+          ];
+          var NS = "http://www.w3.org/2000/svg";
+          var svg = document.createElementNS(NS, "svg");
+          svg.setAttribute("class", "brain-lines"); svg.setAttribute("aria-hidden", "true");
+          brainStage.appendChild(svg);
+          var centerEl = document.createElement("div");
+          centerEl.className = "brain-center"; centerEl.textContent = "Tổ KHTN";
+          brainStage.appendChild(centerEl);
+          var hint = document.createElement("p");
+          hint.className = "orbit-hint";
+          hint.textContent = "Bấm một nhánh để xem mục con · bấm mục con để mở · kéo nút được.";
+          brainStage.appendChild(hint);
 
-        /* Chip tên dưới khung — chip Các cuộc thi hiện tiến độ thật theo tick */
-        var heroChipLabels = [];
-        if (heroChipsHost) {
-          HERO_ITEMS.forEach(function (it) {
-            var b = document.createElement("button");
-            b.type = "button";
-            var dot = document.createElement("span");
-            dot.className = "p-dot";
-            dot.style.background = "radial-gradient(circle at 32% 28%, rgba(255,255,255,0.65), rgba(255,255,255,0) 46%), " + it.css;
-            b.appendChild(dot);
-            var label = document.createElement("span");
-            b.appendChild(label);
-            b.addEventListener("click", function () { heroGo(it.view); });
-            heroChipsHost.appendChild(b);
-            heroChipLabels.push({ item: it, label: label });
-          });
-        }
-        function heroRefreshChips() {
-          heroChipLabels.forEach(function (c) {
-            if (c.item.view === "thi" && window.isGateUnlocked && window.isGateUnlocked() && typeof PLANS !== "undefined" && typeof planStats === "function") {
-              var total = 0, done = 0;
-              PLANS.forEach(function (p) { var s = planStats(p); total += s.total; done += s.done; });
-              var pct = total ? Math.round(done / total * 100) : 0;
-              c.label.textContent = c.item.name + " · " + done + "/" + total + " · " + pct + "%";
-            } else {
-              c.label.textContent = c.item.meta ? c.item.name + " · " + c.item.meta : c.item.name;
-            }
-          });
-        }
-        window.heroOrbitRefresh = heroRefreshChips;
-        heroRefreshChips();
-        
-
-        /* ----- Hạ cấp: hành tinh CSS bấm được khi không dựng được WebGL ----- */
-        function heroBuildFallback() {
-          if (heroCanvas) heroCanvas.style.display = "none";
-          if (!heroFallbackEl) return;
-          heroFallbackEl.hidden = false;
-          var sun = document.createElement("div");
-          sun.className = "of-sun";
-          var sunText = document.createElement("span");
-          sunText.innerHTML = "Tổ<br>KHTN";
-          sun.appendChild(sunText);
-          heroFallbackEl.appendChild(sun);
-          HERO_ITEMS.forEach(function (it, i) {
-            var a = (Math.PI * 2 * i) / HERO_ITEMS.length - Math.PI / 2;
-            var b = document.createElement("button");
-            b.type = "button";
-            b.className = "of-planet";
-            b.style.left = (50 + Math.cos(a) * 27) + "%";
-            b.style.top = (50 + Math.sin(a) * 33) + "%";
-            b.style.animationDelay = (-i * 1.4) + "s";
-            b.setAttribute("aria-label", "Mở mục " + it.name);
-            var dot = document.createElement("span");
-            dot.className = "of-dot";
-            var d = Math.round(40 + it.size * 40);
-            dot.style.width = d + "px";
-            dot.style.height = d + "px";
-            dot.style.background = "radial-gradient(circle at 32% 28%, rgba(255,255,255,0.75), rgba(255,255,255,0) 46%), " + it.css;
-            b.appendChild(dot);
-            var nm = document.createElement("span");
-            nm.className = "of-name";
-            nm.textContent = it.name;
-            b.appendChild(nm);
-            b.addEventListener("click", function () { heroGo(it.view); });
-            heroFallbackEl.appendChild(b);
-          });
-          var hint = heroStage ? heroStage.querySelector(".orbit-hint") : null;
-          if (hint) hint.textContent = "Bấm vào một hành tinh để mở mục đó.";
-        }
-
-        /* ----- Cảnh 3D WebGL: y hệt cơ chế hệ hành tinh Hồ sơ giáo viên ----- */
-        function heroBuildSpace() {
-          var renderer;
-          try {
-            renderer = new THREE.WebGLRenderer({ canvas: heroCanvas, alpha: true, antialias: true });
-          } catch (e) { return false; }
-          renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-
-          var scene = new THREE.Scene();
-          var camera = new THREE.PerspectiveCamera(40, 1, 0.1, 100);
-          scene.add(new THREE.AmbientLight(0xffffff, 0.8));
-          var key = new THREE.DirectionalLight(0xffffff, 1.1);
-          key.position.set(4, 6, 6);
-          scene.add(key);
-          var fill = new THREE.PointLight(0x3d8bc7, 0.5, 40);
-          fill.position.set(-6, -3, 4);
-          scene.add(fill);
-
-          var system = new THREE.Group();
-          scene.add(system);
-
-          function makeLabel(text, scale) {
-            var c = document.createElement("canvas");
-            c.width = 448; c.height = 112;
-            var g = c.getContext("2d");
-            var fs = text.length > 9 ? 42 : 52;
-            g.font = "700 " + fs + "px -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif";
-            g.textAlign = "center";
-            g.textBaseline = "middle";
-            g.shadowColor = "rgba(0,0,0,0.65)";
-            g.shadowBlur = 10;
-            g.fillStyle = "#ffffff";
-            g.fillText(text, 224, 58);
-            var tex = new THREE.CanvasTexture(c);
-            tex.minFilter = THREE.LinearFilter;
-            var sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true, depthWrite: false }));
-            sp.scale.set(2.2 * scale, 0.55 * scale, 1);
-            return sp;
+          var activeBranch = null, hoverBranch = null, dragNode = null, brainT = 0;
+          function brainEl(tag, cls, text) {
+            var n = document.createElement(tag);
+            if (cls) n.className = cls;
+            if (text != null) n.textContent = text;
+            return n;
           }
-
-          /* Mặt trời Tổ KHTN */
-          var sun = new THREE.Mesh(
-            new THREE.SphereGeometry(0.88, 40, 28),
-            new THREE.MeshStandardMaterial({ color: 0xf26522, emissive: 0xa63e08, emissiveIntensity: 0.65, roughness: 0.55 })
-          );
-          system.add(sun);
-          var glowCanvas = document.createElement("canvas");
-          glowCanvas.width = glowCanvas.height = 256;
-          var gg = glowCanvas.getContext("2d");
-          var grad = gg.createRadialGradient(128, 128, 10, 128, 128, 128);
-          grad.addColorStop(0, "rgba(255,170,80,0.85)");
-          grad.addColorStop(0.35, "rgba(242,101,34,0.35)");
-          grad.addColorStop(1, "rgba(242,101,34,0)");
-          gg.fillStyle = grad;
-          gg.fillRect(0, 0, 256, 256);
-          var glow = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(glowCanvas), transparent: true, depthWrite: false, opacity: 0.9 }));
-          glow.scale.set(4.4, 4.4, 1);
-          system.add(glow);
-          var sunLabel = makeLabel("Tổ KHTN", 0.9);
-          sunLabel.position.y = 1.38;
-          system.add(sunLabel);
-
-          /* Mỗi hành tinh một mục, góc xuất phát chia đều vòng tròn cho dễ nhìn / dễ bấm */
-          var pivots = [], planetMeshes = [], hitMeshes = [];
-          var hoverIndex = -1;
-          HERO_ITEMS.forEach(function (it, i) {
-            var pivot = new THREE.Group();
-            pivot.userData = {
-              angle: (Math.PI * 2 * i) / HERO_ITEMS.length + 0.5,
-              speed: reduced ? 0 : it.speed,
-              phase: i * 2.1
-            };
-            system.add(pivot);
-
-            var pts = [];
-            for (var k = 0; k <= 90; k++) {
-              var a = (k / 90) * Math.PI * 2;
-              pts.push(new THREE.Vector3(Math.cos(a) * it.orbit, 0, Math.sin(a) * it.orbit));
-            }
-            system.add(new THREE.Line(
-              new THREE.BufferGeometry().setFromPoints(pts),
-              new THREE.LineBasicMaterial({ color: 0x8fc1e8, transparent: true, opacity: 0.30 })
-            ));
-
-            var mesh = new THREE.Mesh(
-              new THREE.SphereGeometry(it.size, 36, 26),
-              new THREE.MeshStandardMaterial({ color: it.color, roughness: 0.38, metalness: 0.08, emissive: it.color, emissiveIntensity: 0.12 })
-            );
-            mesh.position.set(it.orbit, 0, 0);
-            mesh.userData.index = i;
-            pivot.add(mesh);
-            planetMeshes.push(mesh);
-
-            /* Vùng bấm vô hình lớn quanh hành tinh — bấm / chạm trúng dễ hơn nhiều */
-            var hit = new THREE.Mesh(
-              new THREE.SphereGeometry(it.size * 2.0 + 0.34, 12, 10),
-              new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false, colorWrite: false })
-            );
-            hit.userData.index = i;
-            mesh.add(hit);
-            hitMeshes.push(hit);
-
-            if (it.ring) {
-              var pr = new THREE.Mesh(
-                new THREE.RingGeometry(it.size * 1.45, it.size * 2.05, 48),
-                new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.35, side: THREE.DoubleSide })
-              );
-              pr.rotation.x = -Math.PI / 2 + 0.35;
-              mesh.add(pr);
-            }
-
-            var label = makeLabel(it.name, 0.82);
-            label.position.y = it.size + 0.44;
-            mesh.add(label);
-
-            pivots.push(pivot);
+          function makeNode(br, label, isChild, aria) {
+            var b = brainEl("button", "brain-node " + (isChild ? "is-child is-faint" : "is-branch"));
+            b.type = "button";
+            b.setAttribute("aria-label", aria);
+            b.style.cssText = "--c:" + br.c + ";--cl:" + br.cl + ";--cd:" + br.cd + ";--glow:" + br.glow;
+            var dot = brainEl("span", "brain-dot"); dot.setAttribute("aria-hidden", "true");
+            b.appendChild(dot);
+            b.appendChild(brainEl("span", "brain-name", label));
+            brainStage.appendChild(b);
+            return { btn: b, br: br, x: 0, y: 0, dx: 0, dy: 0, vx: 0, vy: 0, moved: false };
+          }
+          function makeLine(cls, color) {
+            var l = document.createElementNS(NS, "line");
+            l.setAttribute("class", cls); l.setAttribute("stroke", color);
+            svg.appendChild(l);
+            return l;
+          }
+          function openBranch(br, kidName) {
+            if (window.showView) window.showView(br.view);
+            if (!kidName) return;
+            /* Mở đúng mục con: bấm chính hành tinh mẹ cùng tên trong nhánh,
+               nên vệ tinh, chi tiết và cổng pass chạy y như bấm tại chỗ. */
+            setTimeout(function () {
+              var sec = document.getElementById(br.section);
+              if (!sec) return;
+              var planets = sec.querySelectorAll(".stage-unified .pnav-planet:not(.is-child)");
+              Array.prototype.forEach.call(planets, function (pl) {
+                var nm = pl.querySelector(".pnav-name");
+                if (nm && nm.textContent.trim() === kidName) pl.click();
+              });
+            }, 60);
+          }
+          function syncBrain() {
+            BRANCHES.forEach(function (br) {
+              var on = br === activeBranch;
+              br.node.btn.classList.toggle("is-active", on);
+              br.node.btn.setAttribute("aria-expanded", String(on));
+              br.kids.forEach(function (k) {
+                k.btn.classList.toggle("is-lit", on);
+                k.btn.classList.toggle("is-faint", !on);
+                k.btn.disabled = !on;
+                k.btn.tabIndex = on ? 0 : -1;
+                k.line.classList.toggle("is-lit", on);
+              });
+            });
+            placeBrain();
+          }
+          function wireDrag(n) {
+            var startX = 0, startY = 0, baseDx = 0, baseDy = 0;
+            n.btn.addEventListener("pointerdown", function (e) {
+              dragNode = n; n.moved = false;
+              startX = e.clientX; startY = e.clientY; baseDx = n.dx; baseDy = n.dy;
+              try { n.btn.setPointerCapture(e.pointerId); } catch (err) {}
+            });
+            n.btn.addEventListener("pointermove", function (e) {
+              if (dragNode !== n) return;
+              var mx = e.clientX - startX, my = e.clientY - startY;
+              if (Math.abs(mx) + Math.abs(my) > 6) n.moved = true;
+              if (n.moved) { n.dx = baseDx + mx; n.dy = baseDy + my; n.vx = n.vy = 0; placeBrain(); }
+            });
+            ["pointerup", "pointercancel"].forEach(function (ev) {
+              n.btn.addEventListener(ev, function () { if (dragNode === n) dragNode = null; });
+            });
+            n.btn.addEventListener("pointerenter", function () { hoverBranch = n.br; paintLines(); });
+            n.btn.addEventListener("pointerleave", function () { hoverBranch = null; paintLines(); });
+            n.btn.addEventListener("focus", function () { hoverBranch = n.br; paintLines(); });
+            n.btn.addEventListener("blur", function () { hoverBranch = null; paintLines(); });
+          }
+          BRANCHES.forEach(function (br, i) {
+            br.angle = -Math.PI / 2 + Math.PI * 2 * i / BRANCHES.length + 0.52;
+            br.line = makeLine("bl-main", br.cl);
+            br.node = makeNode(br, br.name, false, "Nhánh " + br.name + " — bấm để xem các mục con, bấm lại để mở nhánh");
+            br.node.btn.addEventListener("click", function () {
+              if (br.node.moved) { br.node.moved = false; return; }
+              if (activeBranch === br) { openBranch(br, null); return; }
+              activeBranch = br; syncBrain();
+            });
+            wireDrag(br.node);
+            br.kids = br.kids.map(function (kidSpec, j) {
+              var parts = kidSpec.split("|");
+              var kidName = parts[1] || parts[0];
+              var line = makeLine("bl-child", br.cl);
+              var n = makeNode(br, parts[0], true, "Mở " + kidName + " trong nhánh " + br.name);
+              n.line = line; n.idx = j; n.name = kidName; n.r = null;
+              n.btn.addEventListener("click", function () {
+                if (n.moved) { n.moved = false; return; }
+                openBranch(br, kidName);
+              });
+              wireDrag(n);
+              return n;
+            });
           });
-
-          function applyScales() {
-            planetMeshes.forEach(function (m, j) {
-              m.scale.setScalar(j === hoverIndex ? 1.14 : 1);
-              m.material.emissiveIntensity = j === hoverIndex ? 0.40 : 0.12;
+          function paintLines() {
+            BRANCHES.forEach(function (br) {
+              var hot = br === hoverBranch || br === activeBranch;
+              br.line.classList.toggle("is-hot", !!hot);
+              br.kids.forEach(function (k) { k.line.classList.toggle("is-hot", br === hoverBranch); });
             });
           }
-
-          /* Kéo để xoay, bấm (không kéo) để mở mục của hành tinh */
-          var ray = new THREE.Raycaster();
-          var ndc = new THREE.Vector2();
-          var dragging = false, lastX = 0, lastY = 0, dragDist = 0;
-          var targetRotY = 0, targetRotX = 0, userRotY = 0, userRotX = 0;
-          var pointerInside = false;
-          function hitAt(cx, cy) {
-            var r = heroCanvas.getBoundingClientRect();
-            if (!r.width || !r.height) return -1;
-            ndc.x = ((cx - r.left) / r.width) * 2 - 1;
-            ndc.y = -((cy - r.top) / r.height) * 2 + 1;
-            ray.setFromCamera(ndc, camera);
-            var hits = ray.intersectObjects(hitMeshes, false);
-            return hits.length ? hits[0].object.userData.index : -1;
+          function setLine(l, x1, y1, x2, y2) {
+            l.setAttribute("x1", x1.toFixed(1)); l.setAttribute("y1", y1.toFixed(1));
+            l.setAttribute("x2", x2.toFixed(1)); l.setAttribute("y2", y2.toFixed(1));
           }
-          heroCanvas.addEventListener("pointerdown", function (e) {
-            dragging = true; dragDist = 0; lastX = e.clientX; lastY = e.clientY;
-            if (e.pointerType !== "touch") pointerInside = true;
-            if (heroCanvas.setPointerCapture) { try { heroCanvas.setPointerCapture(e.pointerId); } catch (err) {} }
-          });
-          heroCanvas.addEventListener("pointermove", function (e) {
-            if (e.pointerType !== "touch") pointerInside = true;
-            if (!dragging) {
-              if (!reduced && e.pointerType !== "touch") {
-                var idx = hitAt(e.clientX, e.clientY);
-                if (idx !== hoverIndex) {
-                  hoverIndex = idx;
-                  heroCanvas.style.cursor = idx >= 0 ? "pointer" : "grab";
-                  applyScales();
-                }
-              }
-              return;
-            }
-            var dx = e.clientX - lastX, dy = e.clientY - lastY;
-            lastX = e.clientX; lastY = e.clientY;
-            dragDist += Math.abs(dx) + Math.abs(dy);
-            targetRotY += dx * 0.006;
-            targetRotX = Math.max(-0.22, Math.min(0.22, targetRotX + dy * 0.003));
-            if (reduced) renderFrame(1.5);
-          });
-          heroCanvas.addEventListener("pointerup", function (e) {
-            if (!dragging) return;
-            dragging = false;
-            heroCanvas.style.cursor = hoverIndex >= 0 ? "pointer" : "grab";
-            if (dragDist < 10) {
-              var idx = hitAt(e.clientX, e.clientY);
-              if (idx >= 0) heroGo(HERO_ITEMS[idx].view);
-            }
-          });
-          heroCanvas.addEventListener("pointercancel", function () { dragging = false; });
-          heroCanvas.addEventListener("pointerleave", function (e) {
-            if (e.pointerType === "touch") return;
-            pointerInside = false;
-            if (hoverIndex !== -1) { hoverIndex = -1; heroCanvas.style.cursor = "grab"; applyScales(); }
-          });
-
-          var lastW = 0;
-          function resize() {
-            var w = heroStage.clientWidth, h = heroStage.clientHeight;
+          function placeBrain() {
+            var w = brainStage.clientWidth, h = brainStage.clientHeight;
             if (!w || !h) return;
-            lastW = w;
-            renderer.setSize(w, h, false);
-            var aspect = w / h;
-            camera.aspect = aspect;
-            /* Camera lùi đủ xa để thấy trọn mọi quỹ đạo ở mọi tỉ lệ khung —
-               bán kính tính từ hành tinh ngoài cùng, không ghi cứng */
-            var R = HERO_ITEMS.reduce(function (m, it) { return Math.max(m, it.orbit + it.size); }, 0) + 1.55;
-            var tanHalf = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
-            var dist = Math.max(12.2, R / (tanHalf * aspect)) * 1.03;
-            camera.position.set(0, 3.0, dist);
-            camera.lookAt(0, -0.1, 0);
-            camera.updateProjectionMatrix();
-            if (reduced) renderFrame(1.5);
-          }
-
-          function renderFrame(t) {
-            pivots.forEach(function (p, i) {
-              p.rotation.y = p.userData.angle + t * p.userData.speed;
-              planetMeshes[i].position.y = Math.sin(t * 0.8 + p.userData.phase) * 0.13;
+            svg.setAttribute("viewBox", "0 0 " + w + " " + h);
+            var cx = w / 2, cy = h / 2, mobile = w < 700;
+            var rx = mobile ? Math.min(w * 0.21, 72) : Math.min(w * 0.28, 292);
+            var ry = Math.max(120, h / 2 - (mobile ? 152 : 192));
+            /* Điện thoại: 6 nhánh xếp 2 cột dọc quanh tâm, nhãn không che nhau */
+            var MOBILE_POS = [[0.75, 0.12], [0.79, 0.50], [0.75, 0.88], [0.25, 0.88], [0.21, 0.50], [0.25, 0.12]];
+            BRANCHES.forEach(function (br, i) {
+              var drift = reduced ? 0 : 5;
+              var bx = (mobile ? w * MOBILE_POS[i][0] : cx + Math.cos(br.angle) * rx)
+                + Math.sin(brainT * 0.45 + i * 1.7) * drift + br.node.dx;
+              var by = (mobile ? h * MOBILE_POS[i][1] : cy + Math.sin(br.angle) * ry)
+                + Math.cos(brainT * 0.38 + i * 2.3) * drift + br.node.dy;
+              br.node.x = Math.min(w - 62, Math.max(62, bx));
+              br.node.y = Math.min(h - 72, Math.max(34, by));
+              br.node.btn.style.left = br.node.x.toFixed(1) + "px";
+              br.node.btn.style.top = (br.node.y - 17).toFixed(1) + "px";
+              setLine(br.line, cx, cy, br.node.x, br.node.y);
+              var on = br === activeBranch;
+              var count = br.kids.length;
+              /* Con xòe ra phía ngoài mẹ như cành não, không chen vào tâm */
+              var outward = mobile ? Math.atan2(br.node.y - cy, br.node.x - cx) : Math.atan2((br.node.y - cy) / Math.max(ry, 1), (br.node.x - cx) / Math.max(rx, 1));
+              br.kids.forEach(function (k, j) {
+                var targetR = (on ? (mobile ? 80 : 134) : (mobile ? 66 : 104));
+                k.r = (k.r == null || reduced) ? targetR : k.r + (targetR - k.r) * 0.10;
+                var spread = count > 1 ? (j / (count - 1) - 0.5) * Math.min(3.4, 0.88 * (count - 1)) : 0;
+                var a = outward + spread + (reduced ? 0 : Math.sin(brainT * 0.5 + j * 1.3 + i) * 0.03);
+                var x = br.node.x + Math.cos(a) * k.r + k.dx;
+                var y = br.node.y + Math.sin(a) * k.r * 0.92 + k.dy;
+                k.x = Math.min(w - 46, Math.max(46, x));
+                k.y = Math.min(h - 58, Math.max(26, y));
+                k.btn.style.left = k.x.toFixed(1) + "px";
+                k.btn.style.top = (k.y - 9).toFixed(1) + "px";
+                setLine(k.line, br.node.x, br.node.y, k.x, k.y);
+              });
             });
-            sun.rotation.y = t * 0.15;
-            userRotY += (targetRotY - userRotY) * 0.08;
-            userRotX += (targetRotX - userRotX) * 0.08;
-            system.rotation.y = t * 0.07 + userRotY;
-            system.rotation.x = 0.46 + userRotX;
-            renderer.render(scene, camera);
           }
-
-          resize();
-          window.addEventListener("resize", resize);
-          if (window.ResizeObserver) new ResizeObserver(resize).observe(heroStage);
-          if (reduced) {
-            renderFrame(1.5);
+          window.heroOrbitRefresh = placeBrain;
+          syncBrain();
+          if (!reduced) {
+            var lastBrain = null;
+            (function brainLoop(now) {
+              requestAnimationFrame(brainLoop);
+              if (lastBrain == null) lastBrain = now;
+              var dt = Math.min(0.05, (now - lastBrain) / 1000);
+              lastBrain = now;
+              var home = document.getElementById("view-home");
+              if (document.hidden || (home && home.hidden) || !brainStage.clientWidth) return;
+              if (!hoverBranch && !dragNode) brainT += dt;
+              /* Lò xo nhẹ đưa nút bị kéo về chỗ */
+              BRANCHES.forEach(function (br) {
+                [br.node].concat(br.kids).forEach(function (n) {
+                  if (dragNode === n) return;
+                  n.vx += (-n.dx * 14 - n.vx * 5) * dt;
+                  n.vy += (-n.dy * 14 - n.vy * 5) * dt;
+                  n.dx += n.vx * dt; n.dy += n.vy * dt;
+                });
+              });
+              placeBrain();
+            })(performance.now());
           } else {
-            /* Đưa chuột / chạm vào khung thì cả hệ đứng yên để dễ bấm chọn */
-            var simT = 0, lastNow = null;
-            var loop = function (now) {
-              requestAnimationFrame(loop);
-              if (document.hidden || (homeViewEl && homeViewEl.hidden)) { lastNow = null; return; }
-              if (lastNow == null) lastNow = now;
-              var dt = Math.min(0.05, (now - lastNow) / 1000);
-              lastNow = now;
-              if (!pointerInside && !dragging) simT += dt;
-              if (heroStage.clientWidth && heroStage.clientWidth !== lastW) resize();
-              renderFrame(simT);
-            };
-            requestAnimationFrame(loop);
+            window.addEventListener("resize", placeBrain);
           }
-          return true;
-        }
-
-        if (heroStage && heroCanvas) {
-          if (!window.THREE || !heroBuildSpace()) heroBuildFallback();
         }
       })();
     </script>
@@ -6730,7 +6679,8 @@
               tab.click();
               sync();
               var pane = document.getElementById(pl.getAttribute("aria-controls"));
-              if (pane && pane.scrollIntoView) {
+              /* Mẹ có vệ tinh: ở lại hệ hành tinh để thấy con sáng lên quanh mẹ */
+              if (pane && pane.scrollIntoView && !pl.hasAttribute("data-no-scroll")) {
                 var top = pane.getBoundingClientRect().top;
                 if (top > window.innerHeight * 0.72 || top < 60) {
                   pane.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
@@ -6777,17 +6727,16 @@
 
         /* ---------- Động cơ quỹ đạo ---------- */
         var stages = [];
-        /* Vòng 0 ngoài cùng → vòng 3 trong cùng. Mỗi vòng một elip nghiêng
-           riêng và tốc độ / chiều quay riêng, tạo chiều sâu 3D: hành tinh ở
-           phía trước to và sáng hơn, phía sau nhỏ lại và lùi sau tâm. */
-        var ORBITS = [
-          { s: 1.00, ry: 1.00, tilt: -0.07, speed: 0.055 },
-          { s: 0.79, ry: 0.94, tilt: 0.11, speed: -0.075 },
-          { s: 0.57, ry: 1.06, tilt: -0.14, speed: 0.10 },
-          { s: 0.36, ry: 0.92, tilt: 0.08, speed: -0.13 }
-        ];
+        /* Cấu trúc thống nhất mọi node: tâm rõ ở giữa, hành tinh bậc 1 quay
+           chậm trên MỘT vòng elip quanh tâm, hành tinh bậc 2 là vệ tinh bám
+           quanh đúng mẹ của nó và đi theo mẹ. Chưa chọn mẹ thì bậc 2 mờ, nhỏ,
+           thu gần mẹ và chưa bấm được; bấm một mẹ thì chỉ vệ tinh của mẹ đó
+           sáng lên, nở ra quỹ đạo rộng và bấm được — một mẹ mở tại một thời
+           điểm. File tài liệu OKR là bậc 3: chỉ hiện quanh nhóm đã chọn. */
+        var MOTHER_SPEED = 0.05;  /* rad/giây — mẹ đi trọn vòng khoảng 2 phút */
+        var MOON_SPEED = 0.16;    /* vệ tinh đi quanh mẹ khoảng 40 giây/vòng */
         function register(stage) {
-          var rec = { stage: stage, t: 0, phase: 0, paused: 0, planets: [] };
+          var rec = { stage: stage, t: 0, phase: 0, paused: 0, mothers: [], moons: [], active: null };
           stages.push(rec);
           stage._orbitRec = rec;
           refresh(rec);
@@ -6796,60 +6745,155 @@
         }
         function refresh(rec) {
           var btns = Array.prototype.slice.call(rec.stage.querySelectorAll(".pnav-planet"));
-          var byOrbit = {};
-          btns.forEach(function (b) {
-            var o = parseInt(b.getAttribute("data-orbit") || "0", 10);
-            (byOrbit[o] = byOrbit[o] || []).push(b);
+          rec.mothers = btns.filter(function (b) { return !b._parentBtn; });
+          rec.moons = btns.filter(function (b) { return !!b._parentBtn; });
+          rec.mothers.forEach(function (b, i) { b._moonPhase = i * 0.7; });
+          /* Thứ tự + số vệ tinh của từng mẹ, tính lại mỗi lần dựng lại con */
+          var seen = [];
+          rec.moons.forEach(function (b) {
+            var g = null;
+            seen.forEach(function (x) { if (x.p === b._parentBtn) g = x; });
+            if (!g) { g = { p: b._parentBtn, list: [] }; seen.push(g); }
+            g.list.push(b);
           });
-          rec.planets = [];
-          Object.keys(byOrbit).forEach(function (o) {
-            var list = byOrbit[o];
-            list.forEach(function (b, i) {
-              rec.planets.push({
-                btn: b, orbit: parseInt(o, 10),
-                a0: -Math.PI / 2 + (Math.PI * 2 * i) / list.length + parseInt(o, 10) * 0.55
-              });
-            });
+          seen.forEach(function (g) {
+            g.list.forEach(function (b, i) { b._moonIdx = i; b._moonCount = g.list.length; });
           });
-          rec.levels = Object.keys(byOrbit).map(Number);
+          if (rec.active && rec.mothers.indexOf(rec.active) === -1) rec.active = null;
+          syncPlanetStates(rec);
+        }
+        function syncPlanetStates(rec) {
+          rec.mothers.forEach(function (b) {
+            b.classList.toggle("is-active-mother", b === rec.active);
+            if (rec.moons.some(function (m) { return m._parentBtn === b; })) {
+              b.setAttribute("aria-expanded", String(b === rec.active));
+            }
+          });
+          rec.moons.forEach(function (b) {
+            if ((b._level || 2) >= 3) {
+              var show = !!(rec.active && b._parentBtn._parentBtn === rec.active && b._parentBtn._expanded);
+              b.hidden = !show;
+              b.classList.toggle("is-lit", show);
+              b.classList.remove("is-faint");
+              b.disabled = !show;
+              b.tabIndex = show ? 0 : -1;
+            } else {
+              var lit = b._parentBtn === rec.active;
+              b.hidden = false;
+              b.classList.toggle("is-lit", lit);
+              b.classList.toggle("is-faint", !lit);
+              b.disabled = !lit;
+              b.tabIndex = lit ? 0 : -1;
+              if (!lit) b._expanded = false;
+              b.classList.toggle("is-soft", !!(lit && !b._expanded &&
+                rec.moons.some(function (m) { return m._parentBtn === b._parentBtn && m._expanded; })));
+            }
+          });
+        }
+        function setActiveMother(stage, btn) {
+          var rec = stage && stage._orbitRec;
+          if (!rec) return;
+          rec.active = btn;
+          rec.moons.forEach(function (b) { if (b._parentBtn !== btn) b._expanded = false; });
+          syncPlanetStates(rec);
+          place(rec);
+        }
+        function wireMother(stage, btn) {
+          btn.addEventListener("click", function () { setActiveMother(stage, btn); });
+        }
+        function attachMoon(child, parent, level) {
+          child._parentBtn = parent;
+          child._level = level || 2;
+          return child;
+        }
+        function addHint(stage, text) {
+          var hint = stage.querySelector(".orbit-hint");
+          if (!hint) { hint = el("p", "orbit-hint"); stage.appendChild(hint); }
+          hint.textContent = text;
+        }
+        function planetByTab(stage, tabId) {
+          return stage ? stage.querySelector('[data-planet-tab="' + tabId + '"]') : null;
         }
         function place(rec) {
           var stage = rec.stage, w = stage.clientWidth, h = stage.clientHeight;
           if (!w || !h) return;
-          var cx = w / 2, cy = h / 2;
-          var rx = Math.max(64, Math.min(w * 0.41, w / 2 - 54));
-          var ry = Math.max(72, h / 2 - 98);
+          var cx = w / 2, cy = h / 2, n = rec.mothers.length;
+          var mobile = w < 700, hasMoons = rec.moons.length > 0;
+          /* Vòng mẹ chừa đủ đất quanh mỗi mẹ cho quỹ đạo vệ tinh */
+          var rx = hasMoons
+            ? (mobile ? w * 0.22 : Math.min(w * 0.305, n <= 3 ? 295 : 330))
+            : (mobile ? w * 0.30 : Math.min(w * 0.34, 360));
+          var ry = Math.max(92, hasMoons ? h / 2 - (mobile ? 178 : 198) : h / 2 - 112);
+          var tilt = -0.06, ct = Math.cos(tilt), st = Math.sin(tilt);
+          var a0 = -Math.PI / 2 + (n === 5 ? 0.32 : n === 3 ? 0.2 : 0);
+          rec.mothers.forEach(function (b, i) {
+            var a = a0 + Math.PI * 2 * i / n + rec.t * MOTHER_SPEED + rec.phase;
+            var sn = Math.sin(a), x = Math.cos(a) * rx, y = sn * ry;
+            b._x = cx + x * ct - y * st;
+            b._y = cy + x * st + y * ct;
+            b.style.left = b._x.toFixed(1) + "px";
+            b.style.top = b._y.toFixed(1) + "px";
+            b.style.transform = "translateX(-50%) scale(" + (0.94 + 0.10 * (sn + 1) / 2).toFixed(3) + ")";
+            b.style.zIndex = b === rec.active ? 12 : (sn > 0 ? 7 : 3);
+            b.style.opacity = "";
+          });
+          /* Vệ tinh: bậc 2 quanh mẹ trước, bậc 3 quanh nhóm sau */
+          var rings = [null, null];
+          [2, 3].forEach(function (level) {
+            rec.moons.forEach(function (b) {
+              if ((b._level || 2) !== level || b.hidden) return;
+              var p = b._parentBtn;
+              if (p._x == null) return;
+              var lit = b.classList.contains("is-lit");
+              var count = b._moonCount || 1;
+              var base = level >= 3
+                ? (count <= 2 ? 104 : count <= 4 ? 118 : 128)
+                : [0, 108, 112, 118, 126, 134, 138][Math.min(count, 6)];
+              if (mobile) base *= 0.76;
+              var targetR = lit ? base : base * 0.60;
+              var targetS = lit ? 1 : 0.66;
+              b._r = (b._r == null || reduced) ? targetR : b._r + (targetR - b._r) * 0.09;
+              b._sc = (b._sc == null || reduced) ? targetS : b._sc + (targetS - b._sc) * 0.09;
+              var a = -Math.PI / 2 + Math.PI * 2 * (b._moonIdx || 0) / count
+                + (p._moonPhase || 0) + rec.t * MOON_SPEED * (level >= 3 ? -0.8 : 1);
+              var x = p._x + Math.cos(a) * b._r;
+              var y = p._y + Math.sin(a) * b._r * 0.86;
+              var mx = lit ? 56 : 34;
+              b._x = Math.min(w - mx, Math.max(mx, x));
+              b._y = Math.min(h - (lit ? 78 : 54), Math.max(lit ? 50 : 32, y));
+              b.style.left = b._x.toFixed(1) + "px";
+              b.style.top = b._y.toFixed(1) + "px";
+              b.style.transform = "translateX(-50%) scale(" + b._sc.toFixed(3) + ")";
+              b.style.zIndex = lit ? (level >= 3 ? 22 : 16) : 2;
+              b.style.opacity = "";
+              if (lit && !rings[level - 2]) rings[level - 2] = { p: p, r: b._r };
+            });
+          });
+          /* Quỹ đạo vẽ sẵn 3 elip: vòng mẹ, vòng vệ tinh đang sáng, vòng bậc 3 */
           var svg = stage.querySelector(".pnav-orbits");
           if (svg) {
             svg.setAttribute("viewBox", "0 0 " + w + " " + h);
             svg.removeAttribute("preserveAspectRatio");
-            var want = rec.levels.length;
-            while (svg.childNodes.length > want) svg.removeChild(svg.lastChild);
-            while (svg.childNodes.length < want) {
+            while (svg.childNodes.length < 3) {
               svg.appendChild(document.createElementNS("http://www.w3.org/2000/svg", "ellipse"));
             }
-            rec.levels.forEach(function (o, i) {
-              var c = ORBITS[o] || ORBITS[0], e = svg.childNodes[i];
-              e.setAttribute("cx", cx); e.setAttribute("cy", cy);
-              e.setAttribute("rx", (rx * c.s).toFixed(1));
-              e.setAttribute("ry", (ry * c.s * c.ry).toFixed(1));
-              e.setAttribute("transform", "rotate(" + (c.tilt * 180 / Math.PI).toFixed(1) + " " + cx + " " + cy + ")");
-              if (o > 0) e.setAttribute("class", "pnav-orbit-in"); else e.removeAttribute("class");
+            while (svg.childNodes.length > 3) svg.removeChild(svg.lastChild);
+            var e0 = svg.childNodes[0];
+            e0.removeAttribute("class");
+            e0.setAttribute("cx", cx); e0.setAttribute("cy", cy);
+            e0.setAttribute("rx", rx.toFixed(1)); e0.setAttribute("ry", ry.toFixed(1));
+            e0.setAttribute("transform", "rotate(" + (tilt * 180 / Math.PI).toFixed(1) + " " + cx + " " + cy + ")");
+            e0.removeAttribute("display");
+            rings.forEach(function (ring, i) {
+              var e = svg.childNodes[i + 1];
+              if (!ring) { e.setAttribute("display", "none"); return; }
+              e.removeAttribute("display");
+              e.setAttribute("class", i ? "moon-ring-3" : "moon-ring");
+              e.setAttribute("cx", ring.p._x.toFixed(1)); e.setAttribute("cy", ring.p._y.toFixed(1));
+              e.setAttribute("rx", ring.r.toFixed(1)); e.setAttribute("ry", (ring.r * 0.86).toFixed(1));
+              e.removeAttribute("transform");
             });
           }
-          rec.planets.forEach(function (p) {
-            var c = ORBITS[p.orbit] || ORBITS[0];
-            var a = p.a0 + rec.t * c.speed + rec.phase;
-            var sn = Math.sin(a);
-            var x = Math.cos(a) * rx * c.s, y = sn * ry * c.s * c.ry;
-            var ct = Math.cos(c.tilt), st = Math.sin(c.tilt);
-            p.btn.style.left = (cx + x * ct - y * st).toFixed(1) + "px";
-            p.btn.style.top = (cy + x * st + y * ct).toFixed(1) + "px";
-            p.btn.style.transform = "translateX(-50%) scale(" + (0.88 + 0.18 * (sn + 1) / 2).toFixed(3) + ")";
-            p.btn.style.zIndex = sn > 0 ? 6 + (3 - p.orbit) : 1;
-            if (!p.btn.classList.contains("is-dim")) p.btn.style.opacity = (0.84 + 0.16 * (sn + 1) / 2).toFixed(2);
-            else p.btn.style.opacity = "";
-          });
         }
         function wirePause(stage) {
           stage.addEventListener("pointerover", function (e) {
@@ -7125,6 +7169,14 @@
             b.removeAttribute("role");
           });
           register(stage); wirePause(stage);
+          Array.prototype.forEach.call(stage.querySelectorAll("[data-planet-tab]"), function (b) {
+            wireMother(stage, b);
+            /* Mẹ có vệ tinh: bấm vào thì ở lại xem con sáng lên, không cuộn xuống */
+            if (["okrTabCaNhan", "okrTabFile", "smTabVanBan"].indexOf(b.getAttribute("data-planet-tab")) !== -1) {
+              b.setAttribute("data-no-scroll", "1");
+            }
+          });
+          addHint(stage, "Bấm một hành tinh bậc 1 — vệ tinh của nó sẽ sáng lên quanh nó.");
         });
         var okrStage = document.querySelector("#node-okr-tham-chieu [data-planet-nav]");
         if (okrStage) okrStage.classList.add("stage-okr");
@@ -7140,11 +7192,12 @@
           { key: "Nhu", name: "Như", full: "Lê Thị Quỳnh Như", sub: "Toán · từ S1.2027", color: "green2", size: 52, ring: true }
         ];
         var okrSubGV = null, okrSubDocs = null;
-        if (okrTabs) {
-          okrSubGV = el("div", "sub-branch");
-          okrSubGV.appendChild(subHead("Giáo viên cơ hữu", ["OKR của tổ — Năm", "OKR cá nhân — GV cơ hữu", "Giáo viên"]));
+        if (okrTabs && okrStage) {
+          /* 5 GV cơ hữu là vệ tinh bám quanh mẹ OKR cá nhân */
+          var okrCaNhanPlanet = planetByTab(okrStage, "okrTabCaNhan");
           var gvBtns = GV.map(function (g, i) {
-            var b = makePlanet({ name: g.name, sub: g.sub, color: g.color, size: 44, ring: g.ring, orbit: 1, child: true, selected: i === 0, aria: "Xem OKR cá nhân của " + g.full });
+            var b = makePlanet({ name: g.name, sub: g.sub, color: g.color, size: 42, ring: g.ring, child: true, selected: i === 0, aria: "Xem OKR cá nhân của " + g.full });
+            attachMoon(b, okrCaNhanPlanet);
             b.addEventListener("click", function () {
               selectOnly(gvBtns, b);
               var tab = document.getElementById("okrTabCaNhan"); if (tab) tab.click();
@@ -7160,7 +7213,6 @@
             if (okrStage) okrStage.appendChild(b);
             return b;
           });
-          okrTabs.parentNode.insertBefore(okrSubGV, okrTabs.nextSibling);
           restage(okrStage);
         }
 
@@ -7183,14 +7235,29 @@
               });
             });
           });
-          okrSubDocs = el("div", "sub-branch");
-          var dHead = subHead("13 file tham chiếu", ["OKR", "Tài liệu tham chiếu", "4 nhóm"]);
-          var searchWrap = document.querySelector(".okr-bar .search");
-          if (searchWrap) dHead.appendChild(searchWrap);
-          okrSubDocs.appendChild(dHead);
+          /* Tham chiếu chỉ có 4 nhóm tài liệu làm vệ tinh; bấm một nhóm thì
+             file của đúng nhóm đó mới hiện quanh nhóm (bậc 3), tối đa 6 file.
+             Danh sách 13 file dạng web + ô tìm vẫn nằm trong mục Tham chiếu. */
+          var okrFilePlanet = planetByTab(okrStage, "okrTabFile");
+          var GSHORT = ["Đào tạo & phương pháp", "Hướng dẫn FOKR", "Khắc phục lỗi", "Workspace"];
           var docDetail = el("div"); docDetail.id = "okrDocDetail";
+          var groupBtns = GSHORT.map(function (gname, gi) {
+            var count = docs.filter(function (d) { return d.gi === gi; }).length;
+            var b = makePlanet({ name: gname, sub: count + " file", color: GCOL[gi], size: 46, child: true,
+              ring: gi === 1, aria: "Mở " + count + " file nhóm " + gname + " quanh hành tinh nhóm" });
+            attachMoon(b, okrFilePlanet);
+            b.addEventListener("click", function () {
+              var tab = document.getElementById("okrTabFile"); if (tab) tab.click();
+              groupBtns.forEach(function (x) { x._expanded = x === b; });
+              selectOnly(groupBtns, b);
+              if (okrStage._orbitRec) { syncPlanetStates(okrStage._orbitRec); place(okrStage._orbitRec); }
+            });
+            if (okrStage) okrStage.appendChild(b);
+            return b;
+          });
           var docBtns = docs.map(function (d, i) {
-            var b = makePlanet({ name: SHORT[i] || d.name, sub: d.type, color: GCOL[d.gi], size: 32, orbit: 0, child: true, cls: "is-doc", aria: "Xem tài liệu " + d.name });
+            var b = makePlanet({ name: SHORT[i] || d.name, sub: d.type, color: GCOL[d.gi], size: 36, child: true, cls: "is-doc", aria: "Xem tài liệu " + d.name });
+            attachMoon(b, groupBtns[d.gi], 3);
             b._doc = d;
             b.addEventListener("click", function () {
               selectOnly(docBtns, b);
@@ -7208,32 +7275,9 @@
             if (okrStage) okrStage.appendChild(b);
             return b;
           });
-          var legend = el("div", "planet-legend");
-          ["Đào tạo & phương pháp OKR · 6", "Hướng dẫn sử dụng FOKR · 2", "Khắc phục lỗi & kiểm tra triển khai · 4", "Workspace · 1"].forEach(function (t, i) {
-            var s = el("span", null, t);
-            s.style.setProperty("--lg", COLORS[GCOL[i]][0]);
-            legend.appendChild(s);
-          });
-          okrSubDocs.appendChild(legend);
-          var noDoc = el("p", "planet-empty", "Không có file nào khớp từ khoá."); noDoc.hidden = true;
-          okrSubDocs.appendChild(noDoc);
-          okrTabs.parentNode.insertBefore(okrSubDocs, okrSubGV.nextSibling);
           restage(okrStage);
-          /* Chi tiết file nằm trong phần khóa pass; lưới file phẳng cũ ẩn đi */
-          groupsHost.hidden = true;
           groupsHost.parentNode.insertBefore(docDetail, groupsHost);
-          docDetail.appendChild(el("p", "planet-empty", "Bấm một hành tinh tài liệu ở vòng ngoài cùng của hệ OKR để xem tóm tắt."));
-          var input = document.getElementById("okrSearch");
-          if (input) input.addEventListener("input", function () {
-            var fold = function (t) { return t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d"); };
-            var q = fold(input.value.trim()), any = false;
-            docBtns.forEach(function (b) {
-              var hit = !q || fold(b._doc.name + " " + b._doc.group + " " + b.textContent).indexOf(q) !== -1;
-              b.classList.toggle("is-dim", !hit);
-              if (hit) any = true;
-            });
-            noDoc.hidden = any;
-          });
+          docDetail.appendChild(el("p", "planet-empty", "Trên hệ hành tinh: bấm Tham chiếu, chọn một nhóm tài liệu rồi bấm file để xem tóm tắt. Danh sách đủ 13 file ở ngay bên dưới."));
         }
         function syncOkrSub() {
           var on = document.querySelector('[data-okr-tab][aria-selected="true"]');
@@ -7281,16 +7325,19 @@
         if (smTabs) {
           var PICKS = Array.prototype.slice.call(document.querySelectorAll("[data-sm-doc]"));
           var DCOL = ["blue", "orange", "green", "blue2", "green2"];
-          smSub = el("div", "sub-branch");
-          smSub.appendChild(subHead("5 quyết định", ["SMART", "Văn bản", "Quyết định"]));
+          /* SMART chỉ 5 mẹ; riêng Văn bản có 5 quyết định làm vệ tinh nhãn
+             ngắn bám quanh nó, 4 mẹ còn lại không có con bay rời. */
+          var smVanBanPlanet = planetByTab(smMainStage, "smTabVanBan");
           var smBtns = PICKS.map(function (pick, i) {
             var no = pick.getAttribute("data-sm-doc");
+            var shortSub = pick.querySelector("span") ? pick.querySelector("span").textContent.trim().replace(/\s*·\s*\d{1,2}\/\d{1,2}\/\d{4}$/, "") : pick.getAttribute("data-sm-date");
             var b = makePlanet({
-              name: "QĐ " + no, sub: pick.getAttribute("data-sm-title") + " · " + pick.getAttribute("data-sm-date"),
-              color: DCOL[i], size: no === "499" ? 48 : 42, ring: i % 2 === 1, orbit: 0, child: true,
+              name: "QĐ " + no, sub: shortSub,
+              color: DCOL[i], size: no === "499" ? 46 : 40, ring: no === "499", child: true,
               selected: pick.getAttribute("aria-pressed") === "true",
               aria: "Đọc QĐ " + no + " — " + pick.getAttribute("data-sm-title")
             });
+            attachMoon(b, smVanBanPlanet);
             b.addEventListener("click", function () {
               selectOnly(smBtns, b);
               var tab = document.getElementById("smTabVanBan"); if (tab) tab.click();
@@ -7301,15 +7348,7 @@
             if (smMainStage) smMainStage.appendChild(b);
             return b;
           });
-          smTabs.parentNode.insertBefore(smSub, smTabs.nextSibling);
           restage(smMainStage);
-          var syncSm = function () {
-            var on = document.querySelector('[data-sm-tab][aria-selected="true"]');
-            smSub.hidden = !on || on.getAttribute("data-sm-tab") !== "smPaneVanBan";
-            stages.forEach(place);
-          };
-          document.querySelectorAll("[data-sm-tab]").forEach(function (t) { t.addEventListener("click", syncSm); });
-          syncSm();
         }
         if (smMainStage) {
           var smDash = dashBox("Dashboard SMART");
@@ -7391,18 +7430,20 @@
           thiHost.appendChild(thiStage);
           var thiDetail = document.getElementById("thiDetail");
           var thiChildren = [];
-          var thiFilter = makeFilter(function () { return thiChildren; });
+          var thiMotherByKey = {};
           var gBtns = Object.keys(THI).map(function (k) {
             var g = THI[k];
-            var b = makePlanet({ name: g.name, sub: g.sub, color: g.color, size: 56, orbit: 2,
-              aria: "Làm nổi các cuộc thi nhóm " + g.name + " trên hệ hành tinh" });
+            var b = makePlanet({ name: g.name, sub: g.sub, color: g.color, size: 58,
+              aria: "Chọn nhóm " + g.name + " — các cuộc thi của nhóm sáng lên quanh nó" });
+            thiMotherByKey[k] = b;
             b.addEventListener("click", function () {
-              var on = thiFilter(k);
-              gBtns.forEach(function (x) { x.setAttribute("aria-pressed", String(!!on && x === b)); });
+              selectOnly(gBtns, b);
+              setActiveMother(thiStage, b);
             });
             thiStage.appendChild(b);
             return b;
           });
+          addHint(thiStage, "Bấm một nhóm — cuộc thi của nhóm đó sáng lên quanh nhóm.");
           function renderThiChildren() {
             thiChildren.forEach(function (b) { b.remove(); });
             thiChildren = [];
@@ -7410,9 +7451,10 @@
             Object.keys(THI).forEach(function (k) {
               var g = THI[k];
               (g.years[thiYear] || []).forEach(function (it) {
-                var b = makePlanet({ name: it.name, sub: g.name + " · " + it.sub, color: g.color,
-                  size: 42, orbit: n % 2 === 0 ? 0 : 1, child: true, group: k, ring: !!it.planId,
+                var b = makePlanet({ name: it.name, sub: it.sub, color: g.color,
+                  size: 42, child: true, group: k, ring: !!it.planId,
                   aria: "Xem kế hoạch và kết quả " + it.title });
+                attachMoon(b, thiMotherByKey[k]);
                 n++;
                 b.addEventListener("click", function () {
                   selectOnly(thiChildren, b);
@@ -7433,7 +7475,7 @@
               b.addEventListener("click", function () {
                 thiYear = y[0];
                 gBtns.forEach(function (x) { x.setAttribute("aria-pressed", "false"); });
-                thiFilter = makeFilter(function () { return thiChildren; });
+                if (thiStage._orbitRec) thiStage._orbitRec.active = null;
                 renderThiChildren();
               });
               yp.appendChild(b);
@@ -7518,24 +7560,23 @@
             "Hệ hành tinh hồ sơ giáo viên — 5 nhóm môn ở vòng trong, 8 giáo viên ở vòng ngoài, bấm một giáo viên để xem hồ sơ");
           var detail = document.getElementById("teacherDetail");
           var hsChildren = [];
-          var hsFilter = makeFilter(function () { return hsChildren; });
           var monBtns = MON.map(function (m, i) {
             var b = makePlanet({ name: m.name, sub: m.gv.length + " giáo viên", color: m.color,
-              size: 52, orbit: 2, ring: i === 2, aria: "Làm nổi giáo viên nhóm " + m.name + " trên hệ hành tinh" });
+              size: 56, ring: i === 2, aria: "Chọn môn " + m.name + " — giáo viên " + m.name + " sáng lên quanh môn" });
             b.addEventListener("click", function () {
-              var on = hsFilter(m.name);
-              monBtns.forEach(function (x) { x.setAttribute("aria-pressed", String(!!on && x === b)); });
+              selectOnly(monBtns, b);
+              setActiveMother(hsStage, b);
             });
             hsStage.appendChild(b);
             return b;
           });
-          var hsN = 0;
-          MON.forEach(function (m) {
+          addHint(hsStage, "Bấm một môn — giáo viên của môn đó sáng lên quanh môn.");
+          MON.forEach(function (m, mi) {
             m.gv.forEach(function (t) {
-              var b = makePlanet({ name: t[0], sub: m.name + " · " + t[2], color: m.color,
-                size: 44, orbit: hsN % 2 === 0 ? 0 : 1, child: true, group: m.name,
+              var b = makePlanet({ name: t[0].split(" ").pop(), sub: t[2], color: m.color,
+                size: 42, child: true, group: m.name,
                 aria: "Xem hồ sơ " + t[0] + " — " + m.name + ", " + t[2] });
-              hsN++;
+              attachMoon(b, monBtns[mi]);
               b.addEventListener("click", function () {
                 selectOnly(hsChildren, b);
                 var show = function () {
@@ -7689,26 +7730,25 @@
           var hopStage = makeStage("sub-stage stage-unified", "Họp Tổ",
             "Hệ hành tinh Họp Tổ — các tháng ở vòng trong, các lần đã họp ở vòng ngoài, bấm một lần họp để mở biên bản");
           var hopChildren = [];
-          var hopFilter = makeFilter(function () { return hopChildren; });
           var hopBtns = hopMonths.map(function (t, i) {
-            var b = makePlanet({ name: t.thang, sub: t.lan.length + " lần đã họp", color: t.color,
-              size: 50, orbit: 2, ring: i === hopMonths.length - 1,
-              aria: "Làm nổi các lần họp " + t.thang + " trên hệ hành tinh" });
+            var b = makePlanet({ name: t.ngan, sub: t.lan.length + " lần đã họp · 2026", color: t.color,
+              size: 54, ring: i === hopMonths.length - 1,
+              aria: "Chọn " + t.thang + " — các lần họp của tháng sáng lên quanh tháng" });
             b.addEventListener("click", function () {
-              var on = hopFilter(t.thang);
-              hopBtns.forEach(function (x) { x.setAttribute("aria-pressed", String(!!on && x === b)); });
+              selectOnly(hopBtns, b);
+              setActiveMother(hopStage, b);
             });
             hopStage.appendChild(b);
             return b;
           });
-          var hopN = 0;
-          hopMonths.forEach(function (t) {
+          addHint(hopStage, "Bấm một tháng — các lần họp của tháng đó sáng lên quanh tháng.");
+          hopMonths.forEach(function (t, ti) {
             t.lan.forEach(function (m) {
               var b = makePlanet({ name: "Lần " + m.n, sub: m.ngay || t.thang, color: t.color,
-                size: 42, orbit: hopN % 2 === 0 ? 0 : 1, child: true, group: t.thang,
+                size: 40, child: true, group: t.thang,
                 ring: !!(hopLast && m.n === hopLast.m.n), selected: !!(hopLast && m.n === hopLast.m.n),
                 aria: "Xem biên bản Họp Tổ Lần " + m.n + (m.ngay ? " ngày " + m.ngay : "") });
-              hopN++;
+              attachMoon(b, hopBtns[ti]);
               b.addEventListener("click", function () {
                 selectOnly(hopChildren, b);
                 var show = function () { showHop(t, m); if (window.hopSync) window.hopSync(); };
@@ -8040,14 +8080,16 @@
               aria: "Xem nhắc nhở các mốc sắp tới của Tổ KHTN", label: "Nhắc nhở", show: showNhacNho }
           ];
           var tkBtns = tkItems.map(function (it, i) {
-            var b = makePlanet({ name: it.name, sub: it.sub, color: it.color, size: it.size, ring: it.ring, orbit: i, selected: i === 0, aria: it.aria });
+            var b = makePlanet({ name: it.name, sub: it.sub, color: it.color, size: it.size, ring: it.ring, selected: i === 0, aria: it.aria });
             b.addEventListener("click", function () {
               selectOnly(tkBtns, b);
+              setActiveMother(tkStage, b);
               if (unlocked("thongke", it.label, it.show)) it.show();
             });
             tkStage.appendChild(b);
             return b;
           });
+          addHint(tkStage, "Bấm một hành tinh để xem chi tiết.");
           tkHost.appendChild(tkStage);
           register(tkStage); wirePause(tkStage);
           var DD_WEEKS = [["OR",124,3],["1",94,0],["2",94,0],["3",94,1],["4",95,0],["5",96,0],["6",93,0],["7",90,0],["8",134,3],["9",87,2],["10",115,1],["11",120,0],["12",96,1],["13",93,0],["14",110,0],["15",97,0]];
