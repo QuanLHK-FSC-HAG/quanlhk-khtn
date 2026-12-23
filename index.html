@@ -4,10 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light" />
-    <link rel="icon" type="image/png" href="favicon.png" />
-    <meta property="og:image" content="og-image.png" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:image" content="og-image.png" />
+    <link rel="icon" href="data:," />
     <title>Tổ KHTN - Fschool Hậu Giang</title>
     <meta property="og:title" content="Tổ KHTN - Fschool Hậu Giang" />
     <meta name="twitter:title" content="Tổ KHTN - Fschool Hậu Giang" />
@@ -930,6 +927,7 @@
       .okr27 .o27-scroll { overflow-x: auto; }
       .okr27 .o27-link { display: inline-block; background: var(--blue); color: #fff; text-decoration: none; font-weight: 700; border-radius: 999px; padding: 8px 16px; margin: 8px 8px 4px 0; }
       .okr27 .o27-link:hover { background: var(--green); }
+      @media (max-width: 560px) { .okr27 { padding: 14px 12px; } .okr27 table { font-size: 13px; } .okr27 th, .okr27 td { padding: 6px 5px; } .okr27 .o27-scroll { overflow-x: visible; } }
       .okr-tabs {
         display: flex; flex-wrap: wrap; gap: 2px; padding: 3px; margin-bottom: 16px;
         background: rgba(255,255,255,0.65); border: 1px solid var(--line); border-radius: 12px;
@@ -1235,6 +1233,8 @@
       .obj2-card .kr-ev-title { margin-top: 0; }
       .obj2-card.wait { grid-column: 1 / -1; border-style: dashed; border-color: rgba(242,101,34,0.5); background: rgba(242,101,34,0.045); }
       .obj2-card .wait-line { font-size: 13.5px; color: #b34a10; font-weight: 700; line-height: 1.6; margin: 10px 0 2px; }
+      .obj2-card.done { grid-column: 1 / -1; border-color: rgba(22,163,74,0.45); background: var(--green-soft); }
+      .obj2-card .done-line { font-size: 13.5px; color: #128a3e; font-weight: 700; line-height: 1.6; margin: 10px 0 2px; }
       @media (max-width: 860px) {
         .k2-head { display: none; }
         .k2-row { grid-template-columns: 1fr; gap: 12px; }
@@ -1719,6 +1719,50 @@
         .nn-row { flex-wrap: wrap; gap: 10px; }
         .nn-when { margin-left: 74px; }
       }
+
+      /* Thành tích + khen thưởng GV cơ hữu 2026: bấm tên giáo viên mới mở,
+         mỗi người một dòng thống kê riêng */
+      .tt-acc { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; }
+      .tt-row { background: var(--card-solid); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
+      .tt-row.tt-open { border-color: rgba(0,102,179,.45); box-shadow: var(--shadow); }
+      .tt-row-btn { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 14px; width: 100%;
+        border: 0; background: none; cursor: pointer; font: inherit; text-align: left; padding: 13px 16px; min-height: 2.9rem; }
+      .tt-row-btn:hover { background: var(--blue-soft); }
+      .tt-who { flex: 1 1 200px; min-width: 0; }
+      .tt-who .tt-name { display: block; font-size: 15.5px; font-weight: 800; color: var(--ink); letter-spacing: -0.01em; }
+      .tt-who .tt-role { display: block; font-size: 12.5px; font-weight: 600; color: var(--ink-3); margin-top: 2px; }
+      .tt-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+      .tt-chips span { font-size: 12px; font-weight: 700; border-radius: 999px; padding: 3px 11px; white-space: nowrap; }
+      .tt-chips .tt-c-blue { color: var(--blue); background: var(--blue-soft); }
+      .tt-chips .tt-c-orange { color: #c24e12; background: var(--red-soft); }
+      .tt-chips .tt-c-green { color: #128a3e; background: var(--green-soft); }
+      .tt-row-btn .tt-chev { flex: 0 0 auto; width: 18px; height: 18px; color: var(--blue); transition: transform .2s; }
+      .tt-row.tt-open .tt-chev { transform: rotate(180deg); }
+      .tt-body { padding: 2px 16px 16px; }
+      .tt-cols { display: grid; grid-template-columns: 1.7fr 1fr; gap: 12px; }
+      .tt-mon { margin: 20px 0 0; }
+      .tt-mon:first-child { margin-top: 0; }
+      .tt-mon-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin: 0 0 10px; }
+      .tt-mon-head h4 { margin: 0; font-size: 16.5px; letter-spacing: -0.01em; }
+      .tt-mon-head .tt-mon-n { font-size: 12px; font-weight: 800; color: var(--blue); background: var(--blue-soft); border-radius: 999px; padding: 3px 11px; }
+      .tt-mon-empty { background: #f6f8fb; border: 1px dashed rgba(28,36,48,.20); border-radius: 14px; padding: 13px 16px; font-size: 13.5px; line-height: 1.6; color: var(--ink-2); margin: 0; }
+      .tt-sub { margin: 0 0 6px; font-size: 12px; font-weight: 800; letter-spacing: 0.04em; color: var(--ink-3); }
+      .tt-sub + ul { margin-bottom: 12px; }
+      .tt-col > ul:last-child, .tt-sub:last-child { margin-bottom: 0; }
+      .tt-col { border-radius: 14px; padding: 13px 15px; background: var(--blue-soft); }
+      .tt-col.tt-col-orange { background: var(--red-soft); }
+      .tt-col.tt-col-green { background: var(--green-soft); }
+      .tt-col h5 { margin: 0 0 8px; font-size: 13px; font-weight: 800; letter-spacing: 0.02em; color: var(--blue); }
+      .tt-col.tt-col-orange h5 { color: #c24e12; }
+      .tt-col.tt-col-green h5 { color: #128a3e; }
+      .tt-col ul { list-style: none; margin: 0; padding: 0; }
+      .tt-col li { font-size: 13.5px; color: var(--ink-2); line-height: 1.55; padding: 5px 0;
+        border-top: 1px solid rgba(28,36,48,0.08); }
+      .tt-col li:first-child { border-top: 0; padding-top: 0; }
+      .tt-col li b { color: var(--ink); }
+      .tt-col .tt-none { margin: 0; font-size: 13.5px; color: var(--ink-3); line-height: 1.55; }
+      @media (max-width: 820px) { .tt-cols { grid-template-columns: 1fr; } }
+      @media (prefers-reduced-motion: reduce) { .tt-row-btn .tt-chev { transition: none; } }
 
 
       .dd-total { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-top: 14px;
@@ -2396,7 +2440,6 @@
           <p class="m-foot">Từ <b>S1.2027 (01/01/2027–30/06/2027)</b>, <b>cả 5 giáo viên cơ hữu — Quan, Phước, Đăng, Huy và Như — đều làm OKR cá nhân</b> theo mô hình này; khung chuẩn bị nằm ở tab OKR cá nhân, phần S1.2027. <b>Lượm, Liêm, Thư là thỉnh giảng</b> nên không tham gia OKR cá nhân.</p>
         </div>
 
-
         <div class="okr27" id="okr2027Draft" aria-label="OKR 2027 bản nháp lấy góp ý">
           <h3>OKR 2027 — bản nháp lấy góp ý <span class="o27-badge">2 mục tiêu</span></h3>
           <p><b>AI first</b> thể hiện trong giá trị mang lại của hoạt động, không nhất thiết dựng app: dạy/học công nghệ, quảng bá bằng công nghệ, chia sẻ/đồng hành qua họp tổ cũng là vận hành. OKR là KPI nâng cao: ít, rõ nét, thể hiện quan điểm quyết tâm làm. Việc thường quy nằm ở checklist/vận hành, không đưa hết thành KR; <b>hồ sơ PL1/PL4 không nằm trong OKR</b>. <b>Thỉnh giảng không OKR/checkpoint</b>; vận hành không quá tải là điều kiện làm việc trong checklist, không thêm KR thứ ba.</p>
@@ -2739,7 +2782,7 @@
 
           <div class="okr-obj2" aria-labelledby="okrObj2Title">
             <p class="okr-objective"><span class="o-label">Mục tiêu 2:</span> Phát triển chuyên môn giáo viên</p>
-            <p class="okr-scope">Lần báo cáo này <b>chỉ báo cáo KR2 và KR3</b> — cả hai đạt <b>2/1 = 200%</b>. <b>KR1 chưa điền số</b>, chờ điểm feedback cuối học kỳ của học sinh; minh chứng triển khai vẫn ghi đầy đủ ở dưới để đối chiếu khi có feedback.</p>
+            <p class="okr-scope">Đã có <b>kết quả feedback cuối</b> (số cuối thầy chốt 23/12/2026): <b>KR1 đạt 4,59/5</b> trên mục tiêu 4,2/5 = <b>109,3% mục tiêu</b>; <b>KR2 và KR3</b> đều đạt <b>2/1 = 200%</b>.</p>
 
             <div class="fokr2" aria-label="Mô phỏng bảng FOKR của mục tiêu 2">
               <div class="fokr2-top">
@@ -2757,15 +2800,15 @@
 
               <div class="k2-row">
                 <div>
-                  <div class="k2-tags"><span class="fokr-kr-tag">KR1</span><span class="k2-state k2-state-wait">Chờ feedback cuối học kỳ</span></div>
+                  <div class="k2-tags"><span class="fokr-kr-tag">KR1</span><span class="k2-state k2-state-on">Đã có kết quả cuối · 23/12/2026</span></div>
                   <p class="k-name">Triển khai lớp học đảo ngược môn Tin học và có feedback cuối học kỳ đạt 4.2/5</p>
                   <p class="k-owner">Phụ trách: <b>Lê Hữu Kỳ Quan (QuanLHK)</b></p>
                 </div>
                 <div class="k2-cells">
                   <span class="k2-num" data-label="Khởi điểm">0</span>
-                  <span class="k2-num" data-label="Hiện tại"><input type="text" inputmode="decimal" id="obj2Val1" placeholder="–" aria-label="KR1 mục tiêu 2, giá trị hiện tại — chưa điền, chờ feedback cuối học kỳ" /></span>
+                  <span class="k2-num" data-label="Hiện tại"><input type="text" inputmode="decimal" id="obj2Val1" value="4,59" aria-label="KR1 mục tiêu 2, giá trị hiện tại — feedback Tin học 4,59 trên 5, số cuối thầy chốt 23/12/2026" /></span>
                   <span class="k2-num" data-label="Mục tiêu">4.2</span>
-                  <span class="k2-pct wait" data-label="Hoàn thành" id="obj2Pct1">Chưa điền — chờ feedback</span>
+                  <span class="k2-pct" data-label="Hoàn thành" id="obj2Pct1">109,3% <span class="plus">(+109,3%)</span></span>
                 </div>
               </div>
 
@@ -2797,7 +2840,7 @@
                 </div>
               </div>
 
-              <p class="fokr2-note">Mô phỏng giao diện FOKR theo ảnh hệ thống, không phải FOKR thật. Sửa ô “Hiện tại” chỉ để tính thử tại đây; số báo cáo đã chốt là KR2 = 2, KR3 = 2, KR1 để trống.</p>
+              <p class="fokr2-note">Mô phỏng giao diện FOKR theo ảnh hệ thống, không phải FOKR thật. Sửa ô “Hiện tại” chỉ để tính thử tại đây; số báo cáo đã chốt là KR1 = 4,59 (109,3% mục tiêu 4,2/5), KR2 = 2, KR3 = 2. Nguồn KR1: số cuối thầy chốt 23/12/2026.</p>
             </div>
 
             <div class="obj2-ev" id="obj2Evidence">
@@ -2830,8 +2873,8 @@
                 </ol>
               </div>
 
-              <div class="obj2-card wait">
-                <p class="kr-ev-title">KR1 — ĐÃ TRIỂN KHAI, CHƯA BÁO CÁO SỐ</p>
+              <div class="obj2-card done">
+                <p class="kr-ev-title">MINH CHỨNG KR1 — FEEDBACK TIN HỌC 4,59/5</p>
                 <ol class="kr-ev">
                   <li>
                     <span class="e-name">Kịch bản FCIA 3 giai đoạn và bài mẫu</span>
@@ -2842,7 +2885,7 @@
                     <p class="e-desc">Phổ biến kịch bản FCIA cho tổ (biên bản Lần 2); báo cáo FCIA hàng tuần đến <b>Tuần 15–17</b>.</p>
                   </li>
                 </ol>
-                <p class="wait-line">KR1: chờ điểm feedback cuối học kỳ, mốc 4.2/5. Chưa có số liệu.</p>
+                <p class="done-line">KR1: feedback Tin học 109 lượt đánh giá, ĐTB chung 4,59/5 (TC1 Chuẩn bị 4,64 · TC2 Theo dõi 4,67 · TC3 Hỗ trợ 4,53 · TC4 Định hướng 4,53) — đạt 109,3% mục tiêu 4,2/5. Nguồn: số cuối thầy chốt 23/12/2026.</p>
               </div>
             </div>
 
@@ -2851,7 +2894,7 @@
                 <h4>Nhận xét mục tiêu 2 dán lên FOKR</h4>
                 <button type="button" class="btn btn-save" id="obj2CopyBtn">Sao chép nhận xét</button>
               </div>
-              <p id="obj2CopyText">KR2 = 2/1 chia sẻ chuyên môn (200%): tập huấn Google AI Studio 2 đợt, 112 học viên hệ thống FSchool đánh giá 4,50/5 và 21 giáo viên FSC Hậu Giang đánh giá 4,57/5. KR3 = 2/1 sản phẩm công nghệ (200%): FCIA Agent báo cáo lớp học đảo ngược chạy hàng tuần nội bộ và THOC Bộ môn Tin học cho học sinh học, kiểm tra. KR1 lớp học đảo ngược Tin học đang triển khai theo FCIA, chờ feedback cuối học kỳ.</p>
+              <p id="obj2CopyText">KR2 = 2/1 chia sẻ chuyên môn (200%): tập huấn Google AI Studio 2 đợt, 112 học viên hệ thống FSchool đánh giá 4,50/5 và 21 giáo viên FSC Hậu Giang đánh giá 4,57/5. KR3 = 2/1 sản phẩm công nghệ (200%): FCIA Agent báo cáo lớp học đảo ngược chạy hàng tuần nội bộ và THOC Bộ môn Tin học cho học sinh học, kiểm tra. KR1 lớp học đảo ngược Tin học triển khai theo FCIA, feedback cuối học kỳ 109 lượt đánh giá đạt 4,59/5 (TC1 4,64; TC2 4,67; TC3 4,53; TC4 4,53), bằng 109,3% mục tiêu 4,2/5 (số cuối chốt 23/12/2026).</p>
               <p class="copy-status" id="obj2CopyStatus" role="status" hidden></p>
             </div>
           </div>
@@ -3075,11 +3118,11 @@
         <div class="okr-team" aria-labelledby="okrTeamTitle">
           <div class="okr-team-head">
             <h3 id="okrTeamTitle">OKR của tổ — Tổ chuyên môn</h3>
-            <span class="okr-excellent">KR2 120% · KR3 140% · KR1 chờ feedback</span>
+            <span class="okr-excellent">KR1 102,0% · KR2 120% · KR3 140%</span>
             <span class="okr-excellent">Trải nghiệm: Amazing · 200%</span>
           </div>
           <p class="okr-objective"><span class="o-label">Mục tiêu 1:</span> Phát triển chuyên môn giáo viên</p>
-          <p class="okr-scope">OKR của <b>cả Tổ chuyên môn</b>, kỳ <b>S2.2026 (01/07/2026–31/12/2026)</b>, tách riêng với OKR cá nhân của từng giáo viên cơ hữu. Lần báo cáo này <b>KR2 đạt 6/5 = 120%</b> và <b>KR3 đạt 7/5 = 140%</b>; <b>KR1 chưa điền số</b>, chờ điểm feedback GPA cả tổ cuối kỳ.</p>
+          <p class="okr-scope">OKR của <b>cả Tổ chuyên môn</b>, kỳ <b>S2.2026 (01/07/2026–31/12/2026)</b>, tách riêng với OKR cá nhân của từng giáo viên cơ hữu. Đã có <b>kết quả feedback cuối cả tổ</b> (số cuối thầy chốt 23/12/2026): <b>KR1 đạt 4,59/5</b> trên mục tiêu GPA 4,5/5 = <b>102,0% mục tiêu</b>; <b>KR2 đạt 6/5 = 120%</b> và <b>KR3 đạt 7/5 = 140%</b>.</p>
 
           <div class="fokr2 team-fokr" aria-label="Mô phỏng bảng FOKR của OKR tổ chuyên môn">
             <div class="fokr2-top">
@@ -3097,15 +3140,15 @@
 
               <div class="k2-row">
                 <div>
-                  <div class="k2-tags"><span class="fokr-kr-tag">KR1</span><span class="k2-state k2-state-wait">Chờ feedback GPA cuối kỳ</span></div>
+                  <div class="k2-tags"><span class="fokr-kr-tag">KR1</span><span class="k2-state k2-state-on">Đã có kết quả cuối · 23/12/2026</span></div>
                   <p class="k-name">Triển khai lớp học đảo ngược và các hoạt động liên quan ở các bộ môn và có điểm feedback GPA cả tổ trung bình đạt ít nhất 4.5/5</p>
                   <p class="k-owner">Phụ trách: <b>Lê Hữu Kỳ Quan (QuanLHK)</b></p>
                 </div>
                 <div class="k2-cells">
                   <span class="k2-num" data-label="Khởi điểm">0</span>
-                  <span class="k2-num" data-label="Hiện tại"><input type="text" inputmode="decimal" id="teamVal1" placeholder="–" aria-label="KR1 OKR tổ, giá trị hiện tại — chưa điền, chờ feedback GPA cả tổ cuối kỳ" /></span>
+                  <span class="k2-num" data-label="Hiện tại"><input type="text" inputmode="decimal" id="teamVal1" value="4,59" aria-label="KR1 OKR tổ, giá trị hiện tại — feedback GPA cả tổ 4,59 trên 5, số cuối thầy chốt 23/12/2026" /></span>
                   <span class="k2-num" data-label="Mục tiêu">4.5</span>
-                  <span class="k2-pct wait" data-label="Hoàn thành" id="teamPct1">Chưa điền — chờ feedback</span>
+                  <span class="k2-pct" data-label="Hoàn thành" id="teamPct1">102,0% <span class="plus">(+102,0%)</span></span>
                 </div>
               </div>
 
@@ -3137,7 +3180,7 @@
                 </div>
               </div>
 
-            <p class="fokr2-note">Mô phỏng giao diện FOKR theo ảnh hệ thống, không phải FOKR thật. Sửa ô “Hiện tại” chỉ để tính thử tại đây; số báo cáo đã chốt là KR2 = 6, KR3 = 7, KR1 để trống chờ feedback GPA cả tổ.</p>
+            <p class="fokr2-note">Mô phỏng giao diện FOKR theo ảnh hệ thống, không phải FOKR thật. Sửa ô “Hiện tại” chỉ để tính thử tại đây; số báo cáo đã chốt là KR1 = 4,59 (102,0% mục tiêu GPA 4,5/5), KR2 = 6, KR3 = 7. Nguồn KR1: số cuối thầy chốt 23/12/2026.</p>
           </div>
 
           <div class="obj2-ev" id="teamKrEvidence">
@@ -3210,8 +3253,8 @@
               </ol>
             </div>
 
-            <div class="obj2-card wait">
-              <p class="kr-ev-title">KR1 — ĐÃ TRIỂN KHAI, CHƯA BÁO CÁO SỐ</p>
+            <div class="obj2-card done">
+              <p class="kr-ev-title">MINH CHỨNG KR1 — FEEDBACK CẢ TỔ 4,59/5</p>
               <ol class="kr-ev">
                 <li>
                   <span class="e-name">FCIA ở các bộ môn văn hóa</span>
@@ -3222,7 +3265,7 @@
                   <p class="e-desc">Báo cáo lớp học đảo ngược tổng hợp hàng tuần, đến <b>Tuần 15–17</b>.</p>
                 </li>
               </ol>
-              <p class="wait-line">KR1: chờ điểm feedback GPA cả tổ, mốc 4.5/5. Chưa có số liệu.</p>
+              <p class="done-line">KR1: cả 8 giáo viên Tổ Khoa học tự nhiên, 545 lượt đánh giá, ĐTB chung 4,59/5 (TC1 Chuẩn bị 4,62 · TC2 Theo dõi 4,61 · TC3 Hỗ trợ 4,54 · TC4 Định hướng 4,61) — đạt 102,0% mục tiêu GPA 4,5/5. Nguồn: số cuối thầy chốt 23/12/2026.</p>
             </div>
           </div>
 
@@ -3231,7 +3274,7 @@
               <h4>Nhận xét OKR tổ chuyên môn dán lên FOKR</h4>
               <button type="button" class="btn btn-save" id="teamCopyBtn">Sao chép nhận xét</button>
             </div>
-            <p id="teamCopyText">KR2 = 6/5 sản phẩm vibe-code (120%): FCIA Agent, THOC Bộ môn Tin học, webapp Tập huấn Google AI Studio, Ôn tập cuối HK1, FAnRoC 2627 và Stempetition 2627. KR3 = 7/5 lượt chia sẻ chuyên môn (140%), tách từng món lồng ghép trong họp tổ: phổ biến FCIA, kế hoạch Stempetition, KHKT ngôn ngữ ký hiệu, vận hành FAnRoC, Agent quản lý FCIA, cùng tập huấn Google AI Studio 2 đợt trong và ngoài trường. KR1 lớp học đảo ngược các bộ môn đang triển khai theo FCIA, chờ feedback GPA cả tổ cuối kỳ.</p>
+            <p id="teamCopyText">KR2 = 6/5 sản phẩm vibe-code (120%): FCIA Agent, THOC Bộ môn Tin học, webapp Tập huấn Google AI Studio, Ôn tập cuối HK1, FAnRoC 2627 và Stempetition 2627. KR3 = 7/5 lượt chia sẻ chuyên môn (140%), tách từng món lồng ghép trong họp tổ: phổ biến FCIA, kế hoạch Stempetition, KHKT ngôn ngữ ký hiệu, vận hành FAnRoC, Agent quản lý FCIA, cùng tập huấn Google AI Studio 2 đợt trong và ngoài trường. KR1 lớp học đảo ngược các bộ môn triển khai theo FCIA, feedback GPA cả tổ 8 giáo viên, 545 lượt đánh giá đạt 4,59/5 (TC1 4,62; TC2 4,61; TC3 4,54; TC4 4,61), bằng 102,0% mục tiêu 4,5/5 (số cuối chốt 23/12/2026).</p>
             <p class="copy-status" id="teamCopyStatus" role="status" hidden></p>
           </div>
 
@@ -5281,7 +5324,7 @@
             { view: "hopto", section: "node-hop-to", name: "Họp Tổ", c: "#2ea36b", cl: "#93dcb4", cd: "#0f6b3e", glow: "rgba(46,163,107,.65)",
               kids: ["Tháng 8", "Tháng 9", "Tháng 10", "Tháng 11", "Tháng 12"] },
             { view: "thongke", section: "node-thong-ke-nhac-nho", name: "Thống kê & nhắc nhở", c: "#ff8a50", cl: "#ffd0ae", cd: "#b34a10", glow: "rgba(255,138,80,.65)",
-              kids: ["Thống kê|Thống kê đào tạo", "Điểm danh|Điểm danh tiết học", "Nhắc nhở"] },
+              kids: ["Thống kê|Thống kê đào tạo", "Điểm danh|Điểm danh tiết học", "Thành tích GV 2026", "Nhắc nhở"] },
             { view: "fcia", section: "node-fcia", name: "FCIA", c: "#16A34A", cl: "#6fce97", cd: "#0b5c2a", glow: "rgba(22,163,74,.65)",
               kids: ["Tổng quan", "Báo cáo tuần", "Feedback"] },
             { view: "okr", section: "node-okr-tham-chieu", name: "OKR", c: "#F26522", cl: "#ffb37e", cd: "#9c3a08", glow: "rgba(242,101,34,.65)",
@@ -6434,10 +6477,10 @@
           });
         }
 
-        /* ----- OKR cá nhân mục tiêu 2: chỉ KR2, KR3 có số; KR1 trống chờ feedback ----- */
+        /* ----- OKR cá nhân mục tiêu 2: KR1 feedback 4,59/5 (109,3%), KR2/KR3 = 2 ----- */
         (function () {
           var rows = [
-            { input: "obj2Val1", out: "obj2Pct1", target: 4.2, empty: "Chưa điền — chờ feedback" },
+            { input: "obj2Val1", out: "obj2Pct1", target: 4.2, empty: "Chưa điền" },
             { input: "obj2Val2", out: "obj2Pct2", target: 1, empty: "Chưa điền" },
             { input: "obj2Val3", out: "obj2Pct3", target: 1, empty: "Chưa điền" }
           ];
@@ -6507,10 +6550,10 @@
           });
         })();
 
-        /* ----- OKR tổ chuyên môn: KR2 = 6, KR3 = 7; KR1 trống chờ feedback GPA ----- */
+        /* ----- OKR tổ chuyên môn: KR1 feedback GPA 4,59/5 (102,0%), KR2 = 6, KR3 = 7 ----- */
         (function () {
           var rows = [
-            { input: "teamVal1", out: "teamPct1", target: 4.5, empty: "Chưa điền — chờ feedback" },
+            { input: "teamVal1", out: "teamPct1", target: 4.5, empty: "Chưa điền" },
             { input: "teamVal2", out: "teamPct2", target: 5, empty: "Chưa điền" },
             { input: "teamVal3", out: "teamPct3", target: 5, empty: "Chưa điền" }
           ];
@@ -7502,13 +7545,14 @@
             ["225%", "Của tổ · Năm 2026", "KR1 250% · KR2 200%", "orange"],
             ["5", "Giáo viên cơ hữu", "S2.2026: Quan, Phước, Đăng; S1.2027 thêm Huy, Như", ""]
           ]);
-          var okrKr = chartCard(okrDash, "Tiến độ từng KR đã báo cáo", "Vạch đứt là mốc 100%. KR1 phát triển chuyên môn chờ feedback cuối học kỳ nên chưa có thanh.", true);
+          var okrKr = chartCard(okrDash, "Tiến độ từng KR đã báo cáo", "Vạch đứt là mốc 100%. KR1 phát triển chuyên môn đã có feedback cuối 4,59/5 (số cuối thầy chốt 23/12/2026).", true);
           hBars(okrKr, [
             { label: "Cá nhân S2 · Trải nghiệm KR1", bars: [{ v: 150, color: CH.blue, text: "150% · 3/2" }] },
             { label: "Cá nhân S2 · Trải nghiệm KR2", bars: [{ v: 200, color: CH.blue, text: "200% · 2/1" }] },
-            { label: "Cá nhân S2 · Chuyên môn KR1", bars: [{ v: null, text: "chờ feedback" }] },
+            { label: "Cá nhân S2 · Chuyên môn KR1", bars: [{ v: 109.3, color: CH.blue2, text: "109,3% · 4,59/4,2" }] },
             { label: "Cá nhân S2 · Chuyên môn KR2", bars: [{ v: 200, color: CH.blue2, text: "200% · 2/1" }] },
             { label: "Cá nhân S2 · Chuyên môn KR3", bars: [{ v: 200, color: CH.blue2, text: "200% · 2/1" }] },
+            { label: "Tổ S2 · Chuyên môn KR1", bars: [{ v: 102, color: CH.green, text: "102,0% · 4,59/4,5" }] },
             { label: "Tổ S2 · Chuyên môn KR2", bars: [{ v: 120, color: CH.green, text: "120% · 6/5" }] },
             { label: "Tổ S2 · Chuyên môn KR3", bars: [{ v: 140, color: CH.green, text: "140% · 7/5" }] },
             { label: "Tổ S2 · Trải nghiệm KR1", bars: [{ v: 200, color: CH.green2, text: "200% · 4/2" }] },
@@ -7986,7 +8030,7 @@
           window.hopSync();
         }
         /* ================= Thống kê & nhắc nhở =================
-           Hai sub-hành tinh chuyển động, xem hành tinh không cần pass, bấm xem
+           Các sub-hành tinh chuyển động, xem hành tinh không cần pass, bấm xem
            chi tiết mới nhập pass. Số liệu chỉ tổng hợp từ dữ liệu đã có trong
            không gian (nhân sự Tổ, 3 nhóm cuộc thi THI, OKR năm, các lần đã họp,
            5 văn bản SMART, sơ loại Stempetition, đăng ký FAnRoC) — không bịa
@@ -8305,12 +8349,178 @@
             scrollTo(card);
           }
 
+          /* Thành tích + khen thưởng trọn năm 2026, xếp theo thứ tự môn
+             Toán – Lý – Hóa – Sinh – Tin, chỉ liệt kê giáo viên cơ hữu
+             (Hóa không có cơ hữu). Mỗi giáo viên chia đúng 2 phần:
+             Thành tích năm 2026 (gồm Trực tiếp tham gia + Hướng dẫn học
+             sinh, phần nào có mới ghi) và Những khen thưởng đã đạt được
+             trong năm 2026. Mỗi người thống kê riêng trong dòng của mình,
+             không ghi tên người đồng hướng dẫn. Rà soát 23/12/2026. */
+          var TT_MON = [
+            { mon: "Toán", gv: [
+              { name: "Phạm Hải Đăng", role: "Toán · GVCN 10A",
+                truc: [],
+                huong: [
+                  "<b>HCB Toán 10</b> Trại hè Phương Nam (Phạm Bình Minh)",
+                  "<b>Giải Ba</b> Hội thi STEM thành phố",
+                  "<b>HCB Toán</b> Olympic 30/4",
+                  "Các giải <b>HSG Toán tiếng Anh môn Toán</b>",
+                  "<b>1 giải Khuyến khích Toán MTCT cấp TP</b>" ],
+                khen: ["Danh hiệu <b>“Cá nhân có cống hiến nổi bật”</b> trong 1 học kỳ năm học 2025–2026"] },
+              { name: "Lê Thị Quỳnh Như", role: "Toán",
+                truc: [],
+                huong: ["<b>1 giải Khuyến khích Toán MTCT cấp TP</b> (Bình Minh)"],
+                khen: [] }
+            ] },
+            { mon: "Lý", gv: [
+              { name: "Lê Hồ Nhật Huy", role: "Vật lí",
+                truc: [],
+                huong: ["HLV <b>Enjoy AI quốc gia:</b> Nhất lớp 3A, Ba lớp 7A"],
+                khen: ["Giấy khen <b>HLV xuất sắc Enjoy AI</b>"] }
+            ] },
+            { mon: "Hóa", gv: [],
+              note: "Không có giáo viên cơ hữu môn Hóa nên không liệt kê ở danh mục này." },
+            { mon: "Sinh", gv: [
+              { name: "Tiêu Hoàng Phước", role: "Sinh học · GVCN 11A",
+                truc: [],
+                huong: [
+                  "HSG <b>giải Khuyến khích</b>",
+                  "<b>3 giải Khuyến khích</b> HSG MTCT Sinh học cấp TP Cần Thơ (Hoàng Huy, Đăng Khôi, Ngọc Thái)",
+                  "Các giải <b>HSG Toán tiếng Anh môn Sinh</b>" ],
+                khen: [
+                  "Giấy khen <b>Hoàn thành xuất sắc nhiệm vụ Lớp học đảo ngược</b>",
+                  "Danh hiệu <b>“Cá nhân có cống hiến nổi bật”</b> trong 1 học kỳ năm học 2025–2026" ] }
+            ] },
+            { mon: "Tin", gv: [
+              { name: "Lê Hữu Kỳ Quan", role: "Tin học · Tổ trưởng chuyên môn",
+                truc: ["<b>Top 12 AI EduCamp 2026</b>"],
+                huong: [
+                  "<b>HCB Tin học 10</b> Trại hè Phương Nam (Trần Tiến Trung)",
+                  "<b>Giải Tư KHKT cấp TP</b> năm nay",
+                  "<b>Giải Nhất</b> Hội thi STEM thành phố",
+                  "<b>Giải Khuyến khích</b> HSG Tin học TP",
+                  "<b>HCĐ Tin</b> Olympic 30/4",
+                  "<b>TekMonk</b> vòng Khu vực 1 Nhất (Trần Tiến Trung 10A), 1 Nhì (Phạm Trần Minh Hiếu 6A); Chung kết Quốc gia <b>giải Ba bảng C3</b> (Trần Tiến Trung 10A)",
+                  "<b>Olympic Huế ICT Challenge 2026:</b> HCĐ bảng NAI",
+                  "<b>Giải Ba FUCT Falgo</b> NewStar (Trần Đức Trọng)",
+                  "<b>Python Master</b> chung kết Level 2 (Trần Đức Trọng)" ],
+                khen: [] }
+            ] }
+          ];
+          function showThanhTich() {
+            tkDetail.innerHTML = "";
+            var card = el("div", "planet-detail-card");
+            card.appendChild(el("h3", null, "Thành tích + khen thưởng giáo viên cơ hữu — năm 2026"));
+            card.appendChild(el("p", "pd-meta",
+              "Danh mục theo thứ tự môn Toán – Lý – Hóa – Sinh – Tin, chỉ liệt kê giáo viên cơ hữu, trọn năm 2026, rà soát 23/12/2026. Mỗi giáo viên chia hai phần: Thành tích năm 2026 và Những khen thưởng đã đạt được trong năm 2026; mỗi người thống kê riêng trong dòng của mình. Bấm tên giáo viên để xem chi tiết."));
+            var ttRows = [];
+            var firstRow = null;
+            function ttList(items) {
+              var ul = el("ul");
+              items.forEach(function (x) { var li = el("li"); li.innerHTML = x; ul.appendChild(li); });
+              return ul;
+            }
+            TT_MON.forEach(function (g) {
+              var sec = el("section", "tt-mon");
+              var head = el("div", "tt-mon-head");
+              head.appendChild(el("h4", null, "Môn " + g.mon));
+              head.appendChild(el("span", "tt-mon-n",
+                g.gv.length ? g.gv.length + " giáo viên cơ hữu" : "không có giáo viên cơ hữu"));
+              sec.appendChild(head);
+              if (!g.gv.length) {
+                sec.appendChild(el("p", "tt-mon-empty", g.note));
+                card.appendChild(sec);
+                return;
+              }
+              var acc = el("div", "tt-acc");
+              acc.style.marginTop = "0";
+              g.gv.forEach(function (t) {
+                var row = el("div", "tt-row");
+                var btn = el("button", "tt-row-btn");
+                btn.type = "button";
+                btn.setAttribute("aria-expanded", "false");
+                btn.setAttribute("aria-label", "Xem thành tích năm 2026 của " + t.name);
+                var who = el("span", "tt-who");
+                who.appendChild(el("span", "tt-name", t.name));
+                who.appendChild(el("span", "tt-role", t.role));
+                btn.appendChild(who);
+                var chips = el("span", "tt-chips");
+                chips.appendChild(el("span", "tt-c-blue", "Thành tích " + (t.truc.length + t.huong.length)));
+                chips.appendChild(el("span", "tt-c-green", "Khen thưởng " + t.khen.length));
+                btn.appendChild(chips);
+                var chev = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+                chev.setAttribute("viewBox", "0 0 24 24"); chev.setAttribute("fill", "none");
+                chev.setAttribute("stroke", "currentColor"); chev.setAttribute("stroke-width", "2.5");
+                chev.setAttribute("stroke-linecap", "round"); chev.setAttribute("stroke-linejoin", "round");
+                chev.setAttribute("aria-hidden", "true"); chev.setAttribute("class", "tt-chev");
+                var path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+                path.setAttribute("d", "m6 9 6 6 6-6");
+                chev.appendChild(path);
+                btn.appendChild(chev);
+                row.appendChild(btn);
+                var body = el("div", "tt-body");
+                body.hidden = true;
+                var cols = el("div", "tt-cols");
+                var colTT = el("div", "tt-col");
+                colTT.appendChild(el("h5", null, "THÀNH TÍCH NĂM 2026"));
+                if (t.truc.length) {
+                  colTT.appendChild(el("p", "tt-sub", "TRỰC TIẾP THAM GIA"));
+                  colTT.appendChild(ttList(t.truc));
+                }
+                if (t.huong.length) {
+                  colTT.appendChild(el("p", "tt-sub", "HƯỚNG DẪN HỌC SINH"));
+                  colTT.appendChild(ttList(t.huong));
+                }
+                if (!t.truc.length && !t.huong.length) {
+                  colTT.appendChild(el("p", "tt-none", "Chưa ghi nhận thành tích năm 2026."));
+                }
+                cols.appendChild(colTT);
+                var colKhen = el("div", "tt-col tt-col-green");
+                colKhen.appendChild(el("h5", null, "NHỮNG KHEN THƯỞNG ĐÃ ĐẠT ĐƯỢC TRONG NĂM 2026"));
+                if (t.khen.length) colKhen.appendChild(ttList(t.khen));
+                else colKhen.appendChild(el("p", "tt-none", "Chưa ghi nhận khen thưởng trong năm 2026."));
+                cols.appendChild(colKhen);
+                body.appendChild(cols);
+                row.appendChild(body);
+                btn.addEventListener("click", function () {
+                  var wasOpen = row.classList.contains("tt-open");
+                  ttRows.forEach(function (r) {
+                    r.row.classList.remove("tt-open");
+                    r.body.hidden = true;
+                    r.btn.setAttribute("aria-expanded", "false");
+                  });
+                  if (!wasOpen) {
+                    row.classList.add("tt-open");
+                    body.hidden = false;
+                    btn.setAttribute("aria-expanded", "true");
+                  }
+                });
+                ttRows.push({ row: row, body: body, btn: btn });
+                if (!firstRow) firstRow = { row: row, body: body, btn: btn };
+                acc.appendChild(row);
+              });
+              sec.appendChild(acc);
+              card.appendChild(sec);
+            });
+            if (firstRow) {
+              firstRow.row.classList.add("tt-open");
+              firstRow.body.hidden = false;
+              firstRow.btn.setAttribute("aria-expanded", "true");
+            }
+            card.appendChild(el("p", "tk-source",
+              "MTCT cấp TP Cần Thơ năm nay có 5 giải Khuyến khích (Toán 1, Hóa 1, Sinh 3) theo giao ban cập nhật 15/12/2026 và biên bản họp Tổ Lần 10 ngày 09/12/2026; giải Hóa (Gia Đạt) do giáo viên thỉnh giảng Lượm và Thư hướng dẫn nên không nằm trong danh mục cơ hữu. Mentor các cuộc thi do thầy Quan check ngày 23/12/2026; còn chờ check tiếp Python Master, FUCT Falgo, Enjoy AI, Stempetition, FAnRoC và các mục chưa liệt kê hết."));
+            tkDetail.appendChild(card);
+            scrollTo(card);
+          }
+
           var tkStage = makeStage("sub-stage stage-unified stage-tk", "Thống kê", "Hệ hành tinh thống kê sự vụ đào tạo và nhắc nhở — bấm một hành tinh");
           var tkItems = [
             { name: "Thống kê đào tạo", sub: "sự vụ · số liệu của Tổ", color: "blue", size: 66,
               aria: "Xem thống kê sự vụ đào tạo của Tổ KHTN", label: "Thống kê sự vụ đào tạo", show: showThongKe },
             { name: "Điểm danh tiết học", sub: "sự vụ cụ thể từng tiết", color: "green", size: 60,
               aria: "Xem danh sách ghi nhận sự vụ điểm danh cụ thể từng tiết", label: "Điểm danh tiết học", show: showDiemDanh },
+            { name: "Thành tích GV 2026", sub: "5 GV cơ hữu · khen thưởng", color: "blue2", size: 62,
+              aria: "Xem thành tích và khen thưởng năm 2026 của 5 giáo viên cơ hữu", label: "Thành tích GV 2026", show: showThanhTich },
             { name: "Nhắc nhở", sub: "mốc sắp tới · việc đang chờ", color: "orange", size: 62, ring: true,
               aria: "Xem nhắc nhở các mốc sắp tới của Tổ KHTN", label: "Nhắc nhở", show: showNhacNho }
           ];
@@ -8462,21 +8672,30 @@
                   [fciaLink("Mở site báo cáo FCIA ↗", FCIA_SITE)]));
                 return frag;
               } },
-            { key: "feedback", name: "Feedback", sub: "chờ khảo sát", color: "green", size: 62,
-              aria: "Xem khảo sát feedback FCIA (EduNext) của cả tổ",
+            { key: "feedback", name: "Feedback", sub: "4,59/5 · 545 lượt", color: "green", size: 62,
+              aria: "Xem kết quả feedback FCIA (EduNext) của cả tổ và từng giáo viên",
               render: function () {
                 var frag = document.createDocumentFragment();
                 frag.appendChild(subHead("Feedback", ["FCIA", "Feedback"],
-                  "Form khảo sát FCIA (EduNext) của cả tổ, ẩn danh và không cần đăng nhập."));
-                frag.appendChild(fciaCard("Khảo sát feedback FCIA (EduNext)",
-                  "Chưa có kết quả khảo sát nên mục này chỉ ghi <b>mục tiêu</b> và trạng thái <b>chờ khảo sát</b>, không điền điểm suy đoán.",
-                  fciaCol("pd-col-plan", "MỤC TIÊU", [
-                    "Cá nhân QuanLHK: <b>4,2/5</b>",
-                    "GPA cả tổ: <b>4,5/5</b>"
+                  "Kết quả feedback FCIA (EduNext) cuối kỳ của cả 8 giáo viên Tổ Khoa học tự nhiên — số cuối thầy chốt 23/12/2026."));
+                frag.appendChild(fciaCard("Feedback FCIA — kết quả cuối cả tổ",
+                  "Cả <b>8 giáo viên Tổ Khoa học tự nhiên</b> (không tách Toán–Tin): <b>545 lượt đánh giá</b>, ĐTB chung <b>4,59/5</b> — đạt <b>102,0%</b> mục tiêu GPA cả tổ 4,5/5. Nguồn: số cuối thầy chốt 23/12/2026.",
+                  fciaCol("pd-col-plan", "CẢ TỔ · 545 LƯỢT", [
+                    "TC1 Chuẩn bị: <b>4,62</b>",
+                    "TC2 Theo dõi: <b>4,61</b>",
+                    "TC3 Hỗ trợ: <b>4,54</b>",
+                    "TC4 Định hướng: <b>4,61</b>",
+                    "ĐTB chung: <b>4,59/5</b>"
                   ]),
-                  fciaCol("pd-col-result", "TRẠNG THÁI", [
-                    "<b>Chờ khảo sát</b>",
-                    "Form <b>ẩn danh</b>, không cần đăng nhập"
+                  fciaCol("pd-col-result", "THEO GIÁO VIÊN · ĐTB CHUNG", [
+                    "Phạm Hải Đăng (Toán): <b>44 lượt · 4,61</b>",
+                    "Lê Hồ Nhật Huy (KHTN, Vật lí): <b>65 lượt · 4,60</b>",
+                    "Trần Văn Lượm (KHTN, Hóa học): <b>55 lượt · 4,60</b>",
+                    "Lê Thanh Liêm (KHTN, Vật lí): <b>44 lượt · 4,59</b>",
+                    "Phạm Hoàng Anh Thư (KHTN, Hóa học): <b>54 lượt · 4,59</b>",
+                    "Tiêu Hoàng Phước (KHTN, Sinh học): <b>109 lượt · 4,59</b>",
+                    "Lê Hữu Kỳ Quan (Tin học): <b>109 lượt · 4,59</b> — TC1 4,64 · TC2 4,67 · TC3 4,53 · TC4 4,53; đạt <b>109,3%</b> mục tiêu cá nhân 4,2/5",
+                    "Lê Thị Quỳnh Như (Toán): <b>65 lượt · 4,58</b>"
                   ]),
                   [fciaLink("Mở form Feedback FCIA ↗", FCIA_FORM)]));
                 return frag;
@@ -8518,7 +8737,7 @@
             ["8", "Giáo viên Tổ KHTN", "Danh mục đồng bộ từ Hồ sơ giáo viên", "blue"],
             ["203", "Dòng dữ liệu", "Tuần 1–14 của 8 giáo viên", "orange"],
             ["10/01/2027", "Đóng Tuần 15–17", "10h Chủ nhật · gộp cuối HK1", "green"],
-            ["4,5/5", "Mục tiêu GPA cả tổ", "Feedback FCIA · chờ khảo sát", ""]
+            ["4,59/5", "Feedback GPA cả tổ", "545 lượt · 102,0% mục tiêu 4,5/5 · chốt 23/12/2026", ""]
           ]);
           var fciaData = chartCard(fciaDash, "Dòng dữ liệu theo đợt tổng hợp",
             "Tuần 15–17 chưa đóng nên chưa có số dòng.");
@@ -8532,12 +8751,17 @@
             { name: "Cơ hữu", v: 5, color: CH.blue },
             { name: "Thỉnh giảng", v: 3, color: CH.orange }
           ], "8", "giáo viên");
-          var fciaTarget = chartCard(fciaDash, "Mục tiêu feedback FCIA",
-            "Thang 5; chưa có kết quả khảo sát.");
+          var fciaTarget = chartCard(fciaDash, "Kết quả feedback FCIA",
+            "Thang 5 · 545 lượt đánh giá · số cuối thầy chốt 23/12/2026.");
           hBars(fciaTarget, [
-            { label: "Cá nhân QuanLHK", bars: [{ v: 4.2, color: CH.green, text: "4,2/5" }] },
-            { label: "GPA cả tổ", bars: [{ v: 4.5, color: CH.blue, text: "4,5/5" }] },
-            { label: "Kết quả", bars: [{ v: null, text: "chờ khảo sát" }] }
+            { label: "QuanLHK · mục tiêu", bars: [{ v: 4.2, color: CH.green, text: "4,2/5" }] },
+            { label: "QuanLHK · kết quả", bars: [{ v: 4.59, color: CH.green, text: "4,59/5 · 109,3%" }] },
+            { label: "Cả tổ · mục tiêu GPA", bars: [{ v: 4.5, color: CH.blue, text: "4,5/5" }] },
+            { label: "Cả tổ · kết quả", bars: [{ v: 4.59, color: CH.blue, text: "4,59/5 · 102,0%" }] },
+            { label: "TC1 Chuẩn bị", bars: [{ v: 4.62, color: CH.orange, text: "4,62" }] },
+            { label: "TC2 Theo dõi", bars: [{ v: 4.61, color: CH.orange, text: "4,61" }] },
+            { label: "TC3 Hỗ trợ", bars: [{ v: 4.54, color: CH.orange, text: "4,54" }] },
+            { label: "TC4 Định hướng", bars: [{ v: 4.61, color: CH.orange, text: "4,61" }] }
           ], { max: 5 });
           var fciaMile = chartCard(fciaDash, "Mốc tổng hợp FCIA", "");
           var fciaTl = el("ol", "dash-timeline");
